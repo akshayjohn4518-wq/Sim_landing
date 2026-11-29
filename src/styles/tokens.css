@@ -1,0 +1,51 @@
+/* SIMULACRUM design tokens */
+:root {
+  --ivory: #f2f0e9;
+  --ink: #080808;
+  --ink-2: #0b0b0b;
+  --grey: #8e8e93;
+  --white: #ffffff;
+
+  /* Semantic (light default) */
+  --bg: var(--ivory);
+  --bg-elev: #e9e6dd;
+  --fg: var(--ink);
+  --fg-soft: rgba(8, 8, 8, 0.72);
+  --muted: #6c6c70; /* AA on ivory for small text */
+  --line: rgba(8, 8, 8, 0.14);
+  --line-strong: rgba(8, 8, 8, 0.32);
+  --frame: #e4e1d8;
+  --frame-ink: rgba(8, 8, 8, 0.08);
+  --focus: var(--ink);
+
+  /* Layout */
+  --gutter: clamp(1.25rem, 2.4vw, 2.5rem);
+  --col-gap: clamp(0.75rem, 1.6vw, 1.75rem);
+  --nav-h: 4.25rem;
+  --max: 1680px;
+
+  /* Motion (CSS-side mirrors of lib/motion-config.ts) */
+  --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"],
+.scope-dark {
+  --bg: var(--ink);
+  --bg-elev: #121212;
+  --fg: var(--ivory);
+  --fg-soft: rgba(242, 240, 233, 0.74);
+  --muted: var(--grey);
+  --line: rgba(242, 240, 233, 0.14);
+  --line-strong: rgba(242, 240, 233, 0.34);
+  --frame: #111111;
+  --frame-ink: rgba(242, 240, 233, 0.08);
+  --focus: var(--ivory);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}

@@ -1,0 +1,102 @@
+.chapter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--fg);
+}
+.chapterNum {
+  font-variant-numeric: tabular-nums;
+}
+.chapterRule {
+  display: inline-block;
+  width: 2.5rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+/* Primary CTA */
+.cta {
+  --pad: clamp(1.1rem, 1.6vw, 1.6rem);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: var(--pad) calc(var(--pad) * 1.7);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(0.95rem, 0.85rem + 0.5vw, 1.25rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 44px;
+  will-change: transform;
+}
+.cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: currentColor;
+  transform: translateY(101%);
+  transition: transform 0.6s var(--ease-expo);
+}
+.ctaLabel,
+.ctaArrow {
+  transition: color 0.4s var(--ease-out);
+}
+.cta:hover::before,
+.cta:focus-visible::before {
+  transform: none;
+}
+.cta:hover .ctaLabel,
+.cta:hover .ctaArrow,
+.cta:focus-visible .ctaLabel,
+.cta:focus-visible .ctaArrow {
+  color: var(--bg);
+}
+.ctaArrow {
+  display: inline-flex;
+  transition: transform 0.5s var(--ease-expo), color 0.4s;
+}
+.cta:hover .ctaArrow {
+  transform: translateX(0.3rem) rotate(-45deg);
+}
+
+/* Small pill (nav) */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0 1.1rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: background-color 0.3s, color 0.3s;
+}
+.pill:hover {
+  background: currentColor;
+}
+.pill:hover > span {
+  color: #000;
+}
+
+.iconBtn {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: border-color 0.3s;
+}
+.iconBtn:hover {
+  border-color: currentColor;
+}

@@ -1,0 +1,786 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1600" viewBox="0 0 2400 1600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E6E3DA"/>
+      <stop offset="1" stop-color="#F6F4EE"/>
+    </linearGradient>
+    <radialGradient id="vig" cx="50%" cy="48%" r="75%">
+      <stop offset="0.55" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.28"/>
+    </radialGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="27"/></filter>
+    <filter id="softer" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="86"/></filter>
+    <filter id="haze" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="11"/></filter>
+  </defs>
+  <rect width="2400" height="1600" fill="url(#bg)"/>
+  <circle cx="1447.9587617908574" cy="6.399999999999764" r="384" fill="#FFFFFF" opacity="0.75" filter="url(#softer)"/><defs><linearGradient id="sh1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.5"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient></defs>
+    <polygon points="1396.1,0.0 1499.8,0.0 1592.0,185.6 1304.0,185.6" fill="url(#sh1)" filter="url(#haze)"/><g opacity="1">
+    <defs>
+      <linearGradient id="gt2" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(199,195,187)"/><stop offset="1" stop-color="rgb(191,187,178)"/>
+      </linearGradient>
+      <linearGradient id="gl3" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(189,186,177)"/><stop offset="1" stop-color="rgb(181,177,168)"/>
+      </linearGradient>
+      <linearGradient id="gr4" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(183,179,169)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="439.2,1484.8 516.8,1529.6 439.2,1574.4 361.6,1529.6" fill="url(#gt2)"/>
+    <polygon points="361.6,1529.6 439.2,1574.4 439.2,1664.0 361.6,1619.2" fill="url(#gl3)"/>
+    <polygon points="439.2,1574.4 516.8,1529.6 516.8,1619.2 439.2,1664.0" fill="url(#gr4)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="439.2,1484.8 516.8,1529.6 516.8,1619.2 439.2,1664.0 361.6,1619.2 361.6,1529.6"/><polyline points="361.6,1529.6 439.2,1574.4 516.8,1529.6"/><line x1="439.21237146274296" y1="1574.4" x2="439.21237146274296" y2="1664"/>
+    </g>
+    
+  </g><g opacity="1">
+    <defs>
+      <linearGradient id="gt5" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(199,195,187)"/><stop offset="1" stop-color="rgb(191,187,178)"/>
+      </linearGradient>
+      <linearGradient id="gl6" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(189,186,177)"/><stop offset="1" stop-color="rgb(181,177,168)"/>
+      </linearGradient>
+      <linearGradient id="gr7" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(183,179,169)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="516.8,1440.0 594.4,1484.8 516.8,1529.6 439.2,1484.8" fill="url(#gt5)"/>
+    <polygon points="439.2,1484.8 516.8,1529.6 516.8,1619.2 439.2,1574.4" fill="url(#gl6)"/>
+    <polygon points="516.8,1529.6 594.4,1484.8 594.4,1574.4 516.8,1619.2" fill="url(#gr7)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="516.8,1440.0 594.4,1484.8 594.4,1574.4 516.8,1619.2 439.2,1574.4 439.2,1484.8"/><polyline points="439.2,1484.8 516.8,1529.6 594.4,1484.8"/><line x1="516.8082476418286" y1="1529.6" x2="516.8082476418286" y2="1619.1999999999998"/>
+    </g>
+    
+  </g><g opacity="1">
+    <defs>
+      <linearGradient id="gt8" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(199,195,187)"/><stop offset="1" stop-color="rgb(191,187,178)"/>
+      </linearGradient>
+      <linearGradient id="gl9" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(189,186,177)"/><stop offset="1" stop-color="rgb(181,177,168)"/>
+      </linearGradient>
+      <linearGradient id="gr10" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(183,179,169)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="594.4,1395.2 672.0,1440.0 594.4,1484.8 516.8,1440.0" fill="url(#gt8)"/>
+    <polygon points="516.8,1440.0 594.4,1484.8 594.4,1574.4 516.8,1529.6" fill="url(#gl9)"/>
+    <polygon points="594.4,1484.8 672.0,1440.0 672.0,1529.6 594.4,1574.4" fill="url(#gr10)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="594.4,1395.2 672.0,1440.0 672.0,1529.6 594.4,1574.4 516.8,1529.6 516.8,1440.0"/><polyline points="516.8,1440.0 594.4,1484.8 672.0,1440.0"/><line x1="594.4041238209144" y1="1484.8" x2="594.4041238209144" y2="1574.3999999999999"/>
+    </g>
+    
+  </g><g opacity="1">
+    <defs>
+      <linearGradient id="gt11" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(199,195,187)"/><stop offset="1" stop-color="rgb(191,187,178)"/>
+      </linearGradient>
+      <linearGradient id="gl12" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(189,186,177)"/><stop offset="1" stop-color="rgb(181,177,168)"/>
+      </linearGradient>
+      <linearGradient id="gr13" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(183,179,169)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="672.0,1350.4 749.6,1395.2 672.0,1440.0 594.4,1395.2" fill="url(#gt11)"/>
+    <polygon points="594.4,1395.2 672.0,1440.0 672.0,1529.6 594.4,1484.8" fill="url(#gl12)"/>
+    <polygon points="672.0,1440.0 749.6,1395.2 749.6,1484.8 672.0,1529.6" fill="url(#gr13)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="672.0,1350.4 749.6,1395.2 749.6,1484.8 672.0,1529.6 594.4,1484.8 594.4,1395.2"/><polyline points="594.4,1395.2 672.0,1440.0 749.6,1395.2"/><line x1="672.0000000000001" y1="1440" x2="672.0000000000001" y2="1529.6"/>
+    </g>
+    
+  </g><g opacity="1">
+    <defs>
+      <linearGradient id="gt14" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(204,201,193)"/><stop offset="1" stop-color="rgb(194,191,182)"/>
+      </linearGradient>
+      <linearGradient id="gl15" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(192,189,180)"/><stop offset="1" stop-color="rgb(183,179,169)"/>
+      </linearGradient>
+      <linearGradient id="gr16" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(184,181,171)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="516.8,1350.4 594.4,1395.2 516.8,1440.0 439.2,1395.2" fill="url(#gt14)"/>
+    <polygon points="439.2,1395.2 516.8,1440.0 516.8,1529.6 439.2,1484.8" fill="url(#gl15)"/>
+    <polygon points="516.8,1440.0 594.4,1395.2 594.4,1484.8 516.8,1529.6" fill="url(#gr16)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="516.8,1350.4 594.4,1395.2 594.4,1484.8 516.8,1529.6 439.2,1484.8 439.2,1395.2"/><polyline points="439.2,1395.2 516.8,1440.0 594.4,1395.2"/><line x1="516.8082476418288" y1="1440" x2="516.8082476418288" y2="1529.6"/>
+    </g>
+    
+  </g><g opacity="1">
+    <defs>
+      <linearGradient id="gt17" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(204,201,193)"/><stop offset="1" stop-color="rgb(194,191,182)"/>
+      </linearGradient>
+      <linearGradient id="gl18" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(192,189,180)"/><stop offset="1" stop-color="rgb(183,179,169)"/>
+      </linearGradient>
+      <linearGradient id="gr19" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(184,181,171)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="594.4,1305.6 672.0,1350.4 594.4,1395.2 516.8,1350.4" fill="url(#gt17)"/>
+    <polygon points="516.8,1350.4 594.4,1395.2 594.4,1484.8 516.8,1440.0" fill="url(#gl18)"/>
+    <polygon points="594.4,1395.2 672.0,1350.4 672.0,1440.0 594.4,1484.8" fill="url(#gr19)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="594.4,1305.6 672.0,1350.4 672.0,1440.0 594.4,1484.8 516.8,1440.0 516.8,1350.4"/><polyline points="516.8,1350.4 594.4,1395.2 672.0,1350.4"/><line x1="594.4041238209144" y1="1395.1999999999998" x2="594.4041238209144" y2="1484.7999999999997"/>
+    </g>
+    
+  </g><g opacity="1">
+    <defs>
+      <linearGradient id="gt20" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(204,201,193)"/><stop offset="1" stop-color="rgb(194,191,182)"/>
+      </linearGradient>
+      <linearGradient id="gl21" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(192,189,180)"/><stop offset="1" stop-color="rgb(183,179,169)"/>
+      </linearGradient>
+      <linearGradient id="gr22" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(184,181,171)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="672.0,1260.8 749.6,1305.6 672.0,1350.4 594.4,1305.6" fill="url(#gt20)"/>
+    <polygon points="594.4,1305.6 672.0,1350.4 672.0,1440.0 594.4,1395.2" fill="url(#gl21)"/>
+    <polygon points="672.0,1350.4 749.6,1305.6 749.6,1395.2 672.0,1440.0" fill="url(#gr22)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="672.0,1260.8 749.6,1305.6 749.6,1395.2 672.0,1440.0 594.4,1395.2 594.4,1305.6"/><polyline points="594.4,1305.6 672.0,1350.4 749.6,1305.6"/><line x1="672.0000000000001" y1="1350.3999999999999" x2="672.0000000000001" y2="1439.9999999999998"/>
+    </g>
+    
+  </g><g opacity="1">
+    <defs>
+      <linearGradient id="gt23" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(204,201,193)"/><stop offset="1" stop-color="rgb(194,191,182)"/>
+      </linearGradient>
+      <linearGradient id="gl24" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(192,189,180)"/><stop offset="1" stop-color="rgb(183,179,169)"/>
+      </linearGradient>
+      <linearGradient id="gr25" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(184,181,171)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="749.6,1216.0 827.2,1260.8 749.6,1305.6 672.0,1260.8" fill="url(#gt23)"/>
+    <polygon points="672.0,1260.8 749.6,1305.6 749.6,1395.2 672.0,1350.4" fill="url(#gl24)"/>
+    <polygon points="749.6,1305.6 827.2,1260.8 827.2,1350.4 749.6,1395.2" fill="url(#gr25)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="749.6,1216.0 827.2,1260.8 827.2,1350.4 749.6,1395.2 672.0,1350.4 672.0,1260.8"/><polyline points="672.0,1260.8 749.6,1305.6 827.2,1260.8"/><line x1="749.5958761790858" y1="1305.6" x2="749.5958761790858" y2="1395.1999999999998"/>
+    </g>
+    
+  </g><g opacity="1">
+    <defs>
+      <linearGradient id="gt26" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(210,207,200)"/><stop offset="1" stop-color="rgb(198,195,187)"/>
+      </linearGradient>
+      <linearGradient id="gl27" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(196,192,184)"/><stop offset="1" stop-color="rgb(184,180,171)"/>
+      </linearGradient>
+      <linearGradient id="gr28" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(186,182,173)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="594.4,1216.0 672.0,1260.8 594.4,1305.6 516.8,1260.8" fill="url(#gt26)"/>
+    <polygon points="516.8,1260.8 594.4,1305.6 594.4,1395.2 516.8,1350.4" fill="url(#gl27)"/>
+    <polygon points="594.4,1305.6 672.0,1260.8 672.0,1350.4 594.4,1395.2" fill="url(#gr28)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="594.4,1216.0 672.0,1260.8 672.0,1350.4 594.4,1395.2 516.8,1350.4 516.8,1260.8"/><polyline points="516.8,1260.8 594.4,1305.6 672.0,1260.8"/><line x1="594.4041238209145" y1="1305.6000000000001" x2="594.4041238209145" y2="1395.2"/>
+    </g>
+    
+  </g><g opacity="1">
+    <defs>
+      <linearGradient id="gt29" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(210,207,200)"/><stop offset="1" stop-color="rgb(198,195,187)"/>
+      </linearGradient>
+      <linearGradient id="gl30" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(196,192,184)"/><stop offset="1" stop-color="rgb(184,180,171)"/>
+      </linearGradient>
+      <linearGradient id="gr31" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(186,182,173)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="672.0,1171.2 749.6,1216.0 672.0,1260.8 594.4,1216.0" fill="url(#gt29)"/>
+    <polygon points="594.4,1216.0 672.0,1260.8 672.0,1350.4 594.4,1305.6" fill="url(#gl30)"/>
+    <polygon points="672.0,1260.8 749.6,1216.0 749.6,1305.6 672.0,1350.4" fill="url(#gr31)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="672.0,1171.2 749.6,1216.0 749.6,1305.6 672.0,1350.4 594.4,1305.6 594.4,1216.0"/><polyline points="594.4,1216.0 672.0,1260.8 749.6,1216.0"/><line x1="672.0000000000001" y1="1260.8" x2="672.0000000000001" y2="1350.3999999999999"/>
+    </g>
+    
+  </g><g opacity="1">
+    <defs>
+      <linearGradient id="gt32" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(210,207,200)"/><stop offset="1" stop-color="rgb(198,195,187)"/>
+      </linearGradient>
+      <linearGradient id="gl33" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(196,192,184)"/><stop offset="1" stop-color="rgb(184,180,171)"/>
+      </linearGradient>
+      <linearGradient id="gr34" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(186,182,173)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="749.6,1126.4 827.2,1171.2 749.6,1216.0 672.0,1171.2" fill="url(#gt32)"/>
+    <polygon points="672.0,1171.2 749.6,1216.0 749.6,1305.6 672.0,1260.8" fill="url(#gl33)"/>
+    <polygon points="749.6,1216.0 827.2,1171.2 827.2,1260.8 749.6,1305.6" fill="url(#gr34)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="749.6,1126.4 827.2,1171.2 827.2,1260.8 749.6,1305.6 672.0,1260.8 672.0,1171.2"/><polyline points="672.0,1171.2 749.6,1216.0 827.2,1171.2"/><line x1="749.5958761790858" y1="1216" x2="749.5958761790858" y2="1305.6"/>
+    </g>
+    
+  </g><g opacity="1">
+    <defs>
+      <linearGradient id="gt35" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(210,207,200)"/><stop offset="1" stop-color="rgb(198,195,187)"/>
+      </linearGradient>
+      <linearGradient id="gl36" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(196,192,184)"/><stop offset="1" stop-color="rgb(184,180,171)"/>
+      </linearGradient>
+      <linearGradient id="gr37" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(186,182,173)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="827.2,1081.6 904.8,1126.4 827.2,1171.2 749.6,1126.4" fill="url(#gt35)"/>
+    <polygon points="749.6,1126.4 827.2,1171.2 827.2,1260.8 749.6,1216.0" fill="url(#gl36)"/>
+    <polygon points="827.2,1171.2 904.8,1126.4 904.8,1216.0 827.2,1260.8" fill="url(#gr37)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="827.2,1081.6 904.8,1126.4 904.8,1216.0 827.2,1260.8 749.6,1216.0 749.6,1126.4"/><polyline points="749.6,1126.4 827.2,1171.2 904.8,1126.4"/><line x1="827.1917523581716" y1="1171.2" x2="827.1917523581716" y2="1260.8"/>
+    </g>
+    
+  </g><g opacity="1">
+    <defs>
+      <linearGradient id="gt38" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(215,213,206)"/><stop offset="1" stop-color="rgb(202,199,191)"/>
+      </linearGradient>
+      <linearGradient id="gl39" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(199,196,187)"/><stop offset="1" stop-color="rgb(185,181,172)"/>
+      </linearGradient>
+      <linearGradient id="gr40" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(188,184,175)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="672.0,1081.6 749.6,1126.4 672.0,1171.2 594.4,1126.4" fill="url(#gt38)"/>
+    <polygon points="594.4,1126.4 672.0,1171.2 672.0,1260.8 594.4,1216.0" fill="url(#gl39)"/>
+    <polygon points="672.0,1171.2 749.6,1126.4 749.6,1216.0 672.0,1260.8" fill="url(#gr40)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="672.0,1081.6 749.6,1126.4 749.6,1216.0 672.0,1260.8 594.4,1216.0 594.4,1126.4"/><polyline points="594.4,1126.4 672.0,1171.2 749.6,1126.4"/><line x1="672" y1="1171.2" x2="672" y2="1260.8"/>
+    </g>
+    
+  </g><g opacity="1">
+    <defs>
+      <linearGradient id="gt41" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(215,213,206)"/><stop offset="1" stop-color="rgb(202,199,191)"/>
+      </linearGradient>
+      <linearGradient id="gl42" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(199,196,187)"/><stop offset="1" stop-color="rgb(185,181,172)"/>
+      </linearGradient>
+      <linearGradient id="gr43" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(188,184,175)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="749.6,1036.8 827.2,1081.6 749.6,1126.4 672.0,1081.6" fill="url(#gt41)"/>
+    <polygon points="672.0,1081.6 749.6,1126.4 749.6,1216.0 672.0,1171.2" fill="url(#gl42)"/>
+    <polygon points="749.6,1126.4 827.2,1081.6 827.2,1171.2 749.6,1216.0" fill="url(#gr43)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="749.6,1036.8 827.2,1081.6 827.2,1171.2 749.6,1216.0 672.0,1171.2 672.0,1081.6"/><polyline points="672.0,1081.6 749.6,1126.4 827.2,1081.6"/><line x1="749.5958761790857" y1="1126.3999999999999" x2="749.5958761790857" y2="1215.9999999999998"/>
+    </g>
+    
+  </g><g opacity="1">
+    <defs>
+      <linearGradient id="gt44" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(215,213,206)"/><stop offset="1" stop-color="rgb(202,199,191)"/>
+      </linearGradient>
+      <linearGradient id="gl45" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(199,196,187)"/><stop offset="1" stop-color="rgb(185,181,172)"/>
+      </linearGradient>
+      <linearGradient id="gr46" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(188,184,175)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="827.2,992.0 904.8,1036.8 827.2,1081.6 749.6,1036.8" fill="url(#gt44)"/>
+    <polygon points="749.6,1036.8 827.2,1081.6 827.2,1171.2 749.6,1126.4" fill="url(#gl45)"/>
+    <polygon points="827.2,1081.6 904.8,1036.8 904.8,1126.4 827.2,1171.2" fill="url(#gr46)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="827.2,992.0 904.8,1036.8 904.8,1126.4 827.2,1171.2 749.6,1126.4 749.6,1036.8"/><polyline points="749.6,1036.8 827.2,1081.6 904.8,1036.8"/><line x1="827.1917523581715" y1="1081.6" x2="827.1917523581715" y2="1171.1999999999998"/>
+    </g>
+    
+  </g><g opacity="1">
+    <defs>
+      <linearGradient id="gt47" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(215,213,206)"/><stop offset="1" stop-color="rgb(202,199,191)"/>
+      </linearGradient>
+      <linearGradient id="gl48" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(199,196,187)"/><stop offset="1" stop-color="rgb(185,181,172)"/>
+      </linearGradient>
+      <linearGradient id="gr49" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(188,184,175)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="904.8,947.2 982.4,992.0 904.8,1036.8 827.2,992.0" fill="url(#gt47)"/>
+    <polygon points="827.2,992.0 904.8,1036.8 904.8,1126.4 827.2,1081.6" fill="url(#gl48)"/>
+    <polygon points="904.8,1036.8 982.4,992.0 982.4,1081.6 904.8,1126.4" fill="url(#gr49)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="904.8,947.2 982.4,992.0 982.4,1081.6 904.8,1126.4 827.2,1081.6 827.2,992.0"/><polyline points="827.2,992.0 904.8,1036.8 982.4,992.0"/><line x1="904.7876285372572" y1="1036.8" x2="904.7876285372572" y2="1126.3999999999999"/>
+    </g>
+    
+  </g><g opacity="1">
+    <defs>
+      <linearGradient id="gt50" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(221,219,212)"/><stop offset="1" stop-color="rgb(205,203,195)"/>
+      </linearGradient>
+      <linearGradient id="gl51" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(202,199,191)"/><stop offset="1" stop-color="rgb(186,183,174)"/>
+      </linearGradient>
+      <linearGradient id="gr52" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(189,186,177)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="749.6,947.2 827.2,992.0 749.6,1036.8 672.0,992.0" fill="url(#gt50)"/>
+    <polygon points="672.0,992.0 749.6,1036.8 749.6,1126.4 672.0,1081.6" fill="url(#gl51)"/>
+    <polygon points="749.6,1036.8 827.2,992.0 827.2,1081.6 749.6,1126.4" fill="url(#gr52)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="749.6,947.2 827.2,992.0 827.2,1081.6 749.6,1126.4 672.0,1081.6 672.0,992.0"/><polyline points="672.0,992.0 749.6,1036.8 827.2,992.0"/><line x1="749.5958761790857" y1="1036.8" x2="749.5958761790857" y2="1126.3999999999999"/>
+    </g>
+    
+  </g><g opacity="1">
+    <defs>
+      <linearGradient id="gt53" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(221,219,212)"/><stop offset="1" stop-color="rgb(205,203,195)"/>
+      </linearGradient>
+      <linearGradient id="gl54" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(202,199,191)"/><stop offset="1" stop-color="rgb(186,183,174)"/>
+      </linearGradient>
+      <linearGradient id="gr55" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(189,186,177)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="827.2,902.4 904.8,947.2 827.2,992.0 749.6,947.2" fill="url(#gt53)"/>
+    <polygon points="749.6,947.2 827.2,992.0 827.2,1081.6 749.6,1036.8" fill="url(#gl54)"/>
+    <polygon points="827.2,992.0 904.8,947.2 904.8,1036.8 827.2,1081.6" fill="url(#gr55)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="827.2,902.4 904.8,947.2 904.8,1036.8 827.2,1081.6 749.6,1036.8 749.6,947.2"/><polyline points="749.6,947.2 827.2,992.0 904.8,947.2"/><line x1="827.1917523581715" y1="992" x2="827.1917523581715" y2="1081.6"/>
+    </g>
+    
+  </g><g opacity="1">
+    <defs>
+      <linearGradient id="gt56" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(221,219,212)"/><stop offset="1" stop-color="rgb(205,203,195)"/>
+      </linearGradient>
+      <linearGradient id="gl57" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(202,199,191)"/><stop offset="1" stop-color="rgb(186,183,174)"/>
+      </linearGradient>
+      <linearGradient id="gr58" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(189,186,177)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="904.8,857.6 982.4,902.4 904.8,947.2 827.2,902.4" fill="url(#gt56)"/>
+    <polygon points="827.2,902.4 904.8,947.2 904.8,1036.8 827.2,992.0" fill="url(#gl57)"/>
+    <polygon points="904.8,947.2 982.4,902.4 982.4,992.0 904.8,1036.8" fill="url(#gr58)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="904.8,857.6 982.4,902.4 982.4,992.0 904.8,1036.8 827.2,992.0 827.2,902.4"/><polyline points="827.2,902.4 904.8,947.2 982.4,902.4"/><line x1="904.7876285372572" y1="947.1999999999999" x2="904.7876285372572" y2="1036.8"/>
+    </g>
+    
+  </g><g opacity="1">
+    <defs>
+      <linearGradient id="gt59" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(221,219,212)"/><stop offset="1" stop-color="rgb(205,203,195)"/>
+      </linearGradient>
+      <linearGradient id="gl60" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(202,199,191)"/><stop offset="1" stop-color="rgb(186,183,174)"/>
+      </linearGradient>
+      <linearGradient id="gr61" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(189,186,177)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="982.4,812.8 1060.0,857.6 982.4,902.4 904.8,857.6" fill="url(#gt59)"/>
+    <polygon points="904.8,857.6 982.4,902.4 982.4,992.0 904.8,947.2" fill="url(#gl60)"/>
+    <polygon points="982.4,902.4 1060.0,857.6 1060.0,947.2 982.4,992.0" fill="url(#gr61)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="982.4,812.8 1060.0,857.6 1060.0,947.2 982.4,992.0 904.8,947.2 904.8,857.6"/><polyline points="904.8,857.6 982.4,902.4 1060.0,857.6"/><line x1="982.3835047163429" y1="902.4" x2="982.3835047163429" y2="992"/>
+    </g>
+    
+  </g><g opacity="1">
+    <defs>
+      <linearGradient id="gt62" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(227,225,218)"/><stop offset="1" stop-color="rgb(209,206,199)"/>
+      </linearGradient>
+      <linearGradient id="gl63" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(205,202,195)"/><stop offset="1" stop-color="rgb(188,184,175)"/>
+      </linearGradient>
+      <linearGradient id="gr64" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(191,187,179)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="827.2,812.8 904.8,857.6 827.2,902.4 749.6,857.6" fill="url(#gt62)"/>
+    <polygon points="749.6,857.6 827.2,902.4 827.2,992.0 749.6,947.2" fill="url(#gl63)"/>
+    <polygon points="827.2,902.4 904.8,857.6 904.8,947.2 827.2,992.0" fill="url(#gr64)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="827.2,812.8 904.8,857.6 904.8,947.2 827.2,992.0 749.6,947.2 749.6,857.6"/><polyline points="749.6,857.6 827.2,902.4 904.8,857.6"/><line x1="827.1917523581715" y1="902.3999999999999" x2="827.1917523581715" y2="991.9999999999999"/>
+    </g>
+    
+  </g><g opacity="1">
+    <defs>
+      <linearGradient id="gt65" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(227,225,218)"/><stop offset="1" stop-color="rgb(209,206,199)"/>
+      </linearGradient>
+      <linearGradient id="gl66" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(205,202,195)"/><stop offset="1" stop-color="rgb(188,184,175)"/>
+      </linearGradient>
+      <linearGradient id="gr67" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(191,187,179)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="904.8,768.0 982.4,812.8 904.8,857.6 827.2,812.8" fill="url(#gt65)"/>
+    <polygon points="827.2,812.8 904.8,857.6 904.8,947.2 827.2,902.4" fill="url(#gl66)"/>
+    <polygon points="904.8,857.6 982.4,812.8 982.4,902.4 904.8,947.2" fill="url(#gr67)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="904.8,768.0 982.4,812.8 982.4,902.4 904.8,947.2 827.2,902.4 827.2,812.8"/><polyline points="827.2,812.8 904.8,857.6 982.4,812.8"/><line x1="904.7876285372572" y1="857.5999999999999" x2="904.7876285372572" y2="947.1999999999999"/>
+    </g>
+    
+  </g><g opacity="1">
+    <defs>
+      <linearGradient id="gt68" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(227,225,218)"/><stop offset="1" stop-color="rgb(209,206,199)"/>
+      </linearGradient>
+      <linearGradient id="gl69" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(205,202,195)"/><stop offset="1" stop-color="rgb(188,184,175)"/>
+      </linearGradient>
+      <linearGradient id="gr70" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(191,187,179)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="982.4,723.2 1060.0,768.0 982.4,812.8 904.8,768.0" fill="url(#gt68)"/>
+    <polygon points="904.8,768.0 982.4,812.8 982.4,902.4 904.8,857.6" fill="url(#gl69)"/>
+    <polygon points="982.4,812.8 1060.0,768.0 1060.0,857.6 982.4,902.4" fill="url(#gr70)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="982.4,723.2 1060.0,768.0 1060.0,857.6 982.4,902.4 904.8,857.6 904.8,768.0"/><polyline points="904.8,768.0 982.4,812.8 1060.0,768.0"/><line x1="982.3835047163429" y1="812.7999999999998" x2="982.3835047163429" y2="902.3999999999999"/>
+    </g>
+    
+  </g><g opacity="1">
+    <defs>
+      <linearGradient id="gt71" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(227,225,218)"/><stop offset="1" stop-color="rgb(209,206,199)"/>
+      </linearGradient>
+      <linearGradient id="gl72" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(205,202,195)"/><stop offset="1" stop-color="rgb(188,184,175)"/>
+      </linearGradient>
+      <linearGradient id="gr73" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(191,187,179)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="1060.0,678.4 1137.6,723.2 1060.0,768.0 982.4,723.2" fill="url(#gt71)"/>
+    <polygon points="982.4,723.2 1060.0,768.0 1060.0,857.6 982.4,812.8" fill="url(#gl72)"/>
+    <polygon points="1060.0,768.0 1137.6,723.2 1137.6,812.8 1060.0,857.6" fill="url(#gr73)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="1060.0,678.4 1137.6,723.2 1137.6,812.8 1060.0,857.6 982.4,812.8 982.4,723.2"/><polyline points="982.4,723.2 1060.0,768.0 1137.6,723.2"/><line x1="1059.9793808954287" y1="767.9999999999999" x2="1059.9793808954287" y2="857.5999999999999"/>
+    </g>
+    
+  </g><g opacity="1">
+    <defs>
+      <linearGradient id="gt74" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(232,230,225)"/><stop offset="1" stop-color="rgb(213,210,203)"/>
+      </linearGradient>
+      <linearGradient id="gl75" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(209,206,198)"/><stop offset="1" stop-color="rgb(189,186,177)"/>
+      </linearGradient>
+      <linearGradient id="gr76" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(193,189,180)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="904.8,678.4 982.4,723.2 904.8,768.0 827.2,723.2" fill="url(#gt74)"/>
+    <polygon points="827.2,723.2 904.8,768.0 904.8,857.6 827.2,812.8" fill="url(#gl75)"/>
+    <polygon points="904.8,768.0 982.4,723.2 982.4,812.8 904.8,857.6" fill="url(#gr76)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="904.8,678.4 982.4,723.2 982.4,812.8 904.8,857.6 827.2,812.8 827.2,723.2"/><polyline points="827.2,723.2 904.8,768.0 982.4,723.2"/><line x1="904.7876285372572" y1="767.9999999999999" x2="904.7876285372572" y2="857.5999999999999"/>
+    </g>
+    
+  </g><g opacity="1">
+    <defs>
+      <linearGradient id="gt77" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(232,230,225)"/><stop offset="1" stop-color="rgb(213,210,203)"/>
+      </linearGradient>
+      <linearGradient id="gl78" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(209,206,198)"/><stop offset="1" stop-color="rgb(189,186,177)"/>
+      </linearGradient>
+      <linearGradient id="gr79" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(193,189,180)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="982.4,633.6 1060.0,678.4 982.4,723.2 904.8,678.4" fill="url(#gt77)"/>
+    <polygon points="904.8,678.4 982.4,723.2 982.4,812.8 904.8,768.0" fill="url(#gl78)"/>
+    <polygon points="982.4,723.2 1060.0,678.4 1060.0,768.0 982.4,812.8" fill="url(#gr79)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="982.4,633.6 1060.0,678.4 1060.0,768.0 982.4,812.8 904.8,768.0 904.8,678.4"/><polyline points="904.8,678.4 982.4,723.2 1060.0,678.4"/><line x1="982.3835047163429" y1="723.1999999999999" x2="982.3835047163429" y2="812.8"/>
+    </g>
+    
+  </g><g opacity="1">
+    <defs>
+      <linearGradient id="gt80" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(232,230,225)"/><stop offset="1" stop-color="rgb(213,210,203)"/>
+      </linearGradient>
+      <linearGradient id="gl81" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(209,206,198)"/><stop offset="1" stop-color="rgb(189,186,177)"/>
+      </linearGradient>
+      <linearGradient id="gr82" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(193,189,180)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="1060.0,588.8 1137.6,633.6 1060.0,678.4 982.4,633.6" fill="url(#gt80)"/>
+    <polygon points="982.4,633.6 1060.0,678.4 1060.0,768.0 982.4,723.2" fill="url(#gl81)"/>
+    <polygon points="1060.0,678.4 1137.6,633.6 1137.6,723.2 1060.0,768.0" fill="url(#gr82)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="1060.0,588.8 1137.6,633.6 1137.6,723.2 1060.0,768.0 982.4,723.2 982.4,633.6"/><polyline points="982.4,633.6 1060.0,678.4 1137.6,633.6"/><line x1="1059.9793808954287" y1="678.3999999999999" x2="1059.9793808954287" y2="767.9999999999999"/>
+    </g>
+    
+  </g><g opacity="1">
+    <defs>
+      <linearGradient id="gt83" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(232,230,225)"/><stop offset="1" stop-color="rgb(213,210,203)"/>
+      </linearGradient>
+      <linearGradient id="gl84" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(209,206,198)"/><stop offset="1" stop-color="rgb(189,186,177)"/>
+      </linearGradient>
+      <linearGradient id="gr85" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(193,189,180)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="1137.6,544.0 1215.2,588.8 1137.6,633.6 1060.0,588.8" fill="url(#gt83)"/>
+    <polygon points="1060.0,588.8 1137.6,633.6 1137.6,723.2 1060.0,678.4" fill="url(#gl84)"/>
+    <polygon points="1137.6,633.6 1215.2,588.8 1215.2,678.4 1137.6,723.2" fill="url(#gr85)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="1137.6,544.0 1215.2,588.8 1215.2,678.4 1137.6,723.2 1060.0,678.4 1060.0,588.8"/><polyline points="1060.0,588.8 1137.6,633.6 1215.2,588.8"/><line x1="1137.5752570745144" y1="633.5999999999999" x2="1137.5752570745144" y2="723.1999999999999"/>
+    </g>
+    
+  </g><g opacity="1">
+    <defs>
+      <linearGradient id="gt86" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(238,236,231)"/><stop offset="1" stop-color="rgb(216,214,207)"/>
+      </linearGradient>
+      <linearGradient id="gl87" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(212,209,202)"/><stop offset="1" stop-color="rgb(190,187,178)"/>
+      </linearGradient>
+      <linearGradient id="gr88" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(194,191,182)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="982.4,544.0 1060.0,588.8 982.4,633.6 904.8,588.8" fill="url(#gt86)"/>
+    <polygon points="904.8,588.8 982.4,633.6 982.4,723.2 904.8,678.4" fill="url(#gl87)"/>
+    <polygon points="982.4,633.6 1060.0,588.8 1060.0,678.4 982.4,723.2" fill="url(#gr88)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="982.4,544.0 1060.0,588.8 1060.0,678.4 982.4,723.2 904.8,678.4 904.8,588.8"/><polyline points="904.8,588.8 982.4,633.6 1060.0,588.8"/><line x1="982.3835047163429" y1="633.5999999999999" x2="982.3835047163429" y2="723.1999999999999"/>
+    </g>
+    
+  </g><g opacity="1">
+    <defs>
+      <linearGradient id="gt89" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(238,236,231)"/><stop offset="1" stop-color="rgb(216,214,207)"/>
+      </linearGradient>
+      <linearGradient id="gl90" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(212,209,202)"/><stop offset="1" stop-color="rgb(190,187,178)"/>
+      </linearGradient>
+      <linearGradient id="gr91" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(194,191,182)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="1060.0,499.2 1137.6,544.0 1060.0,588.8 982.4,544.0" fill="url(#gt89)"/>
+    <polygon points="982.4,544.0 1060.0,588.8 1060.0,678.4 982.4,633.6" fill="url(#gl90)"/>
+    <polygon points="1060.0,588.8 1137.6,544.0 1137.6,633.6 1060.0,678.4" fill="url(#gr91)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="1060.0,499.2 1137.6,544.0 1137.6,633.6 1060.0,678.4 982.4,633.6 982.4,544.0"/><polyline points="982.4,544.0 1060.0,588.8 1137.6,544.0"/><line x1="1059.9793808954287" y1="588.8" x2="1059.9793808954287" y2="678.4"/>
+    </g>
+    
+  </g><g opacity="1">
+    <defs>
+      <linearGradient id="gt92" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(238,236,231)"/><stop offset="1" stop-color="rgb(216,214,207)"/>
+      </linearGradient>
+      <linearGradient id="gl93" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(212,209,202)"/><stop offset="1" stop-color="rgb(190,187,178)"/>
+      </linearGradient>
+      <linearGradient id="gr94" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(194,191,182)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="1137.6,454.4 1215.2,499.2 1137.6,544.0 1060.0,499.2" fill="url(#gt92)"/>
+    <polygon points="1060.0,499.2 1137.6,544.0 1137.6,633.6 1060.0,588.8" fill="url(#gl93)"/>
+    <polygon points="1137.6,544.0 1215.2,499.2 1215.2,588.8 1137.6,633.6" fill="url(#gr94)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="1137.6,454.4 1215.2,499.2 1215.2,588.8 1137.6,633.6 1060.0,588.8 1060.0,499.2"/><polyline points="1060.0,499.2 1137.6,544.0 1215.2,499.2"/><line x1="1137.5752570745144" y1="543.9999999999999" x2="1137.5752570745144" y2="633.5999999999999"/>
+    </g>
+    
+  </g><g opacity="1">
+    <defs>
+      <linearGradient id="gt95" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(238,236,231)"/><stop offset="1" stop-color="rgb(216,214,207)"/>
+      </linearGradient>
+      <linearGradient id="gl96" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(212,209,202)"/><stop offset="1" stop-color="rgb(190,187,178)"/>
+      </linearGradient>
+      <linearGradient id="gr97" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(194,191,182)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="1215.2,409.6 1292.8,454.4 1215.2,499.2 1137.6,454.4" fill="url(#gt95)"/>
+    <polygon points="1137.6,454.4 1215.2,499.2 1215.2,588.8 1137.6,544.0" fill="url(#gl96)"/>
+    <polygon points="1215.2,499.2 1292.8,454.4 1292.8,544.0 1215.2,588.8" fill="url(#gr97)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="1215.2,409.6 1292.8,454.4 1292.8,544.0 1215.2,588.8 1137.6,544.0 1137.6,454.4"/><polyline points="1137.6,454.4 1215.2,499.2 1292.8,454.4"/><line x1="1215.1711332536001" y1="499.19999999999993" x2="1215.1711332536001" y2="588.8"/>
+    </g>
+    
+  </g><g opacity="1">
+    <defs>
+      <linearGradient id="gt98" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(244,242,237)"/><stop offset="1" stop-color="rgb(220,218,211)"/>
+      </linearGradient>
+      <linearGradient id="gl99" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(215,213,206)"/><stop offset="1" stop-color="rgb(192,188,179)"/>
+      </linearGradient>
+      <linearGradient id="gr100" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(196,193,184)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="1060.0,409.6 1137.6,454.4 1060.0,499.2 982.4,454.4" fill="url(#gt98)"/>
+    <polygon points="982.4,454.4 1060.0,499.2 1060.0,588.8 982.4,544.0" fill="url(#gl99)"/>
+    <polygon points="1060.0,499.2 1137.6,454.4 1137.6,544.0 1060.0,588.8" fill="url(#gr100)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="1060.0,409.6 1137.6,454.4 1137.6,544.0 1060.0,588.8 982.4,544.0 982.4,454.4"/><polyline points="982.4,454.4 1060.0,499.2 1137.6,454.4"/><line x1="1059.9793808954287" y1="499.19999999999993" x2="1059.9793808954287" y2="588.8"/>
+    </g>
+    
+  </g><g opacity="1">
+    <defs>
+      <linearGradient id="gt101" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(244,242,237)"/><stop offset="1" stop-color="rgb(220,218,211)"/>
+      </linearGradient>
+      <linearGradient id="gl102" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(215,213,206)"/><stop offset="1" stop-color="rgb(192,188,179)"/>
+      </linearGradient>
+      <linearGradient id="gr103" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(196,193,184)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="1137.6,364.8 1215.2,409.6 1137.6,454.4 1060.0,409.6" fill="url(#gt101)"/>
+    <polygon points="1060.0,409.6 1137.6,454.4 1137.6,544.0 1060.0,499.2" fill="url(#gl102)"/>
+    <polygon points="1137.6,454.4 1215.2,409.6 1215.2,499.2 1137.6,544.0" fill="url(#gr103)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="1137.6,364.8 1215.2,409.6 1215.2,499.2 1137.6,544.0 1060.0,499.2 1060.0,409.6"/><polyline points="1060.0,409.6 1137.6,454.4 1215.2,409.6"/><line x1="1137.5752570745144" y1="454.4" x2="1137.5752570745144" y2="544"/>
+    </g>
+    
+  </g><g opacity="1">
+    <defs>
+      <linearGradient id="gt104" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(244,242,237)"/><stop offset="1" stop-color="rgb(220,218,211)"/>
+      </linearGradient>
+      <linearGradient id="gl105" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(215,213,206)"/><stop offset="1" stop-color="rgb(192,188,179)"/>
+      </linearGradient>
+      <linearGradient id="gr106" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(196,193,184)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="1215.2,320.0 1292.8,364.8 1215.2,409.6 1137.6,364.8" fill="url(#gt104)"/>
+    <polygon points="1137.6,364.8 1215.2,409.6 1215.2,499.2 1137.6,454.4" fill="url(#gl105)"/>
+    <polygon points="1215.2,409.6 1292.8,364.8 1292.8,454.4 1215.2,499.2" fill="url(#gr106)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="1215.2,320.0 1292.8,364.8 1292.8,454.4 1215.2,499.2 1137.6,454.4 1137.6,364.8"/><polyline points="1137.6,364.8 1215.2,409.6 1292.8,364.8"/><line x1="1215.1711332536001" y1="409.59999999999997" x2="1215.1711332536001" y2="499.2"/>
+    </g>
+    
+  </g><g opacity="1">
+    <defs>
+      <linearGradient id="gt107" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(244,242,237)"/><stop offset="1" stop-color="rgb(220,218,211)"/>
+      </linearGradient>
+      <linearGradient id="gl108" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(215,213,206)"/><stop offset="1" stop-color="rgb(192,188,179)"/>
+      </linearGradient>
+      <linearGradient id="gr109" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(196,193,184)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="1292.8,275.2 1370.4,320.0 1292.8,364.8 1215.2,320.0" fill="url(#gt107)"/>
+    <polygon points="1215.2,320.0 1292.8,364.8 1292.8,454.4 1215.2,409.6" fill="url(#gl108)"/>
+    <polygon points="1292.8,364.8 1370.4,320.0 1370.4,409.6 1292.8,454.4" fill="url(#gr109)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="1292.8,275.2 1370.4,320.0 1370.4,409.6 1292.8,454.4 1215.2,409.6 1215.2,320.0"/><polyline points="1215.2,320.0 1292.8,364.8 1370.4,320.0"/><line x1="1292.7670094326859" y1="364.79999999999995" x2="1292.7670094326859" y2="454.4"/>
+    </g>
+    
+  </g><g opacity="1">
+    <defs>
+      <linearGradient id="gt110" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(249,248,244)"/><stop offset="1" stop-color="rgb(224,222,215)"/>
+      </linearGradient>
+      <linearGradient id="gl111" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(218,216,209)"/><stop offset="1" stop-color="rgb(193,190,181)"/>
+      </linearGradient>
+      <linearGradient id="gr112" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(198,194,186)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="1137.6,275.2 1215.2,320.0 1137.6,364.8 1060.0,320.0" fill="url(#gt110)"/>
+    <polygon points="1060.0,320.0 1137.6,364.8 1137.6,454.4 1060.0,409.6" fill="url(#gl111)"/>
+    <polygon points="1137.6,364.8 1215.2,320.0 1215.2,409.6 1137.6,454.4" fill="url(#gr112)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="1137.6,275.2 1215.2,320.0 1215.2,409.6 1137.6,454.4 1060.0,409.6 1060.0,320.0"/><polyline points="1060.0,320.0 1137.6,364.8 1215.2,320.0"/><line x1="1137.5752570745144" y1="364.79999999999984" x2="1137.5752570745144" y2="454.39999999999986"/>
+    </g>
+    
+  </g><g opacity="1">
+    <defs>
+      <linearGradient id="gt113" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(249,248,244)"/><stop offset="1" stop-color="rgb(224,222,215)"/>
+      </linearGradient>
+      <linearGradient id="gl114" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(218,216,209)"/><stop offset="1" stop-color="rgb(193,190,181)"/>
+      </linearGradient>
+      <linearGradient id="gr115" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(198,194,186)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="1215.2,230.4 1292.8,275.2 1215.2,320.0 1137.6,275.2" fill="url(#gt113)"/>
+    <polygon points="1137.6,275.2 1215.2,320.0 1215.2,409.6 1137.6,364.8" fill="url(#gl114)"/>
+    <polygon points="1215.2,320.0 1292.8,275.2 1292.8,364.8 1215.2,409.6" fill="url(#gr115)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="1215.2,230.4 1292.8,275.2 1292.8,364.8 1215.2,409.6 1137.6,364.8 1137.6,275.2"/><polyline points="1137.6,275.2 1215.2,320.0 1292.8,275.2"/><line x1="1215.1711332536001" y1="319.9999999999999" x2="1215.1711332536001" y2="409.5999999999999"/>
+    </g>
+    
+  </g><g opacity="1">
+    <defs>
+      <linearGradient id="gt116" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(249,248,244)"/><stop offset="1" stop-color="rgb(224,222,215)"/>
+      </linearGradient>
+      <linearGradient id="gl117" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(218,216,209)"/><stop offset="1" stop-color="rgb(193,190,181)"/>
+      </linearGradient>
+      <linearGradient id="gr118" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(198,194,186)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="1292.8,185.6 1370.4,230.4 1292.8,275.2 1215.2,230.4" fill="url(#gt116)"/>
+    <polygon points="1215.2,230.4 1292.8,275.2 1292.8,364.8 1215.2,320.0" fill="url(#gl117)"/>
+    <polygon points="1292.8,275.2 1370.4,230.4 1370.4,320.0 1292.8,364.8" fill="url(#gr118)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="1292.8,185.6 1370.4,230.4 1370.4,320.0 1292.8,364.8 1215.2,320.0 1215.2,230.4"/><polyline points="1215.2,230.4 1292.8,275.2 1370.4,230.4"/><line x1="1292.7670094326859" y1="275.1999999999999" x2="1292.7670094326859" y2="364.7999999999999"/>
+    </g>
+    
+  </g><g opacity="1">
+    <defs>
+      <linearGradient id="gt119" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(249,248,244)"/><stop offset="1" stop-color="rgb(224,222,215)"/>
+      </linearGradient>
+      <linearGradient id="gl120" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(218,216,209)"/><stop offset="1" stop-color="rgb(193,190,181)"/>
+      </linearGradient>
+      <linearGradient id="gr121" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(198,194,186)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="1370.4,140.8 1448.0,185.6 1370.4,230.4 1292.8,185.6" fill="url(#gt119)"/>
+    <polygon points="1292.8,185.6 1370.4,230.4 1370.4,320.0 1292.8,275.2" fill="url(#gl120)"/>
+    <polygon points="1370.4,230.4 1448.0,185.6 1448.0,275.2 1370.4,320.0" fill="url(#gr121)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="1370.4,140.8 1448.0,185.6 1448.0,275.2 1370.4,320.0 1292.8,275.2 1292.8,185.6"/><polyline points="1292.8,185.6 1370.4,230.4 1448.0,185.6"/><line x1="1370.3628856117716" y1="230.39999999999986" x2="1370.3628856117716" y2="319.9999999999999"/>
+    </g>
+    
+  </g><circle cx="1447.9587617908574" cy="60.15999999999977" r="24" fill="#FFFFFF" opacity="0.95" filter="url(#haze)"/>
+  <rect width="2400" height="1600" fill="url(#vig)"/>
+  <rect width="2400" height="1600" filter="url(#grain)" opacity="0.07" style="mix-blend-mode:overlay"/>
+</svg>

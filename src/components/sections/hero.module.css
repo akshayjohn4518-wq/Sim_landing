@@ -1,0 +1,217 @@
+.hero {
+  position: relative;
+  outline: none;
+}
+
+.first {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding-top: calc(var(--nav-h) + clamp(1rem, 3vh, 2.5rem));
+  padding-bottom: clamp(1.5rem, 4vh, 3rem);
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.statement {
+  text-align: right;
+}
+
+.wordWrap {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  padding-top: 8vh;
+}
+.word {
+  width: 100%;
+  font-size: var(--fs-mega);
+  line-height: 0.8;
+  letter-spacing: -0.055em;
+  margin-left: -0.04em;
+  white-space: nowrap;
+}
+
+.definition {
+  margin-top: clamp(1.25rem, 3vh, 2.5rem);
+  padding-top: clamp(1rem, 2vh, 1.5rem);
+  border-top: 1px solid var(--line);
+  row-gap: 1.5rem;
+}
+.class {
+  grid-column: 1 / span 3;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.pron {
+  text-transform: none;
+  letter-spacing: 0.04em;
+}
+.defText {
+  grid-column: 4 / span 7;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.35rem, 0.9rem + 1.6vw, 2.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.defNum {
+  display: inline-block;
+  margin-right: 0.6em;
+  font-family: var(--font-mono);
+  font-size: 0.4em;
+  vertical-align: 0.6em;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.cue {
+  grid-column: 12 / span 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+.cueLine {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 4rem;
+  background: var(--line-strong);
+  overflow: hidden;
+}
+.cueLine i {
+  position: absolute;
+  inset: 0;
+  background: var(--fg);
+  transform: translateY(-100%);
+  animation: cue 2.2s var(--ease-inout) infinite;
+}
+@keyframes cue {
+  0% { transform: translateY(-100%); }
+  55% { transform: translateY(0); }
+  100% { transform: translateY(100%); }
+}
+
+.introRow {
+  padding-block: clamp(4rem, 12vh, 9rem) clamp(2.5rem, 8vh, 6rem);
+}
+.intro {
+  grid-column: 6 / span 6;
+}
+
+.mediaWrap {
+  position: relative;
+}
+.media {
+  position: relative;
+  height: 100svh;
+  min-height: 520px;
+  overflow: hidden;
+  background: var(--ink);
+}
+.mediaImg {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+}
+.caption {
+  position: absolute;
+  left: var(--gutter);
+  bottom: var(--gutter);
+  color: var(--ivory);
+  opacity: 0.75;
+}
+
+@media (max-width: 1023.98px) {
+  .class {
+    grid-column: 1 / span 12;
+    flex-direction: row;
+    gap: 1rem;
+  }
+  .defText {
+    grid-column: 1 / span 11;
+  }
+  .cue {
+    grid-column: 12 / span 1;
+  }
+  .intro {
+    grid-column: 3 / span 10;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .meta {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .statement {
+    text-align: left;
+  }
+  .word {
+    font-size: clamp(2.6rem, 14.6vw, 6rem);
+  }
+  .defText {
+    grid-column: 1 / -1;
+  }
+  .cue {
+    display: none;
+  }
+  .intro {
+    grid-column: 1 / -1;
+  }
+  .media {
+    height: 75svh;
+    min-height: 420px;
+  }
+}
+
+/* ---------- Intro (CSS-only, runs before hydration) ---------- */
+.charMask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0 0.08em 0.04em 0;
+  margin: 0 -0.08em -0.04em 0;
+}
+.char {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .char {
+    transform: translateY(110%);
+    animation: char-in 1.5s var(--ease-expo) forwards;
+  }
+  .hero [data-intro="meta"] {
+    opacity: 0;
+    animation: fade-up 0.8s var(--ease-out) 0.15s forwards;
+  }
+  .hero [data-intro="def"] {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(1.2rem);
+    animation: def-in 1.2s var(--ease-expo) 0.85s forwards;
+  }
+  .hero [data-intro="cue"] {
+    opacity: 0;
+    animation: fade-up 0.8s var(--ease-out) 1.5s forwards;
+  }
+}
+
+@keyframes char-in {
+  to { transform: translateY(0); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(1rem); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes def-in {
+  to { clip-path: inset(0 0 -10% 0); transform: none; }
+}

@@ -1,0 +1,109 @@
+# SIMULACRUM — Landing Site
+
+A cinematic, editorial landing site for SIMULACRUM. It's a standalone Next.js 16 app and is separate from the product (`../SIM`), which it does not touch.
+
+> DON'T JUST LEARN THE FUTURE. EXPERIENCE IT.
+
+## Quick start
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build
+npm run start      # serve the production build
+npm run lint
+npm run art        # regenerate the abstract artwork in public/images
+npm run mockups    # re-render the demo product screens into public/product (needs Chrome/Edge)
+```
+
+Requires Node 20+ (tested on Node 24).
+
+## Configuration
+
+Copy `.env.example` to `.env.local` and adjust:
+
+| Variable | Purpose | Default |
+| --- | --- | --- |
+| `NEXT_PUBLIC_APP_URL` | Target of every "ENTER SIMULACRUM" / "Enter" link | `https://simulacrum-web-sg.onrender.com` (from `SIM/render.singapore.yaml`) |
+| `NEXT_PUBLIC_CONTACT_URL` | Footer "Contact" link (`mailto:` or `https:`). Empty hides it. | empty |
+| `NEXT_PUBLIC_SITE_URL` | Canonical origin for Open Graph URLs | `http://localhost:3000` |
+
+Legal and social links live in `src/config/site.ts` (`legal`, `social`). They're empty and render nothing until filled in.
+
+> The SIM README says there's no production deployment yet. Check that the Render URL is live before publishing, or set `NEXT_PUBLIC_APP_URL`.
+
+## Structure
+
+```
+src/
+  app/            layout (fonts, no-flash theme script), page, globals.css, robots, OG image
+  config/site.ts  every outward-facing URL and brand string
+  content/        copy.ts (all page copy), product.ts (screenshot manifest)
+  lib/            gsap.ts (plugin registration), animations.ts (motion primitives),
+                  motion-config.ts (eases, durations, breakpoints), scroll.ts (Lenis bridge)
+  hooks/          useTheme, useReducedMotion
+  components/
+    navigation/   Nav (blend-mode bar, hide on scroll), MobileMenu (focus-trapped), ThemeToggle
+    sections/     Hero, Idea, Pillars, Gallery, Intelligence, Workspace, Audience, Finale(+footer)
+    gallery/      PillarSlider (chapter slider with thumbnails)
+    ui/           Logo, ChapterLabel, Art, ScreenshotFrame, EnterCta
+    providers/    SmoothScroll (Lenis on GSAP's ticker)
+scripts/generate-art.mjs   seeded generator for the monochrome art
+public/images     generated art (ink + ivory variants), public/product (screenshots), public/logo
+```
+
+## Sections
+
+| # | Section | Motion (desktop) |
+| --- | --- | --- |
+| — | Definition hero | Server-rendered CSS wordmark/definition reveal; scroll-scrubbed clip-path expansion of the cinematic frame |
+| 01 | The Idea | Pinned; headline words fill in as you scroll; asymmetric images drift and settle |
+| 02 | The Experience | Pinned chapter slider: scroll or thumbnails/keyboard swap the main and sub image, number, title and copy |
+| 03 | The Environment | Asymmetric gallery of product frames with directional mask reveals and parallax |
+| 04 | The Intelligence | Pinned black void; four separate orbs breathe on their own and wake one at a time |
+| 05 | The Workspace | Pinned; scroll steps through six product surfaces (tabs), and the frame swaps with a mask wipe |
+| 06 | The Audience | Two offset editorial halves with opposing parallax |
+| — | Finale + footer | Slow horizon push-in, oversized word reveal, magnetic "ENTER SIMULACRUM" CTA |
+
+## Motion architecture
+
+- **Everything is scoped.** Each section uses `useGSAP({ scope })`, so tweens, ScrollTriggers and SplitText splits are reverted on unmount. This makes React Strict Mode and hot reload safe.
+- **Breakpoints in `gsap.matchMedia`** (`lib/motion-config.ts`):
+  - Desktop (≥1024px) gets pinning and scrubbing.
+  - Tablet and mobile get natural flow with simple one-shot reveals and no pins.
+  - Reduced motion gets no GSAP motion at all.
+- **Lenis** smooth scrolling runs on GSAP's ticker and drives `ScrollTrigger.update`. It's disabled for touch devices and reduced motion. Native scrolling, keyboard and find-in-page keep working.
+- **Animated properties:** only `transform`, `opacity` and `clip-path`. `ScrollTrigger.refresh()` runs after fonts and the window load.
+- **Slider sync:** the chapter sliders keep scroll position and state in sync. On desktop, clicking a thumbnail scrolls to that chapter's position.
+
+## Theme
+
+- Light (ivory `#F2F0E9` / ink `#080808`) and dark.
+- An inline `<head>` script applies the stored or system theme before first paint, so there's no flash.
+- The toggle saves to `localStorage` (`simulacrum-theme`). Until you choose, the site follows the OS.
+- The Intelligence and Finale sections are always dark by design.
+- Theme-aware art renders both variants, and CSS hides the unused one. Hidden lazy images are never downloaded.
+
+## Accessibility
+
+- Semantic landmarks, a skip link, one `h1`, and visible `:focus-visible` rings.
+- Sliders are ARIA tablists with ←/→/Home/End.
+- The mobile menu is a focus-trapped dialog that closes on Esc.
+- Reduced motion keeps all content visible and static.
+
+## Assets
+
+- **Artwork** is original and generated by code (`npm run art`): isometric volumes taken from the cube mark, light shafts and perspective floors. There is no stock imagery.
+- **Product screens are illustrative demo images for now.** They're rendered from `scripts/mockups/mockups.html`, styled like the app and filled with the seeded Kirana Kart project. Replace them with real captures before launch; see `public/product/README.md`.
+
+## Deploy (Render)
+
+The site is a **static export**: `npm run build` writes the whole site to `out/`.
+
+1. Push this repo to GitHub.
+2. In Render: **New → Blueprint**, pick the repo, then **Apply**. `render.yaml` sets up a free static site (`simulacrum-landing`) that never sleeps.
+3. Every push to `main` redeploys automatically.
+
+To change where "ENTER SIMULACRUM" points, edit `NEXT_PUBLIC_APP_URL` in the Render dashboard and redeploy. The value is baked in at build time.
+
+To preview the static build locally, run `npm run build`, then `python -m http.server 4173 --directory out`.

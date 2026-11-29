@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>SIMULACRUM — demo product screens</title>
+<!--
+  Illustrative product screens for the landing-page demo.
+  Styled after SIM/apps/web (ivory/ink tokens, dark sidebar) and populated with
+  the seeded Kirana Kart project. Replace with real captures when available.
+  Render: npm run mockups   (one screen per #hash, see scripts/render-mockups.mjs)
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=block" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #F5F1E8; --surface: #FAF8F3; --sunken: #EEE9DF; --line: #DDD7CC;
+    --ink: #101010; --muted: #77736C; --good: #15803d; --good-fill: #e9f4ec;
+    --bad: #b91c1c; --bad-fill: #fbecec; --warn: #b45309; --warn-fill: #fdf2e4;
+    --ready: #0f766e; --review: #1d4ed8; --changes: #6d28d9;
+    --side: #101010; --rail: #080808; --side-surface: #242424; --side-line: #343434;
+    --sans: Inter, system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1440px; height: 900px; overflow: hidden; }
+  body { font-family: var(--sans); font-size: 13px; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+  .app { display: grid; grid-template-columns: 56px 228px 1fr; height: 900px; }
+  .rail { background: var(--rail); display: flex; flex-direction: column; align-items: center; gap: 18px; padding-top: 18px; }
+  .rail i { width: 22px; height: 22px; border-radius: 6px; border: 1.5px solid #3a3a3a; display: block; }
+  .rail i.on { border-color: #FAF8F3; }
+  .side { background: var(--side); color: #FAF8F3; display: flex; flex-direction: column; padding: 18px 14px; gap: 4px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .14em; font-size: 12px; padding: 0 8px 16px; }
+  .org { margin: 0 4px 14px; padding: 10px 12px; border: 1px solid var(--side-line); border-radius: 8px; background: var(--side-surface); }
+  .org b { display: block; font-size: 13px; } .org span { font-size: 11px; color: #9a958c; }
+  .nav { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 6px; color: #cfcac0; font-size: 13px; }
+  .nav.on { background: #FAF8F3; color: #101010; font-weight: 600; }
+  .nav .dot { margin-left: auto; font-size: 10px; background: #FAF8F3; color: #101010; border-radius: 9px; padding: 1px 7px; font-weight: 600; }
+  .nav.on .dot { background: #101010; color: #FAF8F3; }
+  .nav svg { width: 15px; height: 15px; flex: none; }
+  .side .sec { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; color: #77736C; padding: 14px 10px 6px; }
+  .me { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 12px 8px 0; border-top: 1px solid var(--side-line); }
+  .me small { display: block; color: #9a958c; font-size: 11px; }
+  .main { display: flex; flex-direction: column; min-width: 0; }
+  .top { height: 56px; display: flex; align-items: center; gap: 14px; padding: 0 28px; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .crumb { color: var(--muted); } .crumb b { color: var(--ink); font-weight: 600; }
+  .timer { margin-left: auto; font-family: var(--mono); font-size: 12px; display: flex; gap: 8px; align-items: center; }
+  .pill { font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); white-space: nowrap; }
+  .pill.ink { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+  .pill.good { background: var(--good-fill); color: var(--good); border-color: #c9e3d1; }
+  .pill.bad { background: var(--bad-fill); color: var(--bad); border-color: #f0cccc; }
+  .pill.warn { background: var(--warn-fill); color: var(--warn); border-color: #f3dcc0; }
+  .content { flex: 1; padding: 24px 28px; overflow: hidden; }
+  h1 { font-size: 22px; letter-spacing: -.02em; font-weight: 700; }
+  h2 { font-size: 15px; font-weight: 600; }
+  .sub { color: var(--muted); margin-top: 4px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 1px 2px rgba(16,16,16,.04); }
+  .av { width: 26px; height: 26px; border-radius: 50%; background: var(--sunken); border: 1px solid var(--line); display: inline-grid; place-items: center; font-size: 10px; font-weight: 600; color: var(--ink); flex: none; }
+  .av.ink { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+  .mono { font-family: var(--mono); }
+  .muted { color: var(--muted); }
+  .row { display: flex; align-items: center; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 6px; font-weight: 600; font-size: 12px; border: 1px solid var(--line); background: var(--surface); }
+  .btn.ink { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+  .screen { display: none; } .screen.on { display: contents; }
+
+  /* Board */
+  .cols { display: grid; grid-template-columns: repeat(4, 1fr) 300px; gap: 16px; margin-top: 20px; height: 740px; }
+  .col { background: var(--sunken); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .colh { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 12px; padding: 2px 4px 6px; }
+  .colh i { width: 8px; height: 8px; border-radius: 2px; display: block; }
+  .colh span { margin-left: auto; color: var(--muted); font-family: var(--mono); font-size: 11px; }
+  .tk { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .tk .t { font-weight: 600; line-height: 1.35; }
+  .tk .meta { display: flex; align-items: center; gap: 8px; }
+  .tk .meta .av { margin-left: auto; width: 22px; height: 22px; font-size: 9px; }
+  .bar { height: 4px; background: var(--sunken); border-radius: 4px; overflow: hidden; } .bar i { display: block; height: 100%; background: var(--ink); }
+  .aside { display: flex; flex-direction: column; gap: 14px; }
+  .aside .card { padding: 16px; }
+  .lbl { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; margin-bottom: 8px; }
+
+  /* KT */
+  .kt { display: grid; grid-template-columns: 280px 1fr 300px; gap: 20px; height: 800px; }
+  .mod { padding: 10px 12px; border-radius: 8px; display: flex; gap: 10px; align-items: flex-start; }
+  .mod.on { background: var(--surface); border: 1px solid var(--line); }
+  .mod .k { font-family: var(--mono); font-size: 10.5px; color: var(--muted); width: 38px; padding-top: 2px; }
+  .mod .ti { font-weight: 500; line-height: 1.35; }
+  .tick { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--line); flex: none; margin-left: auto; margin-top: 2px; display: grid; place-items: center; font-size: 9px; }
+  .tick.done { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+  .doc { padding: 32px 40px; overflow: hidden; }
+  .doc h1 { font-size: 30px; margin: 10px 0 6px; }
+  .doc p { font-size: 15px; line-height: 1.65; color: #2a2926; margin-top: 14px; max-width: 64ch; }
+  .vec { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 22px; }
+  .vec .card { padding: 14px; }
+  .cells { display: flex; gap: 3px; margin-top: 8px; } .cells i { flex: 1; height: 22px; border-radius: 3px; background: var(--sunken); }
+  .callout { margin-top: 22px; padding: 16px 18px; border-left: 3px solid var(--ink); background: var(--sunken); border-radius: 0 8px 8px 0; font-size: 14px; line-height: 1.55; }
+
+  /* Meeting */
+  .meet { display: grid; grid-template-columns: 1fr 360px; gap: 20px; height: 800px; }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; height: 690px; }
+  .tile { background: #121212; border-radius: 12px; position: relative; display: grid; place-items: center; overflow: hidden; color: #FAF8F3; }
+  .tile .orb { width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle at 38% 34%, #fff 0%, #F2F0E9 20%, rgba(242,240,233,.45) 50%, rgba(242,240,233,.05) 75%, transparent 100%); box-shadow: 0 0 80px rgba(242,240,233,.25); }
+  .tile .orb.dim { opacity: .45; transform: scale(.85); }
+  .tile .face { width: 110px; height: 110px; border-radius: 50%; background: #2a2a2a; display: grid; place-items: center; font-size: 34px; font-weight: 600; color: #d8d3c8; }
+  .tile .name { position: absolute; left: 14px; bottom: 12px; display: flex; gap: 8px; align-items: center; font-size: 12px; font-weight: 500; background: rgba(0,0,0,.55); padding: 5px 10px; border-radius: 6px; }
+  .tile.speaking { outline: 2px solid #FAF8F3; outline-offset: -2px; }
+  .wave { display: flex; gap: 3px; align-items: center; } .wave i { width: 3px; background: #FAF8F3; border-radius: 2px; display: block; }
+  .ctrl { display: flex; justify-content: center; gap: 12px; margin-top: 16px; }
+  .ctrl span { width: 44px; height: 44px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); display: grid; place-items: center; }
+  .ctrl span.end { background: var(--bad); border-color: var(--bad); width: 64px; border-radius: 22px; }
+  .tr { display: flex; flex-direction: column; gap: 14px; padding: 16px; height: 100%; }
+  .line { display: flex; gap: 10px; } .line p { line-height: 1.5; } .line b { font-size: 12px; } .line small { color: var(--muted); font-family: var(--mono); font-size: 10px; margin-left: 6px; }
+
+  /* Code */
+  .ide { display: grid; grid-template-columns: 240px 1fr; height: 844px; margin: -24px -28px; background: #0d0d0d; color: #d6d2c8; }
+  .tree { background: #121212; border-right: 1px solid #222; padding: 14px 10px; font-family: var(--mono); font-size: 12px; }
+  .tree div { padding: 4px 8px; border-radius: 4px; white-space: nowrap; } .tree .on { background: #232323; color: #fff; }
+  .tree .d { color: #8a857b; }
+  .editor { display: flex; flex-direction: column; min-width: 0; }
+  .tabs { display: flex; background: #121212; border-bottom: 1px solid #222; font-family: var(--mono); font-size: 12px; }
+  .tabs span { padding: 10px 16px; border-right: 1px solid #222; color: #8a857b; } .tabs .on { background: #0d0d0d; color: #fff; border-top: 2px solid #F2F0E9; }
+  .tabs .run { margin-left: auto; border: 0; } .tabs .run b { background: #F2F0E9; color: #101010; padding: 4px 10px; border-radius: 4px; font-size: 11px; }
+  pre { font-family: var(--mono); font-size: 13px; line-height: 1.7; padding: 16px 0; flex: 1; overflow: hidden; }
+  pre .ln { display: inline-block; width: 52px; text-align: right; padding-right: 18px; color: #4a4741; user-select: none; }
+  pre > span { display: block; white-space: pre; }
+  .kw { color: #c9b8ff; } .fn { color: #8fd3ff; } .st { color: #b8e0a0; } .cm { color: #6b675f; font-style: italic; } .nu { color: #f4c38a; } .hl { background: #1a1a1a; display: block; }
+  .term { height: 230px; border-top: 1px solid #222; background: #0a0a0a; font-family: var(--mono); font-size: 12px; padding: 12px 18px; line-height: 1.75; }
+  .term .ok { color: #7ed69b; } .term .p { color: #8a857b; }
+
+  /* PR */
+  .pr { display: grid; grid-template-columns: 1fr 300px; gap: 20px; margin-top: 18px; }
+  .diff { font-family: var(--mono); font-size: 12px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+  .diff .fh { padding: 9px 14px; background: var(--sunken); border-bottom: 1px solid var(--line); display: flex; gap: 10px; }
+  .diff div.l { padding: 2px 14px; white-space: pre; } .diff .add { background: #e9f4ec; } .diff .del { background: #fbecec; }
+  .cmt { display: flex; gap: 12px; padding: 14px 16px; }
+  .cmt p { line-height: 1.55; margin-top: 4px; }
+
+  /* Checks */
+  .check { display: flex; align-items: center; gap: 12px; padding: 13px 16px; border-bottom: 1px solid var(--line); }
+  .check:last-child { border-bottom: 0; }
+  .ic { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; flex: none; }
+  .ic.ok { background: var(--good-fill); color: var(--good); } .ic.no { background: var(--bad-fill); color: var(--bad); }
+
+  /* Chat */
+  .chat { display: grid; grid-template-columns: 260px 1fr; height: 844px; margin: -24px -28px; }
+  .chans { border-right: 1px solid var(--line); background: var(--surface); padding: 18px 12px; display: flex; flex-direction: column; gap: 2px; }
+  .ch { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 6px; } .ch.on { background: var(--sunken); font-weight: 600; }
+  .ch .n { margin-left: auto; font-size: 10px; background: var(--ink); color: var(--surface); border-radius: 9px; padding: 1px 7px; }
+  .msgs { display: flex; flex-direction: column; }
+  .msgs .head { padding: 16px 24px; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .stream { flex: 1; padding: 20px 24px; display: flex; flex-direction: column; gap: 18px; }
+  .m { display: flex; gap: 12px; } .m .av { width: 34px; height: 34px; font-size: 12px; }
+  .m p { line-height: 1.55; margin-top: 3px; max-width: 70ch; }
+  .m .att { margin-top: 8px; display: inline-flex; gap: 10px; align-items: center; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-family: var(--mono); font-size: 12px; }
+  .compose { margin: 0 24px 20px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--muted); display: flex; }
+
+  /* Notifications */
+  .nt { display: flex; gap: 14px; padding: 16px 18px; border-bottom: 1px solid var(--line); align-items: flex-start; }
+  .nt.unread { background: #fffdf8; } .nt.unread::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); margin-top: 10px; margin-left: -8px; }
+  .nt p { line-height: 1.5; } .nt .when { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--muted); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="rail"><i class="on"></i><i></i><i></i><i></i></div>
+  <aside class="side">
+    <div class="brand">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/><circle cx="12" cy="12" r="3"/></svg>
+      SIMULACRUM
+    </div>
+    <div class="org"><b>Kirana Kart</b><span>Search relevance · Sprint 1 of 3</span></div>
+    <div id="nav"></div>
+    <div class="me"><span class="av" style="background:#FAF8F3">AS</span><div>Aarav S.<small>Engineering intern</small></div></div>
+  </aside>
+  <main class="main">
+    <div class="top"><div class="crumb" id="crumb"></div>
+      <div class="timer"><span class="pill">Day 3 of 10</span><span class="pill ink">● 02:14:36</span></div>
+    </div>
+    <div class="content" id="content"></div>
+  </main>
+</div>
+
+<script>
+const I = {
+  today:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  board:'<rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="10" rx="1"/><rect x="17" y="4" width="4" height="13" rx="1"/>',
+  inbox:'<path d="M3 13h5l2 3h4l2-3h5"/><path d="M5 5h14l2 8v6H3v-6z"/>',
+  chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+  meet:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>',
+  kt:'<path d="M4 5h7v14H4zM13 5h7v14h-7z"/>',
+  repo:'<path d="M6 3v12M18 9v12M6 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM18 3a3 3 0 1 0 0 6"/>',
+  bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20h4"/>',
+};
+const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
+const NAV = [['today','Today'],['board','Board'],['inbox','Inbox','3'],['chat','Chat Center','5'],['meet','Meetings'],['kt','Knowledge Transfer'],['repo','Repository'],['bell','Notifications','4']];
+
+const S = {};
+S.board = { nav:'board', crumb:'Kirana Kart / <b>Board</b> / Sprint 1', html:`
+  <div class="row"><div><h1>Sprint 1 — Can we even measure this?</h1><div class="sub">Know what today's search actually scores, and own a way to measure any change to it.</div></div>
+  <div class="row" style="margin-left:auto"><span class="pill">21 pts</span><span class="pill good">3 pts done</span><span class="btn ink">+ Ticket</span></div></div>
+  <div class="cols">
+    <div class="col"><div class="colh"><i style="background:#77736C"></i>To do<span>2</span></div>
+      <div class="tk"><div class="row"><span class="mono muted">KIR-4</span><span class="pill" style="margin-left:auto">3 pts</span></div><div class="t">Write Rohit the memo he asked for</div><div class="meta"><span class="pill">writing</span><span class="av">AS</span></div></div>
+      <div class="tk"><div class="row"><span class="mono muted">KIR-5</span><span class="pill" style="margin-left:auto">2 pts</span></div><div class="t">Spike: call a hosted embeddings API instead</div><div class="meta"><span class="pill">spike</span><span class="av">AS</span></div></div>
+    </div>
+    <div class="col"><div class="colh"><i style="background:var(--ready)"></i>In progress<span>1</span></div>
+      <div class="tk" style="border-color:#101010"><div class="row"><span class="mono muted">KIR-3</span><span class="pill" style="margin-left:auto">8 pts</span></div><div class="t">A relationship test set, and the protocol for scoring it</div><div class="bar"><i style="width:62%"></i></div><div class="meta"><span class="pill warn">due Thu</span><span class="mono muted" style="font-size:11px">5/8 checks</span><span class="av">AS</span></div></div>
+    </div>
+    <div class="col"><div class="colh"><i style="background:var(--review)"></i>In review<span>1</span></div>
+      <div class="tk"><div class="row"><span class="mono muted">KIR-2</span><span class="pill" style="margin-left:auto">5 pts</span></div><div class="t">Measure the search Kirana Kart has today</div><div class="meta"><span class="pill">PR #7</span><span class="pill good">CI passed</span><span class="av ink">AR</span></div></div>
+    </div>
+    <div class="col"><div class="colh"><i style="background:var(--good)"></i>Done<span>1</span></div>
+      <div class="tk"><div class="row"><span class="mono muted">KIR-1</span><span class="pill" style="margin-left:auto">3 pts</span></div><div class="t">Corpus and vocabulary pipeline</div><div class="meta"><span class="pill good">✓ merged</span><span class="av">AS</span></div></div>
+    </div>
+    <div class="aside">
+      <div class="card"><div class="lbl">Sprint goal</div><p style="line-height:1.5">Baseline the current search, then build a test set the client agrees with.</p></div>
+      <div class="card"><div class="lbl">Burndown</div>
+        <svg viewBox="0 0 260 110" width="100%"><path d="M0 10 L260 100" stroke="#DDD7CC" stroke-dasharray="4 4" fill="none"/><path d="M0 10 L52 18 L104 40 L130 52" stroke="#101010" stroke-width="2.5" fill="none"/><circle cx="130" cy="52" r="4" fill="#101010"/></svg>
+        <div class="row muted" style="font-size:11px;justify-content:space-between"><span class="mono">Day 1</span><span class="mono">Day 10</span></div></div>
+      <div class="card"><div class="lbl">Up next</div>
+        <div class="row" style="margin-bottom:10px"><span class="av ink">PD</span><div><b>Daily standup</b><div class="muted" style="font-size:12px">Priya Deshmukh · 10:00</div></div></div>
+        <div class="row"><span class="av">AR</span><div><b>Review on PR #7</b><div class="muted" style="font-size:12px">Arjun · requested</div></div></div></div>
+    </div>
+  </div>`};
+
+S.kt = { nav:'kt', crumb:'Kirana Kart / <b>Knowledge Transfer</b> / KT-1', html:`
+  <div class="kt">
+    <div>
+      <div class="lbl" style="padding:0 12px">Modules · 2 of 15 complete</div>
+      ${[['KT-1','Turning words into numbers','on'],['KT-2','How to tell whether search is any good','done'],['KT-3','Measuring how alike two words are','done'],['KT-4','Writing a recommendation someone can act on',''],['KT-5','Checking a suggestion against the client’s rules',''],['KT-6','Reading a training curve',''],['KT-7','Sampling windows and context','']].map(([k,t,s])=>`<div class="mod ${s==='on'?'on':''}"><span class="k">${k}</span><span class="ti">${t}</span><span class="tick ${s==='done'?'done':''}">${s==='done'?'✓':''}</span></div>`).join('')}
+    </div>
+    <div class="card doc">
+      <div class="row"><span class="pill">KT-1</span><span class="pill">18 min</span><span class="pill good">In progress</span></div>
+      <h1>Turning words into numbers</h1>
+      <div class="muted">Before we can score search, the system has to know that “atta” and “wheat flour” are close.</div>
+      <p>A search box only sees strings. To a computer, <b>“chawal”</b> and <b>“rice”</b> are as different as “rice” and “detergent”. The fix is to give every word a position in space, so that words used in similar places end up near each other.</p>
+      <div class="vec">
+        <div class="card"><div class="lbl">One-hot · 48,210 dims</div><div class="mono" style="font-size:12px">rice</div><div class="cells">${Array.from({length:18},(_,i)=>`<i style="${i===7?'background:#101010':''}"></i>`).join('')}</div><div class="muted" style="margin-top:8px;font-size:12px">Every word is equally far from every other.</div></div>
+        <div class="card"><div class="lbl">Embedding · 300 dims</div><div class="mono" style="font-size:12px">rice</div><div class="cells">${[.9,.3,.6,.15,.8,.45,.7,.25,.55,.95,.35,.65,.2,.85,.4,.75,.5,.3].map(o=>`<i style="background:rgba(16,16,16,${o})"></i>`).join('')}</div><div class="muted" style="margin-top:8px;font-size:12px">Meaning is spread across dimensions.</div></div>
+      </div>
+      <div class="callout"><b>Why it matters for Kirana Kart:</b> customers search in Hindi, English and both at once. Embeddings let “doodh” find milk without a hand-written synonym for every pair.</div>
+    </div>
+    <div class="aside">
+      <div class="card" style="padding:16px"><div class="lbl">Presented by</div><div class="row"><span class="av ink">AR</span><div><b>Arjun</b><div class="muted" style="font-size:12px">Senior engineer</div></div></div></div>
+      <div class="card" style="padding:16px"><div class="lbl">Check your understanding</div><p style="line-height:1.5;margin-bottom:12px">Why can’t cosine similarity work on one-hot vectors?</p>
+        <div style="display:flex;flex-direction:column;gap:8px">${['They are too large to store','Every pair is orthogonal','They contain negative values'].map((o,i)=>`<div class="row" style="padding:9px 10px;border:1px solid ${i===1?'#101010':'var(--line)'};border-radius:6px;${i===1?'background:var(--sunken)':''}"><span class="tick ${i===1?'done':''}" style="margin-left:0">${i===1?'✓':''}</span>${o}</div>`).join('')}</div></div>
+      <div class="card" style="padding:16px"><div class="lbl">Linked tickets</div><div class="row"><span class="mono muted">KIR-1</span>Corpus and vocabulary pipeline</div><div class="row" style="margin-top:8px"><span class="mono muted">KIR-3</span>Relationship test set</div></div>
+    </div>
+  </div>`};
+
+const wave = n => `<span class="wave">${Array.from({length:n},(_,i)=>`<i style="height:${[6,12,18,10,14,8,16][i%7]}px"></i>`).join('')}</span>`;
+S.meetings = { nav:'meet', crumb:'Kirana Kart / <b>Meetings</b> / Ticket planning', html:`
+  <div class="meet">
+    <div>
+      <div class="row" style="margin-bottom:14px"><h1>Ticket planning — Sprint 1</h1><span class="pill bad" style="margin-left:8px">● Live</span><span class="pill" style="margin-left:auto">18:42</span></div>
+      <div class="tiles">
+        <div class="tile speaking"><div class="orb"></div><div class="name">${wave(7)} Priya Deshmukh · PM</div></div>
+        <div class="tile"><div class="orb dim"></div><div class="name">Arjun · Senior engineer</div></div>
+        <div class="tile"><div class="orb dim"></div><div class="name">Rohit Nanda · Client</div></div>
+        <div class="tile"><div class="face">AS</div><div class="name">You</div></div>
+      </div>
+      <div class="ctrl"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#101010" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#101010" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg></span><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#101010" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><span class="end"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M3 14c5-5 13-5 18 0l-2 3-4-1v-3c-2-.6-4-.6-6 0v3l-4 1z"/></svg></span></div>
+    </div>
+    <div class="card" style="overflow:hidden"><div class="tr">
+      <div class="lbl" style="margin:0">Agenda</div>
+      ${['Walk through KIR-1 → KIR-5','Agree how we score “better”','Estimates and owners'].map((a,i)=>`<div class="row"><span class="tick ${i===0?'done':''}" style="margin-left:0">${i===0?'✓':''}</span>${a}</div>`).join('')}
+      <div class="lbl" style="margin:10px 0 0">Live transcript</div>
+      <div class="line"><span class="av">RN</span><div><b>Rohit Nanda</b><small>18:02</small><p>Customers type “atta” and get nothing. That’s the number I care about.</p></div></div>
+      <div class="line"><span class="av ink">PD</span><div><b>Priya Deshmukh</b><small>18:21</small><p>Then KIR-2 comes first: we measure today’s search before we promise anything.</p></div></div>
+      <div class="line"><span class="av">AR</span><div><b>Arjun</b><small>18:33</small><p>I’d size KIR-3 at 8. The scoring protocol is the hard part, not the data.</p></div></div>
+      <div class="line"><span class="av" style="background:#FAF8F3">AS</span><div><b>You</b><small>18:40</small><p>Agreed — I’ll draft the protocol and share it before standup.</p></div></div>
+    </div></div>
+  </div>`};
+
+const code = [
+  ['cm','# pipeline/vocab.py — build the vocabulary from the order-search corpus'],
+  ['','<span class="kw">from</span> collections <span class="kw">import</span> Counter'],
+  ['','<span class="kw">from</span> .tokenize <span class="kw">import</span> <span class="fn">normalise</span>, <span class="fn">split_mixed_script</span>'],
+  ['',''],
+  ['','MIN_COUNT = <span class="nu">5</span>'],
+  ['',''],
+  ['','<span class="kw">def</span> <span class="fn">build_vocab</span>(lines: list[str]) -&gt; dict[str, int]:'],
+  ['','    <span class="st">"""Map every token seen ≥ MIN_COUNT times to a stable index."""</span>'],
+  ['','    counts = Counter()'],
+  ['hl','    <span class="kw">for</span> line <span class="kw">in</span> lines:'],
+  ['hl','        counts.update(<span class="fn">split_mixed_script</span>(<span class="fn">normalise</span>(line)))'],
+  ['','    kept = [w <span class="kw">for</span> w, c <span class="kw">in</span> counts.most_common() <span class="kw">if</span> c &gt;= MIN_COUNT]'],
+  ['','    <span class="kw">return</span> {w: i <span class="kw">for</span> i, w <span class="kw">in</span> <span class="fn">enumerate</span>(kept)}'],
+  ['',''],
+  ['','<span class="kw">def</span> <span class="fn">subsample</span>(word: str, freq: float, t: float = <span class="nu">1e-5</span>) -&gt; float:'],
+  ['','    <span class="cm"># Mikolov et al.: drop very frequent words like "ka", "the"</span>'],
+  ['','    <span class="kw">return</span> <span class="nu">1</span> - (t / freq) ** <span class="nu">0.5</span>'],
+];
+S.workspace = { nav:'repo', crumb:'Kirana Kart / <b>Workspace</b> / kirana-search', html:`
+  <div class="ide">
+    <div class="tree">
+      <div class="d">▾ kirana-search</div><div class="d">&nbsp;&nbsp;▾ pipeline</div><div>&nbsp;&nbsp;&nbsp;&nbsp;tokenize.py</div><div class="on">&nbsp;&nbsp;&nbsp;&nbsp;vocab.py</div><div>&nbsp;&nbsp;&nbsp;&nbsp;corpus.py</div>
+      <div class="d">&nbsp;&nbsp;▾ eval</div><div>&nbsp;&nbsp;&nbsp;&nbsp;score.py</div><div>&nbsp;&nbsp;&nbsp;&nbsp;relations.tsv</div><div class="d">&nbsp;&nbsp;▸ tests</div><div>&nbsp;&nbsp;README.md</div>
+      <div style="margin-top:18px;color:#8a857b">⎇ kir-1-vocab</div>
+    </div>
+    <div class="editor">
+      <div class="tabs"><span class="on">vocab.py</span><span>tokenize.py</span><span>score.py</span><span class="run"><b>▶ Run tests</b></span></div>
+      <pre>${code.map(([c,l],i)=>`<span class="${c==='hl'?'hl':''}"><span class="ln">${i+1}</span>${c==='cm'?`<span class="cm">${l}</span>`:l}</span>`).join('')}</pre>
+      <div class="term"><div class="p">$ pytest tests/test_vocab.py -q</div><div>collected 9 items</div><div class="ok">tests/test_vocab.py ......... [100%]</div><div class="ok">9 passed in 1.84s</div><div class="p">$ git commit -m "KIR-1: mixed-script tokens, min-count 5"</div><div>[kir-1-vocab 4e1c2a7] 2 files changed, 41 insertions(+)</div></div>
+    </div>
+  </div>`};
+
+S.repository = { nav:'repo', crumb:'Kirana Kart / <b>Repository</b> / Pull request #7', html:`
+  <div class="row"><h1>KIR-2: Measure the search Kirana Kart has today</h1><span class="mono muted" style="font-size:18px">#7</span></div>
+  <div class="row" style="margin-top:8px"><span class="pill good">Open</span><span class="muted">kir-2-baseline → main · 3 commits · 4 files</span></div>
+  <div class="pr">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="diff"><div class="fh"><b>eval/score.py</b><span class="muted" style="margin-left:auto">+38 −4</span></div>
+        <div class="l"> def recall_at_k(results, relevant, k=10):</div>
+        <div class="l del">-    hits = [r for r in results if r in relevant]</div>
+        <div class="l add">+    hits = [r for r in results[:k] if r in relevant]</div>
+        <div class="l add">+    if not relevant:</div>
+        <div class="l add">+        return None  # excluded from the mean, reported separately</div>
+        <div class="l">     return len(hits) / len(relevant)</div>
+      </div>
+      <div class="card"><div class="cmt"><span class="av ink">AR</span><div><b>Arjun</b> <span class="muted">reviewed · 12 min ago</span><p>Good catch on the cut-off at <span class="mono">k</span>. Queries with no relevant products shouldn’t drag the mean to zero — say in the memo how many there are, Rohit will ask.</p></div></div>
+        <div class="cmt" style="border-top:1px solid var(--line)"><span class="av" style="background:#FAF8F3">AS</span><div><b>You</b> <span class="muted">just now</span><p>Added — 312 of 4,000 queries have no relevant product. Reported as a separate line.</p></div></div></div>
+    </div>
+    <div class="aside">
+      <div class="card" style="padding:16px"><div class="lbl">Checks</div>${[['Unit tests','ok'],['Lint','ok'],['Hidden acceptance','ok']].map(([n])=>`<div class="row" style="margin-bottom:8px"><span class="ic ok">✓</span>${n}<span class="muted mono" style="margin-left:auto;font-size:11px">passed</span></div>`).join('')}</div>
+      <div class="card" style="padding:16px"><div class="lbl">Baseline today</div><div class="row" style="justify-content:space-between;margin-bottom:6px"><span>Recall@10</span><b class="mono">0.41</b></div><div class="row" style="justify-content:space-between;margin-bottom:6px"><span>MRR</span><b class="mono">0.33</b></div><div class="row" style="justify-content:space-between"><span>Zero-result rate</span><b class="mono">17.8%</b></div></div>
+      <div class="card" style="padding:16px"><div class="lbl">Reviewers</div><div class="row"><span class="av ink">AR</span>Arjun<span class="pill good" style="margin-left:auto">approved</span></div></div>
+      <span class="btn ink" style="justify-content:center">Merge pull request</span>
+    </div>
+  </div>`};
+
+S.sandbox = { nav:'board', crumb:'Kirana Kart / <b>KIR-3</b> / Sandbox run', html:`
+  <div class="row"><span class="mono muted">KIR-3</span><span class="pill">8 pts</span><span class="pill warn">In progress</span></div>
+  <h1 style="margin-top:8px">A relationship test set, and the protocol for scoring it</h1>
+  <div class="pr">
+    <div class="card"><div class="row" style="padding:14px 16px;border-bottom:1px solid var(--line)"><b>Sandbox run #14</b><span class="muted">kir-3-relations @ 9b2f1d0</span><span class="pill" style="margin-left:auto">41.2s</span><span class="pill good">5 / 6 passed</span></div>
+      ${[['ok','Test set loads and has ≥ 400 relations','0.4s'],['ok','Every relation names its category (synonym, brand, Hinglish)','0.2s'],['ok','Scoring is deterministic across 3 seeds','12.8s'],['ok','Protocol rejects pairs not in the vocabulary','0.3s'],['no','Baseline score reproduces within ±0.01','18.1s'],['ok','Report lists the excluded pairs','0.1s']].map(([s,n,t])=>`<div class="check"><span class="ic ${s}">${s==='ok'?'✓':'✕'}</span><span>${n}</span><span class="mono muted" style="margin-left:auto;font-size:11px">${t}</span></div>`).join('')}
+      <div style="margin:0 16px 16px;padding:12px 14px;background:var(--bad-fill);border-radius:8px;font-family:var(--mono);font-size:12px;color:var(--bad);line-height:1.6">AssertionError: expected 0.410 ± 0.01, got 0.394<br/><span style="color:#77736C">hint: is the test split sampled before or after deduplication?</span></div>
+    </div>
+    <div class="aside">
+      <div class="card" style="padding:16px"><div class="lbl">Acceptance</div><div class="bar" style="height:8px"><i style="width:83%"></i></div><div class="row muted" style="margin-top:8px;font-size:12px;justify-content:space-between"><span>5 of 6 checks</span><span>83%</span></div></div>
+      <div class="card" style="padding:16px"><div class="lbl">History</div>${[['#14','5/6'],['#13','4/6'],['#12','2/6']].map(([r,s])=>`<div class="row" style="margin-bottom:8px"><span class="mono">${r}</span><span class="muted" style="margin-left:auto">${s}</span></div>`).join('')}</div>
+      <span class="btn ink" style="justify-content:center">▶ Re-run checks</span>
+    </div>
+  </div>`};
+
+S.chat = { nav:'chat', crumb:'Kirana Kart / <b>Chat Center</b> / #kirana-search', html:`
+  <div class="chat">
+    <div class="chans"><div class="lbl" style="padding:0 10px">Channels</div>
+      <div class="ch on"># kirana-search<span class="n">3</span></div><div class="ch"># standup</div><div class="ch"># random</div>
+      <div class="lbl" style="padding:14px 10px 0">Direct</div>
+      <div class="ch"><span class="av ink" style="width:22px;height:22px;font-size:9px">PD</span>Priya Deshmukh<span class="n">1</span></div>
+      <div class="ch"><span class="av" style="width:22px;height:22px;font-size:9px">AR</span>Arjun<span class="n">1</span></div>
+      <div class="ch"><span class="av" style="width:22px;height:22px;font-size:9px">NE</span>Neha</div>
+      <div class="ch"><span class="av" style="width:22px;height:22px;font-size:9px">RN</span>Rohit Nanda · client</div>
+    </div>
+    <div class="msgs"><div class="head"><h2># kirana-search</h2><div class="muted" style="font-size:12px">Search relevance for Kirana Kart · 5 members</div></div>
+      <div class="stream">
+        <div class="m"><span class="av">RN</span><div><b>Rohit Nanda</b> <span class="muted" style="font-size:11px">09:12</span><p>Quick one — my ops lead says “maida” and “all purpose flour” are the same thing for us. Can the test set reflect that?</p></div></div>
+        <div class="m"><span class="av ink">PD</span><div><b>Priya Deshmukh</b> <span class="muted" style="font-size:11px">09:20</span><p>Yes. Aarav, can you add a Hinglish category to KIR-3 and tag those pairs? Keep the count visible in the report.</p></div></div>
+        <div class="m"><span class="av" style="background:#FAF8F3">AS</span><div><b>You</b> <span class="muted" style="font-size:11px">09:34</span><p>On it. Pushed 46 new pairs, all tagged. Sandbox run is going now.</p><span class="att">⎇ kir-3-relations · 9b2f1d0</span></div></div>
+        <div class="m"><span class="av">AR</span><div><b>Arjun</b> <span class="muted" style="font-size:11px">09:41</span><p>One check failed — the baseline doesn’t reproduce. Look at where you dedupe before you split. Happy to pair at 11.</p></div></div>
+      </div>
+      <div class="compose">Message #kirana-search</div>
+    </div>
+  </div>`};
+
+S.notifications = { nav:'bell', crumb:'Kirana Kart / <b>Notifications</b>', html:`
+  <div class="row"><h1>Notifications</h1><span class="pill" style="margin-left:10px">4 new</span><span class="btn" style="margin-left:auto">Mark all read</span></div>
+  <div class="card" style="margin-top:18px;overflow:hidden">
+    ${[['AR','ink','<b>Arjun</b> approved your pull request <b>#7 · KIR-2</b>','2m',1],['','', '<b>Sandbox</b> finished run #14 on <b>KIR-3</b> — 5 of 6 checks passed','9m',1],['PD','ink','<b>Priya Deshmukh</b> moved <b>KIR-4</b> into this sprint and assigned it to you','24m',1],['RN','','<b>Rohit Nanda</b> mentioned you in <b>#kirana-search</b>','41m',1],['','','<b>Daily standup</b> starts in 15 minutes','1h',0],['PD','ink','<b>Priya Deshmukh</b> scheduled <b>Ticket evaluation</b> for Friday 16:00','3h',0],['AR','','<b>Arjun</b> published <b>KT-3 · Measuring how alike two words are</b>','Yesterday',0]].map(([a,c,t,w,u])=>`<div class="nt ${u?'unread':''}">${a?`<span class="av ${c}">${a}</span>`:`<span class="av" style="background:var(--ink);color:#FAF8F3">✓</span>`}<p>${t}</p><span class="when">${w}</span></div>`).join('')}
+  </div>`};
+
+const key = (location.hash || '#board').slice(1);
+const s = S[key] || S.board;
+document.getElementById('nav').innerHTML = NAV.map(([k,l,n]) => `<div class="nav ${k===s.nav?'on':''}">${icon(k)}${l}${n?`<span class="dot">${n}</span>`:''}</div>`).join('');
+document.getElementById('crumb').innerHTML = s.crumb;
+document.getElementById('content').innerHTML = s.html;
+</script>
+</body>
+</html>

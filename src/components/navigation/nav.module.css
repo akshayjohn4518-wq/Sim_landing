@@ -1,0 +1,185 @@
+.bar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  color: #fff;
+  /* Inverts against whatever is underneath: legible on ivory, ink and imagery. */
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: var(--nav-h);
+  padding-inline: var(--gutter);
+  max-width: var(--max);
+  margin-inline: auto;
+}
+.inner > * {
+  pointer-events: auto;
+}
+
+.brand {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+
+.links {
+  display: none;
+  gap: clamp(1rem, 2vw, 2.25rem);
+}
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding: 0.5rem 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.linkNum {
+  opacity: 0.5;
+}
+.link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.2rem;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s var(--ease-expo);
+}
+.link:hover::after,
+.link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.enter {
+  display: none;
+}
+
+.menuBtn {
+  display: inline-grid;
+}
+.burger {
+  position: relative;
+  display: block;
+  width: 1.25rem;
+  height: 0.6rem;
+}
+.burger i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 0.4s var(--ease-expo), top 0.4s var(--ease-expo);
+}
+.burger i:first-child {
+  top: 0;
+}
+.burger i:last-child {
+  top: calc(100% - 1.5px);
+}
+
+@media (min-width: 768px) {
+  .enter {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 1024px) {
+  .links {
+    display: flex;
+  }
+  .menuBtn {
+    display: none;
+  }
+}
+
+/* ---------------- Mobile menu ---------------- */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--gutter) calc(var(--gutter) + env(safe-area-inset-bottom));
+  background: var(--bg);
+  color: var(--fg);
+  visibility: hidden;
+  clip-path: inset(0% 0% 100% 0%);
+  overflow-y: auto;
+}
+.menuTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--nav-h);
+  flex: none;
+}
+.menuClose {
+  min-height: 44px;
+  min-width: 44px;
+}
+.menuList {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+  padding-block: 2rem;
+}
+.menuRow {
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+}
+.menuRow:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.menuLink {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 9vw, 3.5rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.menuFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  gap: 1rem;
+}
+.menuEnter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}

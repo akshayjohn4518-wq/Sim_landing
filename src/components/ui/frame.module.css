@@ -1,0 +1,205 @@
+.frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: var(--frame);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex: none;
+  height: 2.25rem;
+  padding: 0 0.9rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+.dots {
+  display: inline-flex;
+  gap: 0.35rem;
+}
+.dots i {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+}
+.barTitle {
+  font-size: 0.625rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pending {
+  margin-left: auto;
+  font-size: 0.5625rem;
+  padding: 0.2rem 0.5rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.viewport {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  transform-origin: 50% 0%;
+}
+
+.placeholder {
+  position: absolute;
+  inset: 0;
+  padding: 6%;
+  background-image: radial-gradient(var(--frame-ink) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+/* Shared shapes */
+.block,
+.head,
+.rule,
+.title,
+.tile,
+.meetBar {
+  display: block;
+  background: var(--frame-ink);
+  border-radius: 3px;
+}
+.rule {
+  height: 0.45rem;
+  flex: none;
+}
+.title {
+  height: 1.1rem;
+  width: 55%;
+  background: var(--line-strong);
+  opacity: 0.6;
+}
+.head {
+  height: 0.6rem;
+  width: 50%;
+  background: var(--line-strong);
+  opacity: 0.6;
+}
+.avatar {
+  display: block;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+}
+
+/* Board */
+.cols {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4%;
+  height: 100%;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.col .block {
+  border: 1px solid var(--line);
+  background: transparent;
+}
+
+/* KT / code */
+.split {
+  display: grid;
+  grid-template-columns: 26% 1fr;
+  gap: 5%;
+  height: 100%;
+}
+.side,
+.doc,
+.code,
+.feed,
+.checks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.side {
+  padding-right: 8%;
+  border-right: 1px solid var(--line);
+}
+.code {
+  gap: 0.65rem;
+  font-size: 0;
+}
+.diff {
+  background: var(--line-strong);
+}
+
+/* Meetings */
+.meet {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr auto;
+  gap: 4%;
+  height: 100%;
+}
+.tile {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  background: transparent;
+}
+.tile .avatar {
+  width: 22%;
+  height: auto;
+  aspect-ratio: 1;
+}
+.meetBar {
+  grid-column: 1 / -1;
+  height: 0.9rem;
+  width: 40%;
+  justify-self: center;
+  border-radius: 999px;
+}
+
+/* Feed / chat */
+.msg {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.msgR {
+  flex-direction: row-reverse;
+  margin-left: 18%;
+}
+
+/* Sandbox checks */
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--line);
+}
+.dot {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--line-strong);
+  flex: none;
+}
+.dotOff {
+  background: transparent;
+  border: 1px solid var(--line-strong);
+}

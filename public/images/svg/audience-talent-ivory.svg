@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2000" viewBox="0 0 1600 2000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E6E3DA"/>
+      <stop offset="1" stop-color="#F6F4EE"/>
+    </linearGradient>
+    <radialGradient id="vig" cx="50%" cy="48%" r="75%">
+      <stop offset="0.55" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.28"/>
+    </radialGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="softer" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="57"/></filter>
+    <filter id="haze" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+  </defs>
+  <rect width="1600" height="2000" fill="url(#bg)"/>
+  <defs><linearGradient id="door1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.7"/></linearGradient></defs><circle cx="800" cy="800" r="640" fill="#FFFFFF" opacity="0.5" filter="url(#softer)"/><rect x="512" y="240" width="576" height="1160" fill="url(#door1)"/><polygon points="512.0,1400.0 1088.0,1400.0 1520.0,2000.0 80.0,2000.0" fill="#FFFFFF" opacity="0.35" filter="url(#haze)"/><defs>
+      <linearGradient id="fg3" x1="0" y1="1400" x2="0" y2="2000" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.35" stop-color="#fff" stop-opacity="0.6"/><stop offset="1" stop-color="#fff" stop-opacity="1"/>
+      </linearGradient>
+      <mask id="fm2"><rect x="0" y="1400" width="1600" height="600" fill="url(#fg3)"/></mask>
+    </defs>
+    <g mask="url(#fm2)" stroke="#080808" stroke-opacity="0.072" stroke-width="1"><line x1="800" y1="1400" x2="-960.0" y2="2000"/><line x1="800" y1="1400" x2="-740.0" y2="2000"/><line x1="800" y1="1400" x2="-520.0" y2="2000"/><line x1="800" y1="1400" x2="-300.0" y2="2000"/><line x1="800" y1="1400" x2="-80.0" y2="2000"/><line x1="800" y1="1400" x2="140.0" y2="2000"/><line x1="800" y1="1400" x2="360.0" y2="2000"/><line x1="800" y1="1400" x2="580.0" y2="2000"/><line x1="800" y1="1400" x2="800.0" y2="2000"/><line x1="800" y1="1400" x2="1020.0" y2="2000"/><line x1="800" y1="1400" x2="1240.0" y2="2000"/><line x1="800" y1="1400" x2="1460.0" y2="2000"/><line x1="800" y1="1400" x2="1680.0" y2="2000"/><line x1="800" y1="1400" x2="1900.0" y2="2000"/><line x1="800" y1="1400" x2="2120.0" y2="2000"/><line x1="800" y1="1400" x2="2340.0" y2="2000"/><line x1="800" y1="1400" x2="2560.0" y2="2000"/><line x1="0" y1="1403.8" x2="1600" y2="1403.8"/><line x1="0" y1="1417.4" x2="1600" y2="1417.4"/><line x1="0" y1="1442.4" x2="1600" y2="1442.4"/><line x1="0" y1="1479.9" x2="1600" y2="1479.9"/><line x1="0" y1="1530.6" x2="1600" y2="1530.6"/><line x1="0" y1="1595.0" x2="1600" y2="1595.0"/><line x1="0" y1="1673.8" x2="1600" y2="1673.8"/><line x1="0" y1="1767.2" x2="1600" y2="1767.2"/><line x1="0" y1="1875.9" x2="1600" y2="1875.9"/><line x1="0" y1="2000.0" x2="1600" y2="2000.0"/></g><ellipse cx="800" cy="1720" rx="144" ry="24" fill="#8E8A80" opacity="0.8" filter="url(#soft)"/><g opacity="1">
+    <defs>
+      <linearGradient id="gt4" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="rgb(221,219,212)"/><stop offset="1" stop-color="rgb(205,203,195)"/>
+      </linearGradient>
+      <linearGradient id="gl5" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(202,199,191)"/><stop offset="1" stop-color="rgb(186,183,174)"/>
+      </linearGradient>
+      <linearGradient id="gr6" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(189,186,177)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+      </linearGradient>
+    </defs>
+    <polygon points="800.0,1560.0 869.3,1600.0 800.0,1640.0 730.7,1600.0" fill="url(#gt4)"/>
+    <polygon points="730.7,1600.0 800.0,1640.0 800.0,1720.0 730.7,1680.0" fill="url(#gl5)"/>
+    <polygon points="800.0,1640.0 869.3,1600.0 869.3,1680.0 800.0,1720.0" fill="url(#gr6)"/>
+    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round">
+      <polygon points="800.0,1560.0 869.3,1600.0 869.3,1680.0 800.0,1720.0 730.7,1680.0 730.7,1600.0"/><polyline points="730.7,1600.0 800.0,1640.0 869.3,1600.0"/><line x1="800" y1="1640" x2="800" y2="1720"/>
+    </g>
+    
+  </g>
+  <rect width="1600" height="2000" fill="url(#vig)"/>
+  <rect width="1600" height="2000" filter="url(#grain)" opacity="0.07" style="mix-blend-mode:overlay"/>
+</svg>
