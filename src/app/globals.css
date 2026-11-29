@@ -74,6 +74,24 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   column-gap: var(--col-gap);
 }
 
+/* Theme transition (src/lib/theme-transition.ts): the new snapshot is revealed
+   by a scripted ink clip-path; the old one stays put underneath. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+/* While switching, colour transitions are frozen so the new state is captured
+   fully formed (no fading inside the ink). */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+}
+
 /* Theme-dependent art: render both, show one. Hidden lazy images never load. */
 .art-ivory { display: none !important; }
 :root[data-theme="light"] .art-ivory { display: block !important; }

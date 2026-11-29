@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useSyncExternalStore } from "react";
+import { transitionTheme } from "@/lib/theme-transition";
 
 export type Theme = "light" | "dark";
 export const THEME_KEY = "simulacrum-theme";
@@ -51,8 +52,13 @@ export function useTheme() {
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
-  const toggle = useCallback(() => {
-    apply(read() === "dark" ? "light" : "dark", true);
+  /**
+   * Switch theme. Pass the toggle's centre to spread the new theme out of it
+   * with the ink transition; without an origin the change is instant.
+   */
+  const toggle = useCallback((origin?: { x: number; y: number }) => {
+    const next: Theme = read() === "dark" ? "light" : "dark";
+    transitionTheme(() => apply(next, true), origin);
   }, []);
 
   return { theme, toggle };

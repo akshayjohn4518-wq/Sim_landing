@@ -10,7 +10,11 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
     <button
       type="button"
       className={`${styles.iconBtn} ${className}`}
-      onClick={toggle}
+      onClick={(e) => {
+        // Ink spreads from the centre of this exact button.
+        const r = e.currentTarget.getBoundingClientRect();
+        toggle({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+      }}
       aria-label={theme ? `Switch to ${next} theme` : "Toggle colour theme"}
       title={theme ? `Switch to ${next} theme` : "Toggle colour theme"}
     >
