@@ -2,7 +2,8 @@
 
 import { useRef } from "react";
 import { idea } from "@/content/copy";
-import { gsap, SplitText, useGSAP } from "@/lib/gsap";
+import { gsap, SplitText } from "@/lib/gsap";
+import { useDeferredGSAP } from "@/hooks/useDeferredGSAP";
 import { createPinnedSection, fadeInSection, fillWords, revealImage } from "@/lib/animations";
 import { EASE, MQ } from "@/lib/motion-config";
 import { ChapterLabel } from "../ui/ChapterLabel";
@@ -12,7 +13,7 @@ import s from "./idea.module.css";
 export function Idea() {
   const root = useRef<HTMLElement>(null);
 
-  useGSAP(
+  useDeferredGSAP(
     () => {
       const q = gsap.utils.selector(root);
       const mm = gsap.matchMedia();

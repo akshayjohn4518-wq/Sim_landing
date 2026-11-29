@@ -2,7 +2,8 @@
 
 import { useRef, useState } from "react";
 import { pillars } from "@/content/copy";
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { useDeferredGSAP } from "@/hooks/useDeferredGSAP";
 import { CLIP_FULL } from "@/lib/animations";
 import { EASE, MQ } from "@/lib/motion-config";
 import { scrollToTarget } from "@/lib/scroll";
@@ -29,7 +30,7 @@ export function PillarSlider() {
   const goRef = useRef<(i: number) => void>(() => {});
   const [active, setActive] = useState(0);
 
-  useGSAP(
+  useDeferredGSAP(
     (_ctx, contextSafe) => {
       const q = gsap.utils.selector(root);
       const goTo = contextSafe!((next: number) => {

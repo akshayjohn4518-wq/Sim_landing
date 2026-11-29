@@ -14,6 +14,7 @@ npm run start      # serve the production build
 npm run lint
 npm run art        # regenerate the abstract artwork in public/images
 npm run mockups    # re-render the demo product screens into public/product (needs Chrome/Edge)
+npm run variants   # write responsive size variants (400–2560px) for every image — run after art/mockups
 ```
 
 Requires Node 20+ (tested on Node 24).
@@ -75,6 +76,18 @@ public/images     generated art (ink + ivory variants), public/product (screensh
 - **Lenis** smooth scrolling runs on GSAP's ticker and drives `ScrollTrigger.update`. It's disabled for touch devices and reduced motion. Native scrolling, keyboard and find-in-page keep working.
 - **Animated properties:** only `transform`, `opacity` and `clip-path`. `ScrollTrigger.refresh()` runs after fonts and the window load.
 - **Slider sync:** the chapter sliders keep scroll position and state in sync. On desktop, clicking a thumbnail scrolls to that chapter's position.
+
+## Mobile performance
+
+- **Responsive images:** every image has 400/640/1080/1600/2560px variants, and a custom `next/image` loader (`src/lib/image-loader.ts`) serves the smallest one that fits the screen. Phones download roughly a third of what desktops do.
+- **Lighter setup on phones:**
+  - Lenis smooth scroll is only loaded on mouse/trackpad devices.
+  - Text reveals are a single fade instead of SplitText.
+  - Orbs drop blur filters.
+  - Orb loops pause off-screen.
+  - The Workspace accordion only renders the open item's screen.
+- **Deferred animation setup:** below-the-fold sections build their GSAP timelines in idle time (`useDeferredGSAP`). The first screen becomes interactive sooner.
+- **Fast first screen:** the hero animates in pure CSS, so it doesn't wait for JavaScript.
 
 ## Theme
 

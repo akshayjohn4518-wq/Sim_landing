@@ -29,7 +29,6 @@
   min-height: 44px;
   margin-left: calc(var(--size) / -2);
   margin-top: calc(var(--size) / -2);
-  will-change: transform, opacity;
 }
 .breath {
   position: relative;
@@ -115,6 +114,14 @@
   }
   .orb {
     --size: calc(var(--s) * 1.9vw);
+  }
+  /* Phones: same look from gradients alone — no blur filter, no large shadow. */
+  .body {
+    box-shadow: none;
+  }
+  .core {
+    filter: none;
+    background: radial-gradient(circle, #fff 0%, #fff 45%, rgba(255, 255, 255, 0) 100%);
   }
   .body2 {
     grid-column: 1 / -1;

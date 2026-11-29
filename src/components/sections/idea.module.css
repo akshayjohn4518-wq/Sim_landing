@@ -126,7 +126,8 @@
   }
   .figB {
     grid-column: 4 / span 9;
-    margin-top: -2rem;
+    margin-top: 0.5rem;
+    margin-bottom: 0;
   }
   .body {
     grid-column: 1 / -1;

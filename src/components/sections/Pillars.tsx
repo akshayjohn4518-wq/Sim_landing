@@ -2,7 +2,8 @@
 
 import { useRef } from "react";
 import { pillars } from "@/content/copy";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap } from "@/lib/gsap";
+import { useDeferredGSAP } from "@/hooks/useDeferredGSAP";
 import { revealText } from "@/lib/animations";
 import { MQ } from "@/lib/motion-config";
 import { ChapterLabel } from "../ui/ChapterLabel";
@@ -12,7 +13,7 @@ import s from "./sections.module.css";
 export function Pillars() {
   const root = useRef<HTMLElement>(null);
 
-  useGSAP(
+  useDeferredGSAP(
     () => {
       const mm = gsap.matchMedia();
       mm.add(MQ.motion, () => {

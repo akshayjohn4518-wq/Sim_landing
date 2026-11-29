@@ -14,6 +14,24 @@ type El = Element | string;
 
 const isHeading = (el: Element) => /^H[1-6]$/.test(el.tagName);
 
+/**
+ * Phones get a single-block reveal instead of SplitText: splitting text into
+ * per-line/per-word nodes costs layout time on slower CPUs and the effect is
+ * barely visible on a narrow screen.
+ */
+const isPhone = () => window.matchMedia("(max-width: 767.98px)").matches;
+
+function blockReveal(el: Element, trigger: El, start: string, delay = 0, scroll = true) {
+  return gsap.from(el, {
+    y: 28,
+    autoAlpha: 0,
+    duration: 0.9,
+    delay,
+    ease: EASE.out,
+    scrollTrigger: scroll ? { trigger, start, once: true } : undefined,
+  });
+}
+
 /* ------------------------------------------------------------------ */
 /* Text                                                                */
 /* ------------------------------------------------------------------ */
@@ -46,6 +64,8 @@ export function revealText(el: Element, opts: RevealTextOptions = {}) {
     onReady,
   } = opts;
 
+  if (isPhone()) return blockReveal(el, trigger, start, delay, scroll);
+
   const type = by === "lines" ? "lines" : by === "words" ? "lines,words" : "lines,words,chars";
 
   return SplitText.create(el, {
@@ -75,6 +95,7 @@ export function revealText(el: Element, opts: RevealTextOptions = {}) {
 
 /** Scroll-scrubbed word "fill": words go from muted to full ink. */
 export function fillWords(el: Element, trigger: El, start = "top 75%", end = "bottom 40%") {
+  if (isPhone()) return blockReveal(el, trigger, "top 88%");
   return SplitText.create(el, {
     type: "words",
     autoSplit: true,

@@ -3,15 +3,18 @@ import type { NextConfig } from "next";
 /**
  * Static export: `npm run build` writes a self-contained site to ./out,
  * served as a Render static site (no server, never sleeps).
- * Images are pre-sized WebP from the art/mockup scripts, so the runtime
- * image optimizer isn't needed.
+ * There is no image optimizer at runtime, so a custom loader serves
+ * pre-generated size variants (see scripts/make-variants.mjs).
  */
 const nextConfig: NextConfig = {
   output: "export",
   reactStrictMode: true,
   trailingSlash: true,
   images: {
-    unoptimized: true,
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
+    deviceSizes: [400, 640, 1080, 1600, 2560],
+    imageSizes: [200, 400],
   },
 };
 

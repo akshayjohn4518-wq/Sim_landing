@@ -3,7 +3,8 @@
 import { useRef } from "react";
 import { finale } from "@/content/copy";
 import { site } from "@/config/site";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap } from "@/lib/gsap";
+import { useDeferredGSAP } from "@/hooks/useDeferredGSAP";
 import { fadeInSection, revealText } from "@/lib/animations";
 import { EASE, MQ } from "@/lib/motion-config";
 import { scrollToTarget } from "@/lib/scroll";
@@ -15,7 +16,7 @@ import s from "./finale.module.css";
 export function Finale() {
   const root = useRef<HTMLElement>(null);
 
-  useGSAP(
+  useDeferredGSAP(
     () => {
       const q = gsap.utils.selector(root);
       const mm = gsap.matchMedia();

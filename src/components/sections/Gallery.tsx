@@ -2,7 +2,8 @@
 
 import { useRef } from "react";
 import { gallery } from "@/content/copy";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap } from "@/lib/gsap";
+import { useDeferredGSAP } from "@/hooks/useDeferredGSAP";
 import { createParallax, revealImage, revealText } from "@/lib/animations";
 import { EASE, MQ } from "@/lib/motion-config";
 import { ChapterLabel } from "../ui/ChapterLabel";
@@ -16,7 +17,7 @@ const DRIFT = [-6, 10, -4, 8, -8, 6];
 export function Gallery() {
   const root = useRef<HTMLElement>(null);
 
-  useGSAP(
+  useDeferredGSAP(
     () => {
       const q = gsap.utils.selector(root);
       const mm = gsap.matchMedia();

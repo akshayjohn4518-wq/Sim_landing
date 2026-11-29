@@ -2,7 +2,8 @@
 
 import { useRef } from "react";
 import { intelligence } from "@/content/copy";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { useDeferredGSAP } from "@/hooks/useDeferredGSAP";
 import { animateOrb, createPinnedSection, revealText } from "@/lib/animations";
 import { EASE, MQ } from "@/lib/motion-config";
 import { ChapterLabel } from "../ui/ChapterLabel";
@@ -19,7 +20,7 @@ const ORBS = [
 export function Intelligence() {
   const root = useRef<HTMLElement>(null);
 
-  useGSAP(
+  useDeferredGSAP(
     () => {
       const q = gsap.utils.selector(root);
       const orbs = q("[data-orb]");
@@ -28,7 +29,16 @@ export function Intelligence() {
 
       mm.add(MQ.motion, () => {
         // Independent breathing — always on, never synchronised.
-        orbs.forEach((orb, i) => animateOrb(orb.querySelector("[data-breath]")!, orb.querySelector("[data-halo]")!, i));
+        const loops = orbs.map((orb, i) =>
+          animateOrb(orb.querySelector("[data-breath]")!, orb.querySelector("[data-halo]")!, i).pause(),
+        );
+        // Only breathe while the section is on screen — no idle work elsewhere.
+        ScrollTrigger.create({
+          trigger: root.current,
+          start: "top bottom",
+          end: "bottom top",
+          onToggle: (self) => loops.forEach((l) => (self.isActive ? l.play() : l.pause())),
+        });
         gsap.set(orbs, { opacity: 0.22, scale: 0.86 });
         gsap.set(glows, { opacity: 0 });
         revealText(q("[data-anim='headline']")[0], { by: "lines", start: "top 75%" });

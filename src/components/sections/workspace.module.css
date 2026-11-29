@@ -107,10 +107,16 @@
   }
   .inlineFrame {
     display: block;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 4 / 3;
     margin-bottom: 1.5rem;
   }
   .panelInner {
     padding-left: 0;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .inlineFrame {
+    aspect-ratio: 1 / 1;
   }
 }

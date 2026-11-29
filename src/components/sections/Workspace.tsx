@@ -2,7 +2,8 @@
 
 import { useRef, useState } from "react";
 import { workspace } from "@/content/copy";
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { useDeferredGSAP } from "@/hooks/useDeferredGSAP";
 import { CLIP_FULL, revealImage, revealText } from "@/lib/animations";
 import { EASE, MQ } from "@/lib/motion-config";
 import { scrollToTarget } from "@/lib/scroll";
@@ -26,7 +27,7 @@ export function Workspace() {
   const goRef = useRef<(i: number) => void>(() => {});
   const [active, setActive] = useState(0);
 
-  useGSAP(
+  useDeferredGSAP(
     (_ctx, contextSafe) => {
       const q = gsap.utils.selector(root);
       const goTo = contextSafe!((next: number) => {
@@ -137,7 +138,7 @@ export function Workspace() {
 
       <div ref={stage} className={s.stage}>
         <div className={`container grid12 ${s.grid}`}>
-          <div className={s.list} role="tablist" aria-label="Workspace surfaces" aria-orientation="vertical" onKeyDown={onKey}>
+          <div className={s.list} role="group" aria-label="Workspace surfaces" onKeyDown={onKey}>
             {ITEMS.map((it, i) => (
               <div key={it.key} className={s.item} data-active={i === active} data-anim="item">
                 <button
@@ -146,10 +147,8 @@ export function Workspace() {
                   }}
                   id={`ws-tab-${i}`}
                   type="button"
-                  role="tab"
-                  aria-selected={i === active}
+                  aria-expanded={i === active}
                   aria-controls={`ws-panel-${i}`}
-                  tabIndex={i === active ? 0 : -1}
                   className={s.tab}
                   onClick={() => select(i)}
                 >
@@ -159,13 +158,15 @@ export function Workspace() {
                   <span className={`label muted ${s.num}`}>{String(i + 1).padStart(2, "0")}</span>
                   <span className={s.title}>{it.title}</span>
                 </button>
-                <div id={`ws-panel-${i}`} role="tabpanel" aria-labelledby={`ws-tab-${i}`} className={s.panel}>
+                <div id={`ws-panel-${i}`} role="region" aria-labelledby={`ws-tab-${i}`} className={s.panel}>
                   <div className={s.panelInner}>
                     <p className="body">{it.body}</p>
-                    {/* Inline frame — shown in the stacked (mobile/tablet) layout only. */}
-                    <div className={s.inlineFrame}>
-                      <ScreenshotFrame shot={it.key} sizes="100vw" />
-                    </div>
+                    {/* Inline frame — stacked (mobile/tablet) layout only; only the open item renders one. */}
+                    {i === active && (
+                      <div className={s.inlineFrame}>
+                        <ScreenshotFrame shot={it.key} sizes="100vw" />
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>

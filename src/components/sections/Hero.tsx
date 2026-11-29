@@ -39,7 +39,11 @@ export function Hero() {
           .fromTo(img, { scale: 1.35 }, { scale: 1 }, 0);
 
         // 3. Figure caption + intro copy.
-        revealText(q("[data-anim='intro']")[0], { by: "lines", trigger: q("[data-anim='intro']")[0], start: "top 88%" });
+        // Phones see the intro in the first screen, so it animates in CSS (no JS
+        // wait, better LCP). Larger screens reveal it on scroll.
+        if (!window.matchMedia("(max-width: 767.98px)").matches) {
+          revealText(q("[data-anim='intro']")[0], { by: "lines", trigger: q("[data-anim='intro']")[0], start: "top 88%" });
+        }
 
         if (desktop) {
           // Wordmark recedes as you leave the first screen.

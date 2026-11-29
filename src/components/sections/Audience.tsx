@@ -2,7 +2,8 @@
 
 import { useRef } from "react";
 import { audience } from "@/content/copy";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap } from "@/lib/gsap";
+import { useDeferredGSAP } from "@/hooks/useDeferredGSAP";
 import { createParallax, fadeInSection, revealImage, revealText } from "@/lib/animations";
 import { MQ } from "@/lib/motion-config";
 import { ChapterLabel } from "../ui/ChapterLabel";
@@ -13,7 +14,7 @@ import s from "./audience.module.css";
 export function Audience() {
   const root = useRef<HTMLElement>(null);
 
-  useGSAP(
+  useDeferredGSAP(
     () => {
       const q = gsap.utils.selector(root);
       const mm = gsap.matchMedia();
