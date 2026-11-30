@@ -21,35 +21,38 @@ const SVG_OUT = path.join(root, "public", "images", "svg");
 /* Palettes                                                            */
 /* ------------------------------------------------------------------ */
 const PALETTES = {
+  // Bone + Oxide: espresso darks, bone lights; warm oxide only in light sources.
   ink: {
     name: "ink",
-    bgTop: "#121211",
-    bgBottom: "#040404",
-    shadow: [6, 6, 6],
-    lit: [96, 94, 89],
-    edge: "#F2F0E9",
+    bgTop: "#1A1512",
+    bgBottom: "#0A0807",
+    shadow: [10, 8, 7],
+    lit: [104, 92, 82],
+    edge: "#EDE6DA",
     edgeOpacity: 0.22,
-    light: "#F2F0E9",
-    line: "#F2F0E9",
-    lineOpacity: 0.16,
+    light: "#F6D9C6",
+    accent: "#D9653F",
+    line: "#EDE6DA",
+    lineOpacity: 0.15,
     grain: 0.09,
     floorShadow: "#000000",
     vignette: 0.75,
   },
   ivory: {
     name: "ivory",
-    bgTop: "#E6E3DA",
-    bgBottom: "#F6F4EE",
-    shadow: [176, 172, 162],
-    lit: [255, 254, 250],
-    edge: "#080808",
+    bgTop: "#E2DACB",
+    bgBottom: "#F1ECE3",
+    shadow: [180, 168, 152],
+    lit: [255, 251, 244],
+    edge: "#15110E",
     edgeOpacity: 0.18,
-    light: "#FFFFFF",
-    line: "#080808",
+    light: "#FFF6EE",
+    accent: "#C2502E",
+    line: "#15110E",
     lineOpacity: 0.12,
     grain: 0.07,
-    floorShadow: "#8E8A80",
-    vignette: 0.28,
+    floorShadow: "#8A7C6C",
+    vignette: 0.26,
   },
 };
 
@@ -127,7 +130,7 @@ function cube(cx, cy, s, p, { lit = 1, edges = true, core = false, opacity = 1 }
     ${edges ? `<g fill="none" stroke="${p.edge}" stroke-opacity="${p.edgeOpacity}" stroke-width="${Math.max(1, s / 160)}" stroke-linejoin="round">
       <polygon points="${pts([T, UR, LR, B, LL, UL])}"/><polyline points="${pts([UL, C, UR])}"/><line x1="${C[0]}" y1="${C[1]}" x2="${B[0]}" y2="${B[1]}"/>
     </g>` : ""}
-    ${core ? `<circle cx="${cx}" cy="${cy}" r="${s * 0.34}" fill="${p.light}" opacity="0.5" filter="url(#soft)"/>
+    ${core ? `<circle cx="${cx}" cy="${cy}" r="${s * 0.34}" fill="${p.accent}" opacity="0.55" filter="url(#soft)"/>
       <circle cx="${cx}" cy="${cy}" r="${s * 0.125}" fill="${p.light}" opacity="0.95"/>` : ""}
   </g>`;
 }

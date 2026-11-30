@@ -91,7 +91,7 @@ public/images     generated art (ink + ivory variants), public/product (screensh
 
 ## Theme
 
-- Light (ivory `#F2F0E9` / ink `#080808`) and dark.
+- **Bone + Oxide** palette: light (bone `#E9E3D8` / espresso ink `#15110E`) and dark (espresso `#110E0C` / bone `#EDE6DA`), with one oxide accent (`#C2502E` light, `#D9653F` dark) used sparingly: chapter numbers, indicators, CTA hover, focus and selection. The art and orb cores carry the same warmth. The product screens keep the app's own palette on purpose.
 - An inline `<head>` script applies the stored or system theme before first paint, so there's no flash.
 - The toggle saves to `localStorage` (`simulacrum-theme`). Until you choose, the site follows the OS.
 - The Intelligence and Finale sections are always dark by design.

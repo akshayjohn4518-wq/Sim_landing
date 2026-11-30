@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1600" viewBox="0 0 2400 1600">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#E6E3DA"/>
-      <stop offset="1" stop-color="#F6F4EE"/>
+      <stop offset="0" stop-color="#E2DACB"/>
+      <stop offset="1" stop-color="#F1ECE3"/>
     </linearGradient>
     <radialGradient id="vig" cx="50%" cy="48%" r="75%">
       <stop offset="0.55" stop-color="#000" stop-opacity="0"/>
-      <stop offset="1" stop-color="#000" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.26"/>
     </radialGradient>
     <filter id="grain" x="0" y="0" width="100%" height="100%">
       <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" stitchTiles="stitch"/>
@@ -17,90 +17,90 @@
     <filter id="haze" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="11"/></filter>
   </defs>
   <rect width="2400" height="1600" fill="url(#bg)"/>
-  <circle cx="1200" cy="800.0000000000001" r="432" fill="#FFFFFF" opacity="0.8" filter="url(#softer)"/><ellipse cx="1200" cy="880.0000000000001" rx="1320" ry="60" fill="#FFFFFF" opacity="0.066" filter="url(#softer)"/>
-   <line x1="0" y1="880.0000000000001" x2="2400" y2="880.0000000000001" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.7142857142857142"/><defs>
+  <circle cx="1200" cy="800.0000000000001" r="432" fill="#FFF6EE" opacity="0.8" filter="url(#softer)"/><ellipse cx="1200" cy="880.0000000000001" rx="1320" ry="60" fill="#FFF6EE" opacity="0.066" filter="url(#softer)"/>
+   <line x1="0" y1="880.0000000000001" x2="2400" y2="880.0000000000001" stroke="#FFF6EE" stroke-opacity="0.22" stroke-width="1.7142857142857142"/><defs>
       <linearGradient id="fg2" x1="0" y1="880.0000000000001" x2="0" y2="1600" gradientUnits="userSpaceOnUse">
         <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.35" stop-color="#fff" stop-opacity="0.6"/><stop offset="1" stop-color="#fff" stop-opacity="1"/>
       </linearGradient>
       <mask id="fm1"><rect x="0" y="880.0000000000001" width="2400" height="719.9999999999999" fill="url(#fg2)"/></mask>
     </defs>
-    <g mask="url(#fm1)" stroke="#080808" stroke-opacity="0.12" stroke-width="1.3333333333333333"><line x1="1200" y1="880.0000000000001" x2="-1440.0" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="-1284.7" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="-1129.4" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="-974.1" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="-818.8" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="-663.5" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="-508.2" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="-352.9" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="-197.6" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="-42.4" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="112.9" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="268.2" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="423.5" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="578.8" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="734.1" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="889.4" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="1044.7" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="1200.0" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="1355.3" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="1510.6" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="1665.9" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="1821.2" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="1976.5" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="2131.8" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="2287.1" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="2442.4" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="2597.6" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="2752.9" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="2908.2" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="3063.5" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="3218.8" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="3374.1" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="3529.4" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="3684.7" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="3840.0" y2="1600"/><line x1="0" y1="881.6" x2="2400" y2="881.6"/><line x1="0" y1="887.4" x2="2400" y2="887.4"/><line x1="0" y1="898.1" x2="2400" y2="898.1"/><line x1="0" y1="914.1" x2="2400" y2="914.1"/><line x1="0" y1="935.7" x2="2400" y2="935.7"/><line x1="0" y1="963.2" x2="2400" y2="963.2"/><line x1="0" y1="996.8" x2="2400" y2="996.8"/><line x1="0" y1="1036.7" x2="2400" y2="1036.7"/><line x1="0" y1="1083.0" x2="2400" y2="1083.0"/><line x1="0" y1="1136.0" x2="2400" y2="1136.0"/><line x1="0" y1="1195.7" x2="2400" y2="1195.7"/><line x1="0" y1="1262.4" x2="2400" y2="1262.4"/><line x1="0" y1="1336.0" x2="2400" y2="1336.0"/><line x1="0" y1="1416.7" x2="2400" y2="1416.7"/><line x1="0" y1="1504.7" x2="2400" y2="1504.7"/><line x1="0" y1="1600.0" x2="2400" y2="1600.0"/></g><ellipse cx="648" cy="1212" rx="216" ry="40" fill="#8E8A80" opacity="0.55" filter="url(#soft)"/><ellipse cx="1200" cy="1001.6" rx="172.79999999999998" ry="40" fill="#8E8A80" opacity="0.55" filter="url(#soft)"/><ellipse cx="1752" cy="1212" rx="216" ry="40" fill="#8E8A80" opacity="0.55" filter="url(#soft)"/><ellipse cx="1200" cy="1485.6" rx="244.8" ry="40" fill="#8E8A80" opacity="0.55" filter="url(#soft)"/><g opacity="1">
+    <g mask="url(#fm1)" stroke="#15110E" stroke-opacity="0.12" stroke-width="1.3333333333333333"><line x1="1200" y1="880.0000000000001" x2="-1440.0" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="-1284.7" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="-1129.4" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="-974.1" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="-818.8" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="-663.5" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="-508.2" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="-352.9" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="-197.6" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="-42.4" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="112.9" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="268.2" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="423.5" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="578.8" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="734.1" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="889.4" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="1044.7" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="1200.0" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="1355.3" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="1510.6" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="1665.9" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="1821.2" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="1976.5" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="2131.8" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="2287.1" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="2442.4" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="2597.6" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="2752.9" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="2908.2" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="3063.5" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="3218.8" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="3374.1" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="3529.4" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="3684.7" y2="1600"/><line x1="1200" y1="880.0000000000001" x2="3840.0" y2="1600"/><line x1="0" y1="881.6" x2="2400" y2="881.6"/><line x1="0" y1="887.4" x2="2400" y2="887.4"/><line x1="0" y1="898.1" x2="2400" y2="898.1"/><line x1="0" y1="914.1" x2="2400" y2="914.1"/><line x1="0" y1="935.7" x2="2400" y2="935.7"/><line x1="0" y1="963.2" x2="2400" y2="963.2"/><line x1="0" y1="996.8" x2="2400" y2="996.8"/><line x1="0" y1="1036.7" x2="2400" y2="1036.7"/><line x1="0" y1="1083.0" x2="2400" y2="1083.0"/><line x1="0" y1="1136.0" x2="2400" y2="1136.0"/><line x1="0" y1="1195.7" x2="2400" y2="1195.7"/><line x1="0" y1="1262.4" x2="2400" y2="1262.4"/><line x1="0" y1="1336.0" x2="2400" y2="1336.0"/><line x1="0" y1="1416.7" x2="2400" y2="1416.7"/><line x1="0" y1="1504.7" x2="2400" y2="1504.7"/><line x1="0" y1="1600.0" x2="2400" y2="1600.0"/></g><ellipse cx="648" cy="1212" rx="216" ry="40" fill="#8A7C6C" opacity="0.55" filter="url(#soft)"/><ellipse cx="1200" cy="1001.6" rx="172.79999999999998" ry="40" fill="#8A7C6C" opacity="0.55" filter="url(#soft)"/><ellipse cx="1752" cy="1212" rx="216" ry="40" fill="#8A7C6C" opacity="0.55" filter="url(#soft)"/><ellipse cx="1200" cy="1485.6" rx="244.8" ry="40" fill="#8A7C6C" opacity="0.55" filter="url(#soft)"/><g opacity="1">
     <defs>
       <linearGradient id="gt3" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="rgb(251,250,246)"/><stop offset="1" stop-color="rgb(225,223,217)"/>
+        <stop offset="0" stop-color="rgb(251,247,239)"/><stop offset="1" stop-color="rgb(227,219,209)"/>
       </linearGradient>
       <linearGradient id="gl4" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="rgb(219,217,210)"/><stop offset="1" stop-color="rgb(193,190,181)"/>
+        <stop offset="0" stop-color="rgb(221,214,203)"/><stop offset="1" stop-color="rgb(197,186,172)"/>
       </linearGradient>
       <linearGradient id="gr5" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="rgb(198,195,187)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+        <stop offset="0" stop-color="rgb(201,191,178)"/><stop offset="1" stop-color="rgb(183,171,156)"/>
       </linearGradient>
     </defs>
     <polygon points="648.0,720.0 855.8,840.0 648.0,960.0 440.2,840.0" fill="url(#gt3)"/>
     <polygon points="440.2,840.0 648.0,960.0 648.0,1200.0 440.2,1080.0" fill="url(#gl4)"/>
     <polygon points="648.0,960.0 855.8,840.0 855.8,1080.0 648.0,1200.0" fill="url(#gr5)"/>
-    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1.5" stroke-linejoin="round">
+    <g fill="none" stroke="#15110E" stroke-opacity="0.18" stroke-width="1.5" stroke-linejoin="round">
       <polygon points="648.0,720.0 855.8,840.0 855.8,1080.0 648.0,1200.0 440.2,1080.0 440.2,840.0"/><polyline points="440.2,840.0 648.0,960.0 855.8,840.0"/><line x1="648" y1="960" x2="648" y2="1200"/>
     </g>
     
   </g><g opacity="1">
     <defs>
       <linearGradient id="gt6" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="rgb(251,250,246)"/><stop offset="1" stop-color="rgb(225,223,217)"/>
+        <stop offset="0" stop-color="rgb(251,247,239)"/><stop offset="1" stop-color="rgb(227,219,209)"/>
       </linearGradient>
       <linearGradient id="gl7" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="rgb(219,217,210)"/><stop offset="1" stop-color="rgb(193,190,181)"/>
+        <stop offset="0" stop-color="rgb(221,214,203)"/><stop offset="1" stop-color="rgb(197,186,172)"/>
       </linearGradient>
       <linearGradient id="gr8" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="rgb(198,195,187)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+        <stop offset="0" stop-color="rgb(201,191,178)"/><stop offset="1" stop-color="rgb(183,171,156)"/>
       </linearGradient>
     </defs>
     <polygon points="1200.0,608.0 1366.3,704.0 1200.0,800.0 1033.7,704.0" fill="url(#gt6)"/>
     <polygon points="1033.7,704.0 1200.0,800.0 1200.0,992.0 1033.7,896.0" fill="url(#gl7)"/>
     <polygon points="1200.0,800.0 1366.3,704.0 1366.3,896.0 1200.0,992.0" fill="url(#gr8)"/>
-    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1.2" stroke-linejoin="round">
+    <g fill="none" stroke="#15110E" stroke-opacity="0.18" stroke-width="1.2" stroke-linejoin="round">
       <polygon points="1200.0,608.0 1366.3,704.0 1366.3,896.0 1200.0,992.0 1033.7,896.0 1033.7,704.0"/><polyline points="1033.7,704.0 1200.0,800.0 1366.3,704.0"/><line x1="1200" y1="800" x2="1200" y2="992"/>
     </g>
     
   </g><g opacity="1">
     <defs>
       <linearGradient id="gt9" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="rgb(251,250,246)"/><stop offset="1" stop-color="rgb(225,223,217)"/>
+        <stop offset="0" stop-color="rgb(251,247,239)"/><stop offset="1" stop-color="rgb(227,219,209)"/>
       </linearGradient>
       <linearGradient id="gl10" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="rgb(219,217,210)"/><stop offset="1" stop-color="rgb(193,190,181)"/>
+        <stop offset="0" stop-color="rgb(221,214,203)"/><stop offset="1" stop-color="rgb(197,186,172)"/>
       </linearGradient>
       <linearGradient id="gr11" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="rgb(198,195,187)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+        <stop offset="0" stop-color="rgb(201,191,178)"/><stop offset="1" stop-color="rgb(183,171,156)"/>
       </linearGradient>
     </defs>
     <polygon points="1752.0,720.0 1959.8,840.0 1752.0,960.0 1544.2,840.0" fill="url(#gt9)"/>
     <polygon points="1544.2,840.0 1752.0,960.0 1752.0,1200.0 1544.2,1080.0" fill="url(#gl10)"/>
     <polygon points="1752.0,960.0 1959.8,840.0 1959.8,1080.0 1752.0,1200.0" fill="url(#gr11)"/>
-    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1.5" stroke-linejoin="round">
+    <g fill="none" stroke="#15110E" stroke-opacity="0.18" stroke-width="1.5" stroke-linejoin="round">
       <polygon points="1752.0,720.0 1959.8,840.0 1959.8,1080.0 1752.0,1200.0 1544.2,1080.0 1544.2,840.0"/><polyline points="1544.2,840.0 1752.0,960.0 1959.8,840.0"/><line x1="1752" y1="960" x2="1752" y2="1200"/>
     </g>
     
   </g><g opacity="1">
     <defs>
       <linearGradient id="gt12" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="rgb(251,250,246)"/><stop offset="1" stop-color="rgb(225,223,217)"/>
+        <stop offset="0" stop-color="rgb(251,247,239)"/><stop offset="1" stop-color="rgb(227,219,209)"/>
       </linearGradient>
       <linearGradient id="gl13" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="rgb(219,217,210)"/><stop offset="1" stop-color="rgb(193,190,181)"/>
+        <stop offset="0" stop-color="rgb(221,214,203)"/><stop offset="1" stop-color="rgb(197,186,172)"/>
       </linearGradient>
       <linearGradient id="gr14" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="rgb(198,195,187)"/><stop offset="1" stop-color="rgb(179,175,166)"/>
+        <stop offset="0" stop-color="rgb(201,191,178)"/><stop offset="1" stop-color="rgb(183,171,156)"/>
       </linearGradient>
     </defs>
     <polygon points="1200.0,928.0 1435.6,1064.0 1200.0,1200.0 964.4,1064.0" fill="url(#gt12)"/>
     <polygon points="964.4,1064.0 1200.0,1200.0 1200.0,1472.0 964.4,1336.0" fill="url(#gl13)"/>
     <polygon points="1200.0,1200.0 1435.6,1064.0 1435.6,1336.0 1200.0,1472.0" fill="url(#gr14)"/>
-    <g fill="none" stroke="#080808" stroke-opacity="0.18" stroke-width="1.7" stroke-linejoin="round">
+    <g fill="none" stroke="#15110E" stroke-opacity="0.18" stroke-width="1.7" stroke-linejoin="round">
       <polygon points="1200.0,928.0 1435.6,1064.0 1435.6,1336.0 1200.0,1472.0 964.4,1336.0 964.4,1064.0"/><polyline points="964.4,1064.0 1200.0,1200.0 1435.6,1064.0"/><line x1="1200" y1="1200" x2="1200" y2="1472"/>
     </g>
     
-  </g><circle cx="1200" cy="960" r="28.8" fill="#FFFFFF" opacity="0.95" filter="url(#haze)"/>
+  </g><circle cx="1200" cy="960" r="28.8" fill="#FFF6EE" opacity="0.95" filter="url(#haze)"/>
   <rect width="2400" height="1600" fill="url(#vig)"/>
   <rect width="2400" height="1600" filter="url(#grain)" opacity="0.07" style="mix-blend-mode:overlay"/>
 </svg>

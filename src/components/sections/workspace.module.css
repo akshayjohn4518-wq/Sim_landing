@@ -39,7 +39,7 @@
 .track i {
   position: absolute;
   inset: 0;
-  background: var(--fg);
+  background: var(--accent);
   transform-origin: top center;
 }
 .num {

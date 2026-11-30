@@ -1,22 +1,26 @@
 /* SIMULACRUM design tokens */
 :root {
-  --ivory: #f2f0e9;
-  --ink: #080808;
-  --ink-2: #0b0b0b;
-  --grey: #8e8e93;
+  --ivory: #ede6da; /* bone (light text on dark) */
+  --ink: #110e0c; /* espresso */
+  --ink-2: #15110e;
+  --grey: #988c80;
   --white: #ffffff;
 
   /* Semantic (light default) */
-  --bg: var(--ivory);
-  --bg-elev: #e9e6dd;
-  --fg: var(--ink);
-  --fg-soft: rgba(8, 8, 8, 0.72);
-  --muted: #6c6c70; /* AA on ivory for small text */
-  --line: rgba(8, 8, 8, 0.14);
-  --line-strong: rgba(8, 8, 8, 0.32);
-  --frame: #e4e1d8;
-  --frame-ink: rgba(8, 8, 8, 0.08);
-  --focus: var(--ink);
+  --bone: #e9e3d8;
+  --bg: var(--bone);
+  --bg-elev: #dfd7c9;
+  --fg: var(--ink-2);
+  --fg-soft: rgba(21, 17, 14, 0.74);
+  --muted: #6e6358; /* AA (4.6:1) on bone for small text */
+  --line: rgba(21, 17, 14, 0.14);
+  --line-strong: rgba(21, 17, 14, 0.32);
+  --frame: #ded6c8;
+  --frame-ink: rgba(21, 17, 14, 0.08);
+  /* Oxide accent — used sparingly (chapter numbers, indicators, CTA, focus) */
+  --accent: #c2502e; /* 5.1:1 on bone */
+  --on-accent: #ffffff;
+  --focus: var(--accent);
 
   /* Layout */
   --gutter: clamp(1.25rem, 2.4vw, 2.5rem);
@@ -35,15 +39,17 @@
 :root[data-theme="dark"],
 .scope-dark {
   --bg: var(--ink);
-  --bg-elev: #121212;
+  --bg-elev: #1a1512;
   --fg: var(--ivory);
-  --fg-soft: rgba(242, 240, 233, 0.74);
+  --fg-soft: rgba(237, 230, 218, 0.74);
   --muted: var(--grey);
-  --line: rgba(242, 240, 233, 0.14);
-  --line-strong: rgba(242, 240, 233, 0.34);
-  --frame: #111111;
-  --frame-ink: rgba(242, 240, 233, 0.08);
-  --focus: var(--ivory);
+  --line: rgba(237, 230, 218, 0.14);
+  --line-strong: rgba(237, 230, 218, 0.34);
+  --frame: #171310;
+  --frame-ink: rgba(237, 230, 218, 0.08);
+  --accent: #d9653f; /* 5.3:1 on espresso */
+  --on-accent: #110e0c;
+  --focus: var(--accent);
 }
 
 :root[data-theme="dark"] {

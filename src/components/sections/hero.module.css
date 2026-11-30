@@ -69,7 +69,7 @@
   font-size: 0.4em;
   vertical-align: 0.6em;
   letter-spacing: 0;
-  color: var(--muted);
+  color: var(--accent);
 }
 
 .cue {
@@ -90,7 +90,7 @@
 .cueLine i {
   position: absolute;
   inset: 0;
-  background: var(--fg);
+  background: var(--accent);
   transform: translateY(-100%);
   animation: cue 2.2s var(--ease-inout) infinite;
 }
