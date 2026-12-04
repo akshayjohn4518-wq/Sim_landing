@@ -18,7 +18,7 @@
   --frame: #ded6c8;
   --frame-ink: rgba(21, 17, 14, 0.08);
   /* Oxide accent — used sparingly (chapter numbers, indicators, CTA, focus) */
-  --accent: #c2502e; /* 5.1:1 on bone */
+  --accent: #a8441f; /* 4.68:1 on bone (AA) */
   --on-accent: #ffffff;
   --focus: var(--accent);
 
@@ -47,7 +47,7 @@
   --line-strong: rgba(237, 230, 218, 0.34);
   --frame: #171310;
   --frame-ink: rgba(237, 230, 218, 0.08);
-  --accent: #d9653f; /* 5.3:1 on espresso */
+  --accent: #d9653f; /* 5.39:1 on espresso (AA) */
   --on-accent: #110e0c;
   --focus: var(--accent);
 }

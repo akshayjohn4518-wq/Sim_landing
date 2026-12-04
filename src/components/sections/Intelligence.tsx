@@ -1,74 +1,117 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { intelligence } from "@/content/copy";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { useDeferredGSAP } from "@/hooks/useDeferredGSAP";
-import { animateOrb, createPinnedSection, revealText } from "@/lib/animations";
+import { revealText } from "@/lib/animations";
 import { EASE, MQ } from "@/lib/motion-config";
+import { scrollToTarget } from "@/lib/scroll";
 import { ChapterLabel } from "../ui/ChapterLabel";
 import s from "./intelligence.module.css";
 
-/** Four fixed positions. The orbs never travel, touch, or connect. */
-const ORBS = [
-  { x: 17, y: 30, size: 8.5 },
-  { x: 41, y: 50, size: 12 },
-  { x: 63, y: 22, size: 6.5 },
-  { x: 83, y: 44, size: 9.5 },
-];
+const ITEMS = intelligence.items;
+/** Compact node labels for the map (full titles live in the list). */
+const SHORT = ["CONTEXT", "AGENTS", "MEETINGS", "KNOWLEDGE", "ENGINEERING", "CONNECTED"];
+const N = ITEMS.length;
 
+/* Map geometry (SVG user units). Six capabilities on a ring around the project. */
+const C = 300;
+const R = 210;
+const NODES = ITEMS.map((_, i) => {
+  const a = (-90 + i * (360 / N)) * (Math.PI / 180);
+  return { x: C + R * Math.cos(a), y: C + R * Math.sin(a), right: Math.cos(a) > 0.2, left: Math.cos(a) < -0.2 };
+});
+
+/**
+ * 04 / THE INTELLIGENCE — what makes SIMULACRUM AI-native.
+ * A map of the working environment: the project (brief, tickets, knowledge)
+ * at the centre, six capabilities around it. Context flows along the active
+ * link. Desktop pins the section and steps through the capabilities with
+ * scroll; everywhere, the list is a keyboard/touch accordion.
+ */
 export function Intelligence() {
   const root = useRef<HTMLElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const pin = useRef<ScrollTrigger | null>(null);
+  const btns = useRef<(HTMLButtonElement | null)[]>([]);
+  const [active, setActive] = useState(0);
+  const activeRef = useRef(0);
+
+  const set = (i: number) => {
+    activeRef.current = i;
+    setActive(i);
+  };
 
   useDeferredGSAP(
     () => {
       const q = gsap.utils.selector(root);
-      const orbs = q("[data-orb]");
-      const glows = q("[data-glow]");
       const mm = gsap.matchMedia();
 
       mm.add(MQ.motion, () => {
-        // Independent breathing — always on, never synchronised.
-        const loops = orbs.map((orb, i) =>
-          animateOrb(orb.querySelector("[data-breath]")!, orb.querySelector("[data-halo]")!, i).pause(),
-        );
-        // Only breathe while the section is on screen — no idle work elsewhere.
+        revealText(q("[data-anim='headline']")[0], { by: "lines", start: "top 75%" });
+        gsap.from(q("[data-anim='node']"), {
+          autoAlpha: 0,
+          scale: 0.6,
+          transformOrigin: "50% 50%",
+          duration: 0.9,
+          ease: EASE.expo,
+          stagger: 0.08,
+          scrollTrigger: { trigger: stage.current, start: "top 70%", once: true },
+        });
+        gsap.from(q("[data-anim='link']"), {
+          strokeDashoffset: 260,
+          duration: 1.2,
+          ease: EASE.out,
+          stagger: 0.06,
+          scrollTrigger: { trigger: stage.current, start: "top 70%", once: true },
+        });
+        // Flow animation runs only while the section is on screen.
         ScrollTrigger.create({
           trigger: root.current,
           start: "top bottom",
           end: "bottom top",
-          onToggle: (self) => loops.forEach((l) => (self.isActive ? l.play() : l.pause())),
+          toggleClass: { targets: root.current!, className: s.live },
         });
-        gsap.set(orbs, { opacity: 0.22, scale: 0.86 });
-        gsap.set(glows, { opacity: 0 });
-        revealText(q("[data-anim='headline']")[0], { by: "lines", start: "top 75%" });
       });
 
-      const activate = (tl: gsap.core.Timeline, spacing: number) => {
-        orbs.forEach((orb, i) => {
-          const at = i * spacing;
-          tl.to(orb, { opacity: 1, scale: 1, duration: spacing * 1.2, ease: EASE.out }, at)
-            .to(glows[i], { opacity: 1, duration: spacing * 0.5, ease: EASE.out }, at)
-            .to(glows[i], { opacity: 0.35, duration: spacing * 1.2, ease: EASE.inOut }, at + spacing * 0.6);
-        });
-        tl.from(q("[data-anim='body']"), { autoAlpha: 0, y: 24, duration: spacing, ease: EASE.out }, orbs.length * spacing * 0.8);
-      };
-
-      // Desktop: pinned void; scrolling wakes each orb in turn.
       mm.add(MQ.desktop, () => {
-        const tl = createPinnedSection(root.current!.querySelector("[data-anim='stage']")!, "+=160%");
-        activate(tl, 0.5);
-        tl.to({}, { duration: 0.4 });
-      });
-
-      // Tablet / mobile: same sequence, played once on arrival.
-      mm.add(`${MQ.tablet}, ${MQ.mobile}`, () => {
-        const tl = gsap.timeline({ scrollTrigger: { trigger: root.current, start: "top 55%", once: true } });
-        activate(tl, 0.45);
+        pin.current = ScrollTrigger.create({
+          trigger: stage.current,
+          start: "top top",
+          end: `+=${N * 45}%`,
+          pin: true,
+          anticipatePin: 1,
+          onUpdate(self) {
+            const idx = Math.min(N - 1, Math.floor(self.progress * N));
+            if (idx !== activeRef.current) set(idx);
+          },
+        });
+        return () => {
+          pin.current = null;
+        };
       });
     },
     { scope: root },
   );
+
+  const select = (i: number) => {
+    const st = pin.current;
+    if (st) scrollToTarget(st.start + (st.end - st.start) * ((i + 0.1) / N));
+    else set(i);
+  };
+
+  const onKey = (e: React.KeyboardEvent) => {
+    let i = active;
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") i = (active + 1) % N;
+    else if (e.key === "ArrowUp" || e.key === "ArrowLeft") i = (active - 1 + N) % N;
+    else if (e.key === "Home") i = 0;
+    else if (e.key === "End") i = N - 1;
+    else return;
+    e.preventDefault();
+    btns.current[i]?.focus();
+    select(i);
+  };
 
   return (
     <section
@@ -78,35 +121,98 @@ export function Intelligence() {
       tabIndex={-1}
       aria-labelledby="intelligence-title"
     >
-      <div className={s.stage} data-anim="stage">
-        <div className={s.void} aria-hidden="true">
-          {ORBS.map((o, i) => (
-            <div
-              key={i}
-              className={s.orb}
-              data-orb
-              style={{ left: `${o.x}%`, top: `${o.y}%`, ["--s" as string]: o.size }}
-            >
-              <div className={s.breath} data-breath>
-                <span className={s.halo} data-halo />
-                <span className={s.glow} data-glow />
-                <span className={s.body} />
-                <span className={s.core} />
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className={`container grid12 ${s.copy}`}>
+      <div ref={stage} className={s.stage}>
+        <div className={`container grid12 ${s.grid}`}>
           <div className={s.label}>
             <ChapterLabel text={intelligence.chapter} />
           </div>
-          <h2 id="intelligence-title" className={`h2 ${s.headline}`} data-anim="headline">
-            {intelligence.headline}
-          </h2>
-          <p className={`lead ${s.body2}`} data-anim="body">
-            {intelligence.body}
-          </p>
+
+          <div className={s.copy}>
+            <h2 id="intelligence-title" className={`h2 ${s.headline}`} data-anim="headline">
+              {intelligence.headline}
+            </h2>
+            <p className={`body ${s.lede}`}>{intelligence.body}</p>
+
+            <ol className={s.list} onKeyDown={onKey} aria-label="How intelligence works inside SIMULACRUM">
+              {ITEMS.map((it, i) => (
+                <li key={it.n} className={s.item} data-active={i === active}>
+                  <button
+                    ref={(el) => {
+                      btns.current[i] = el;
+                    }}
+                    id={`intel-btn-${i}`}
+                    type="button"
+                    className={s.trigger}
+                    aria-expanded={i === active}
+                    aria-controls={`intel-panel-${i}`}
+                    onClick={() => select(i)}
+                  >
+                    <span className={s.num}>{it.n}</span>
+                    <span className={s.title}>{it.title}</span>
+                  </button>
+                  <div id={`intel-panel-${i}`} role="region" aria-labelledby={`intel-btn-${i}`} className={s.panel}>
+                    <div className={s.panelInner}>
+                      <p>{it.text}</p>
+                      <p className={`label ${s.where}`}>
+                        <span className={s.whereK}>{intelligence.whereLabel}</span>
+                        <a
+                          href={it.href}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            scrollToTarget(it.href, { focus: true });
+                          }}
+                        >
+                          {it.where} <span aria-hidden="true">→</span>
+                        </a>
+                      </p>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div className={s.mapWrap} aria-hidden="true">
+            <svg className={s.map} viewBox="-110 -30 820 660" role="presentation">
+              <circle cx={C} cy={C} r={R} className={s.ring} />
+              <circle cx={C} cy={C} r={R * 0.62} className={s.ringInner} />
+              {NODES.map((n, i) => (
+                <g key={`l${i}`} className={s.linkG} data-active={i === active}>
+                  <line x1={n.x} y1={n.y} x2={C} y2={C} className={s.link} data-anim="link" />
+                  <line x1={n.x} y1={n.y} x2={C} y2={C} className={s.flow} />
+                </g>
+              ))}
+              <g data-anim="node">
+                <rect x={C - 78} y={C - 78} width={156} height={156} className={s.core} transform={`rotate(45 ${C} ${C})`} />
+                <text x={C} y={C - 14} className={s.coreTitle}>
+                  {intelligence.center.title.toUpperCase()}
+                </text>
+                <text x={C} y={C + 12} className={s.coreLines}>
+                  {intelligence.center.lines.join(" · ")}
+                </text>
+              </g>
+              {NODES.map((n, i) => (
+                <g
+                  key={`n${i}`}
+                  className={s.node}
+                  data-active={i === active}
+                  data-anim="node"
+                  onClick={() => select(i)}
+                >
+                  <circle cx={n.x} cy={n.y} r={22} className={s.nodeHit} />
+                  <circle cx={n.x} cy={n.y} r={i === active ? 9 : 6} className={s.nodeDot} />
+                  <text
+                    x={n.x + (n.right ? 18 : n.left ? -18 : 0)}
+                    y={n.y + (n.right || n.left ? 4 : n.y < C ? -20 : 30)}
+                    className={s.nodeLabel}
+                    textAnchor={n.right ? "start" : n.left ? "end" : "middle"}
+                  >
+                    {ITEMS[i].n} {SHORT[i]}
+                  </text>
+                </g>
+              ))}
+            </svg>
+          </div>
         </div>
       </div>
     </section>

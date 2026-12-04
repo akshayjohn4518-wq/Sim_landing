@@ -68,11 +68,15 @@ export function Idea() {
         </h2>
 
         <div className={s.body} data-anim="body">
-          {idea.body.map((p, i) => (
-            <p key={i} className={i === 0 ? "lead" : "body"}>
-              {p}
+          {idea.steps.map((st, i) => (
+            <p key={st.k} className={s.step}>
+              <span className={`label ${s.stepK}`}>
+                <span className={s.stepN}>{String(i + 1).padStart(2, "0")}</span> {st.k}
+              </span>
+              <span className={s.stepT}>{st.t}</span>
             </p>
           ))}
+          <p className={s.bridge}>{idea.bridge}</p>
         </div>
 
         <figure className={s.figA}>

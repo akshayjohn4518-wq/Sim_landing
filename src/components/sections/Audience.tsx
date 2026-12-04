@@ -1,7 +1,9 @@
 "use client";
 
 import { useRef } from "react";
-import { audience } from "@/content/copy";
+import { audience, organizations } from "@/content/copy";
+import { site } from "@/config/site";
+import { scrollToTarget } from "@/lib/scroll";
 import { gsap } from "@/lib/gsap";
 import { useDeferredGSAP } from "@/hooks/useDeferredGSAP";
 import { createParallax, fadeInSection, revealImage, revealText } from "@/lib/animations";
@@ -70,10 +72,52 @@ export function Audience() {
                 <p className="body" data-anim="text">
                   {a.body}
                 </p>
+                <ul className={s.points} data-anim="text">
+                  {a.points.map((pt) => (
+                    <li key={pt}>{pt}</li>
+                  ))}
+                </ul>
+                <a
+                  href={a.href}
+                  className={s.cta}
+                  data-anim="text"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToTarget(a.href, { focus: true });
+                  }}
+                >
+                  {a.cta} <span aria-hidden="true">→</span>
+                </a>
               </div>
             </div>
           </article>
         ))}
+      </div>
+
+      <div id="organizations" tabIndex={-1} className={`container ${s.orgWrap}`} aria-labelledby="org-title">
+        <div className={`grid12 ${s.org}`}>
+          <div className={s.orgHead}>
+            <p className={`label ${s.orgLabel}`}>{organizations.label}</p>
+            <h3 id="org-title" className={s.orgTitle}>
+              {organizations.headline}
+            </h3>
+            <p className="body">{organizations.text}</p>
+            {site.contactUrl && (
+              <a href={site.contactUrl} className={s.orgCta}>
+                {organizations.contactCta} <span aria-hidden="true">→</span>
+              </a>
+            )}
+          </div>
+          <ul className={s.orgList}>
+            {organizations.items.map((it, i) => (
+              <li key={it.t}>
+                <span className={s.orgNum}>{String(i + 1).padStart(2, "0")}</span>
+                <span className={s.orgT}>{it.t}</span>
+                <span className={s.orgD}>{it.d}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

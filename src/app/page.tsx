@@ -6,7 +6,9 @@ import { Gallery } from "@/components/sections/Gallery";
 import { Intelligence } from "@/components/sections/Intelligence";
 import { Workspace } from "@/components/sections/Workspace";
 import { Audience } from "@/components/sections/Audience";
+import { Proof } from "@/components/sections/Proof";
 import { Finale } from "@/components/sections/Finale";
+import { Footer } from "@/components/sections/Footer";
 
 export default function Home() {
   return (
@@ -20,8 +22,10 @@ export default function Home() {
         <Intelligence />
         <Workspace />
         <Audience />
+        <Proof />
         <Finale />
       </main>
+      <Footer />
     </>
   );
 }

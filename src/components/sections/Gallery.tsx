@@ -8,7 +8,19 @@ import { createParallax, revealImage, revealText } from "@/lib/animations";
 import { EASE, MQ } from "@/lib/motion-config";
 import { ChapterLabel } from "../ui/ChapterLabel";
 import { ScreenshotFrame } from "../ui/ScreenshotFrame";
+import { goToJourneyStage } from "@/lib/journey-bus";
+import type { ProductShotKey } from "@/content/product";
 import s from "./sections.module.css";
+
+/** Where each module shows up in the 7-stage Journey (index into journey.stages). */
+const JOURNEY_STAGE: Partial<Record<ProductShotKey, number>> = {
+  kt: 1,
+  meetings: 2,
+  chat: 2,
+  board: 3,
+  sandbox: 5,
+  repository: 6,
+};
 
 const SPANS = [s.g0, s.g1, s.g2, s.g3, s.g4, s.g5];
 const FROM = ["bottom", "left", "bottom", "right", "bottom", "left"] as const;
@@ -31,7 +43,7 @@ export function Gallery() {
           const inner = item.querySelector("[data-anim='inner']")!;
           revealImage(mask, { inner, from: desktop ? FROM[i] : "bottom", trigger: item, start: "top 88%" });
           gsap.from(item.querySelector("[data-anim='caption']"), {
-            autoAlpha: 0,
+            opacity: 0,
             y: 12,
             duration: 0.7,
             ease: EASE.out,
@@ -54,6 +66,7 @@ export function Gallery() {
         <h2 id="gallery-title" className={`h2 ${s.headTitle}`} data-anim="headline">
           {gallery.headline}
         </h2>
+        <p className={`body ${s.headAside}`}>{gallery.note}</p>
       </header>
 
       <ul className={`container grid12 ${s.gallery}`}>
@@ -64,12 +77,23 @@ export function Gallery() {
                 <ScreenshotFrame shot={g.key} sizes="(min-width: 1024px) 50vw, 100vw" />
               </div>
             </div>
-            <p className={`label ${s.gCaption}`} data-anim="caption">
-              <strong>
-                {String(i + 1).padStart(2, "0")} — {g.caption}
-              </strong>
-              <span className="muted">{g.note}</span>
-            </p>
+            <div className={s.gCaption} data-anim="caption">
+              <h3 className={s.gName}>
+                <span className={s.gNum}>{String(i + 1).padStart(2, "0")}</span>
+                {g.name}
+              </h3>
+              <p className={s.gText}>{g.text}</p>
+              <a
+                href="#journey"
+                className={`label ${s.gLink}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  goToJourneyStage(JOURNEY_STAGE[g.key] ?? 0);
+                }}
+              >
+                See it in the journey <span aria-hidden="true">→</span>
+              </a>
+            </div>
           </li>
         ))}
       </ul>

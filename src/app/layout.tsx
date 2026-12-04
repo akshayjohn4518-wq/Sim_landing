@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import { site } from "@/config/site";
+import { SITE_URL } from "@/lib/site-url";
 import { themeInitScript } from "@/hooks/useTheme";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import "./globals.css";
@@ -19,17 +20,34 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
+
+/** Structured data: the product and its parent company. Claims only what the page states. */
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "SIMULACRUM",
+  description: site.description,
+  applicationCategory: "EducationalApplication",
+  operatingSystem: "Web browser",
+  url: SITE_URL,
+  creator: { "@type": "Organization", name: site.parent },
+};
+
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || process.env.RENDER_EXTERNAL_URL || "http://localhost:3000",
-  ),
+  metadataBase: new URL(SITE_URL),
   title: "SIMULACRUM — Don't just learn the future. Experience it.",
   description: site.description,
+  alternates: { canonical: "/" },
+  applicationName: "SIMULACRUM",
+  creator: site.parent,
+  publisher: site.parent,
   icons: { icon: "/logo/simulacrum-mark.svg" },
   openGraph: {
     title: "SIMULACRUM",
     description: site.description,
     type: "website",
+    url: "/",
+    siteName: "SIMULACRUM",
   },
   twitter: { card: "summary_large_image", title: "SIMULACRUM", description: site.description },
 };
@@ -50,6 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
       <body>
         <a href="#main" className="skip-link">

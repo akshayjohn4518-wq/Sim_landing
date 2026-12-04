@@ -57,14 +57,70 @@
   height: 100%;
 }
 .gCaption {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-top: 0.75rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.35rem 1.5rem;
+  align-items: baseline;
+  padding-top: 0.9rem;
   border-top: 1px solid var(--line);
 }
-.gCaption strong {
+.gName {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.15rem, 0.9rem + 0.7vw, 1.6rem);
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+.gNum {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
   font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+.gText {
+  grid-column: 1 / -1;
+  max-width: 46ch;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--fg-soft);
+}
+.gLink {
+  grid-column: 2;
+  grid-row: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: color 0.3s, gap 0.4s var(--ease-expo);
+}
+.gLink:hover,
+.gLink:focus-visible {
+  color: var(--accent);
+  gap: 0.75rem;
+}
+
+/* Hover/focus: the screen lifts toward you, the rest of the gallery settles back. */
+@media (hover: hover) and (min-width: 1024px) {
+  .gMask {
+    transition: transform 0.7s var(--ease-expo), box-shadow 0.7s var(--ease-expo);
+  }
+  .gItem:hover .gMask,
+  .gItem:focus-within .gMask {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 48px -28px rgba(17, 14, 12, 0.45);
+  }
+  .gallery:hover .gItem {
+    transition: opacity 0.5s var(--ease-out);
+  }
+  .gallery:has(.gItem:hover) .gItem:not(:hover) {
+    opacity: 0.55;
+  }
 }
 
 /* Asymmetric spans and offsets */

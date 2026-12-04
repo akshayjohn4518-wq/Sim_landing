@@ -2,7 +2,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 140svh;
+  min-height: 120svh;
   background: var(--ink);
   color: var(--ivory);
   overflow: hidden;
@@ -54,6 +54,30 @@
   margin-left: -0.04em;
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+}
+.orgLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  border-bottom: 1px solid var(--line-strong);
+  transition: border-color 0.3s, color 0.3s, gap 0.4s var(--ease-expo);
+}
+.orgLink:hover,
+.orgLink:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  gap: 0.9rem;
+}
 .ctaRow {
   display: flex;
   flex-wrap: wrap;
@@ -62,45 +86,8 @@
   gap: 1.5rem;
 }
 
-.footer {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem 2rem;
-  padding-block: 1.5rem calc(1.5rem + env(safe-area-inset-bottom));
-  border-top: 1px solid var(--line);
-}
-.footBrand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-.footLinks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-}
-.footLinks a,
-.footLinks button {
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  opacity: 0.75;
-  transition: opacity 0.3s;
-}
-.footLinks a:hover,
-.footLinks button:hover {
-  opacity: 1;
-}
-
 @media (max-width: 767.98px) {
   .finale {
     min-height: 110svh;
-  }
-  .footer {
-    flex-direction: column;
-    align-items: flex-start;
   }
 }

@@ -24,7 +24,7 @@ const isPhone = () => window.matchMedia("(max-width: 767.98px)").matches;
 function blockReveal(el: Element, trigger: El, start: string, delay = 0, scroll = true) {
   return gsap.from(el, {
     y: 28,
-    autoAlpha: 0,
+    opacity: 0, // opacity (not autoAlpha): stays in the accessibility tree while hidden
     duration: 0.9,
     delay,
     ease: EASE.out,
@@ -154,7 +154,7 @@ export function fadeInSection(targets: Target, trigger: El, opts: { start?: stri
   const { start = "top 82%", y = 36, stagger = 0.08 } = opts;
   return gsap.from(targets, {
     y,
-    autoAlpha: 0,
+    opacity: 0,
     duration: DUR.ui + 0.2,
     ease: EASE.out,
     stagger,

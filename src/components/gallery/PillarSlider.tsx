@@ -57,7 +57,10 @@ export function PillarSlider() {
           }),
         );
 
-        if (!pin.current) bars.forEach((b, i) => gsap.to(b, { scaleX: i === next ? 1 : 0, duration: reduced ? 0 : 0.6, ease: EASE.out }));
+        if (!pin.current) {
+          bars.forEach((b, i) => gsap.to(b, { scaleX: i === next ? 1 : 0, duration: reduced ? 0 : 0.6, ease: EASE.out }));
+          gsap.to(q("[data-flow]"), { scaleX: (next + 1) / N, duration: reduced ? 0 : 0.8, ease: EASE.out });
+        }
 
         const numStack = q("[data-num-stack]");
         if (reduced) {
@@ -93,6 +96,7 @@ export function PillarSlider() {
       });
       goRef.current = goTo;
       const bars = q("[data-bar]");
+      const flow = q("[data-flow]");
       const mm = gsap.matchMedia();
 
       mm.add(MQ.desktop, () => {
@@ -107,6 +111,7 @@ export function PillarSlider() {
             if (idx !== current.current) goTo(idx);
             const local = Math.min(1, self.progress * N - idx);
             bars.forEach((b, i) => gsap.set(b, { scaleX: i === idx ? local : 0 }));
+            gsap.set(flow, { scaleX: self.progress });
           },
         });
         return () => {
@@ -116,11 +121,12 @@ export function PillarSlider() {
 
       mm.add(`${MQ.tablet}, ${MQ.mobile}, ${MQ.reduced}`, () => {
         bars.forEach((b, i) => gsap.set(b, { scaleX: i === current.current ? 1 : 0 }));
+        gsap.set(flow, { scaleX: (current.current + 1) / N });
       });
 
       mm.add(MQ.motion, () => {
         gsap.from(q("[data-anim='stage-in']"), {
-          autoAlpha: 0,
+          opacity: 0,
           y: 40,
           duration: 1,
           ease: EASE.out,
@@ -224,11 +230,38 @@ export function PillarSlider() {
                     {p.title}
                   </h3>
                 </div>
-                <p className={`body ${s.desc}`} data-desc style={{ visibility: i === 0 ? "visible" : "hidden" }}>
-                  {p.description}
-                </p>
+                <div className={s.desc} data-desc style={{ visibility: i === 0 ? "visible" : "hidden" }}>
+                  <p className="body">{p.description}</p>
+                  <ul className={s.points}>
+                    {p.points.map((pt) => (
+                      <li key={pt}>{pt}</li>
+                    ))}
+                  </ul>
+                  <p className={s.modules}>
+                    <span className="label muted">{pillars.modulesLabel}</span>
+                    {p.modules.map((m) => (
+                      <span key={m} className={s.tag}>
+                        {m}
+                      </span>
+                    ))}
+                  </p>
+                </div>
               </div>
             ))}
+          </div>
+
+          <div className={s.flow} aria-hidden="true" data-anim="stage-in">
+            <span className={`label ${s.flowLabel}`}>{pillars.flowLabel}</span>
+            <span className={s.flowTrack}>
+              <i data-flow />
+            </span>
+            <span className={s.flowSteps}>
+              {ITEMS.map((p, i) => (
+                <span key={p.n} className="label" data-on={i <= active}>
+                  {p.title}
+                </span>
+              ))}
+            </span>
           </div>
 
           <div

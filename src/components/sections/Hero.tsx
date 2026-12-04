@@ -6,7 +6,9 @@ import { site } from "@/config/site";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { revealText } from "@/lib/animations";
 import { EASE, MQ } from "@/lib/motion-config";
+import { scrollToTarget } from "@/lib/scroll";
 import { Art } from "../ui/Art";
+import { EnterCta } from "../ui/EnterCta";
 import s from "./hero.module.css";
 
 export function Hero() {
@@ -92,18 +94,46 @@ export function Hero() {
               {hero.pronunciation}
             </p>
           </div>
-          <p className={s.defText} data-intro="def">
-            <span className={s.defNum} aria-hidden="true">
-              1.
-            </span>
-            {hero.definition}
-          </p>
-          <div className={s.cue} data-intro="cue" aria-hidden="true">
+          <div className={s.defCol}>
+            <p className={s.defText} data-intro="def">
+              <span className={s.defNum} aria-hidden="true">
+                1.
+              </span>
+              {hero.definition}
+            </p>
+            <div className={s.ctaRow} data-intro="cta">
+              <EnterCta label={hero.primaryCta} className={s.primary} />
+              <a
+                href="#environment"
+                className={s.secondary}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToTarget("#environment", { focus: true });
+                }}
+              >
+                {hero.secondaryCta}
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+            <p className={`label muted ${s.parent}`} data-intro="cta">
+              {hero.parent}
+            </p>
+          </div>
+          <a
+            href="#idea"
+            className={s.cue}
+            data-intro="cue"
+            aria-label="Scroll to the idea"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToTarget("#idea", { focus: true });
+            }}
+          >
             <span className="label">Scroll</span>
-            <span className={s.cueLine}>
+            <span className={s.cueLine} aria-hidden="true">
               <i />
             </span>
-          </div>
+          </a>
         </div>
       </div>
 

@@ -1,0 +1,145 @@
+.body {
+  row-gap: clamp(2.5rem, 6vh, 4.5rem);
+  padding-bottom: clamp(6rem, 16vh, 11rem);
+}
+
+.project {
+  grid-column: 1 / span 7;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.client {
+  color: var(--accent);
+}
+.sep {
+  color: var(--muted);
+}
+.brief {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 0.9rem + 1.9vw, 2.9rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.facts {
+  grid-column: 9 / span 4;
+  align-self: end;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-top: 1rem;
+}
+.fact dt {
+  max-width: 12ch;
+}
+.factV {
+  order: -1;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.5rem, 1.6rem + 2.6vw, 4.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+
+/* ---------- Sprint timeline ---------- */
+.timeline {
+  grid-column: 1 / -1;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--col-gap);
+  padding-top: 2.25rem;
+}
+.track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0.45rem;
+  height: 1px;
+  background: var(--line);
+  overflow: hidden;
+}
+.track i {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: left center;
+}
+.sprint {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-right: 1rem;
+}
+.dot {
+  position: absolute;
+  top: -2.15rem;
+  left: 0;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--accent);
+}
+.sprintN {
+  color: var(--muted);
+}
+.sprintT {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.2rem, 0.95rem + 0.7vw, 1.7rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+.sprintG {
+  max-width: 40ch;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--fg-soft);
+}
+.access {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 1023.98px) {
+  .project,
+  .facts {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .timeline {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-top: 0;
+    padding-left: 1.75rem;
+  }
+  .track {
+    left: 0.33rem;
+    right: auto;
+    top: 0.4rem;
+    bottom: 0.4rem;
+    width: 1px;
+    height: auto;
+  }
+  .track i {
+    transform-origin: top center;
+  }
+  .dot {
+    top: 0.25rem;
+    left: -1.75rem;
+  }
+}

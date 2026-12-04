@@ -55,16 +55,20 @@ public/images     generated art (ink + ivory variants), public/product (screensh
 
 ## Sections
 
-| # | Section | Motion (desktop) |
+| # | Section | What it does |
 | --- | --- | --- |
-| — | Definition hero | Server-rendered CSS wordmark/definition reveal; scroll-scrubbed clip-path expansion of the cinematic frame |
-| 01 | The Idea | Pinned; headline words fill in as you scroll; asymmetric images drift and settle |
-| 02 | The Experience | Pinned chapter slider: scroll or thumbnails/keyboard swap the main and sub image, number, title and copy |
-| 03 | The Environment | Asymmetric gallery of product frames with directional mask reveals and parallax |
-| 04 | The Intelligence | Pinned black void; four separate orbs breathe on their own and wake one at a time |
-| 05 | The Workspace | Pinned; scroll steps through six product surfaces (tabs), and the frame swaps with a mask wipe |
-| 06 | The Audience | Two offset editorial halves with opposing parallax |
-| — | Finale + footer | Slow horizon push-in, oversized word reveal, magnetic "ENTER SIMULACRUM" CTA |
+| — | Definition hero | CSS wordmark and definition reveal; Enter / Explore the environment calls to action; "A Protocol Analytica product" |
+| 01 | The Idea | Pinned; headline fills in; knowledge → the gap → execution in three short steps |
+| 02 | The Experience | Learn → Collaborate → Execute slider: points, linked product modules, one continuous progress line |
+| 03 | The Environment | Six modules (The Board, Knowledge Transfer, Meetings, Repository, Sandbox Runner, Chat Center), each linking to its stage in the Journey |
+| 04 | The Intelligence | An intelligence map: the project at the centre, six capabilities around it, with context flowing along the active link |
+| 05 | The Journey | One ticket, seven stages, from onboarding to delivery, with annotated product screens |
+| 06 | The Audience | Emerging talent and Organizations, each with its own call to action; Organizations panel (`#organizations`) |
+| 07 | One project, end to end | The seeded Kirana Kart project: brief, 3 sprints, 15 tickets, 15 Knowledge Transfer modules |
+| — | Finale + footer | Enter SIMULACRUM / For organizations; footer with navigation, product access, privacy and attribution |
+
+Product claims are limited to what the SIMULACRUM app implements (see the comment at the top of `src/content/copy.ts`).
+The product screens are illustrative demo renders (`scripts/mockups/`), not live captures.
 
 ## Motion architecture
 

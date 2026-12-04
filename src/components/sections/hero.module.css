@@ -53,8 +53,13 @@
   text-transform: none;
   letter-spacing: 0.04em;
 }
-.defText {
+.defCol {
   grid-column: 4 / span 7;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.25rem, 2.6vh, 2rem);
+}
+.defText {
   font-family: var(--font-display);
   font-weight: 500;
   font-size: clamp(1.35rem, 0.9rem + 1.6vw, 2.6rem);
@@ -72,12 +77,48 @@
   color: var(--accent);
 }
 
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.75rem;
+}
+.ctaRow .primary {
+  font-size: clamp(0.8rem, 0.72rem + 0.3vw, 0.95rem);
+  --pad: 0.95rem;
+}
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  border-bottom: 1px solid var(--line-strong);
+  transition: border-color 0.3s, gap 0.4s var(--ease-expo);
+}
+.secondary:hover,
+.secondary:focus-visible {
+  border-color: var(--accent);
+  gap: 0.9rem;
+}
+.parent {
+  letter-spacing: 0.22em;
+}
 .cue {
   grid-column: 12 / span 1;
+  align-self: end;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: 0.75rem;
+  min-height: 44px;
+  transition: opacity 0.3s;
+}
+.cue:hover {
+  opacity: 0.7;
 }
 .cueLine {
   position: relative;
@@ -136,7 +177,7 @@
     flex-direction: row;
     gap: 1rem;
   }
-  .defText {
+  .defCol {
     grid-column: 1 / span 11;
   }
   .cue {
@@ -167,7 +208,7 @@
     flex: none;
     padding-top: 26svh;
   }
-  .defText {
+  .defCol {
     grid-column: 1 / -1;
   }
   .cue {
@@ -211,6 +252,10 @@
   .hero [data-intro="cue"] {
     opacity: 0;
     animation: fade-up 0.8s var(--ease-out) 1.5s forwards;
+  }
+  .hero [data-intro="cta"] {
+    opacity: 0;
+    animation: fade-up 0.9s var(--ease-out) 1.25s forwards;
   }
 }
 

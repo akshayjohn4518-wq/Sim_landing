@@ -10,7 +10,6 @@ import { EASE, MQ } from "@/lib/motion-config";
 import { scrollToTarget } from "@/lib/scroll";
 import { Art } from "../ui/Art";
 import { EnterCta } from "../ui/EnterCta";
-import { LogoMark } from "../ui/Logo";
 import s from "./finale.module.css";
 
 export function Finale() {
@@ -41,8 +40,6 @@ export function Finale() {
     { scope: root },
   );
 
-  const year = new Date().getFullYear();
-
   return (
     <section id="enter" ref={root} className={`scope-dark ${s.finale}`} tabIndex={-1} aria-labelledby="finale-title">
       <div className={s.bgMask} aria-hidden="true">
@@ -62,37 +59,23 @@ export function Finale() {
           </span>
         </h2>
         <div className={s.ctaRow} data-anim="cta">
-          <EnterCta label={finale.cta} />
+          <div className={s.actions}>
+            <EnterCta label={finale.cta} />
+            <a
+              href="#organizations"
+              className={s.orgLink}
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToTarget("#organizations", { focus: true });
+              }}
+            >
+              {finale.orgCta} <span aria-hidden="true">→</span>
+            </a>
+          </div>
           <p className="label muted">{site.statement}</p>
         </div>
       </div>
 
-      <footer className={`container ${s.footer}`}>
-        <div className={s.footBrand}>
-          <LogoMark size={20} />
-          <span className="label">SIMULACRUM</span>
-        </div>
-        <nav aria-label="Footer" className={s.footLinks}>
-          {site.contactUrl && (
-            <a className="label" href={site.contactUrl}>
-              Contact
-            </a>
-          )}
-          {[...site.legal, ...site.social].map((l) => (
-            <a key={l.href} className="label" href={l.href}>
-              {l.label}
-            </a>
-          ))}
-          <button
-            type="button"
-            className="label"
-            onClick={() => scrollToTarget("#top", { focus: true })}
-          >
-            Back to top ↑
-          </button>
-        </nav>
-        <p className="label muted">© {year} SIMULACRUM</p>
-      </footer>
     </section>
   );
 }
