@@ -232,55 +232,6 @@ const COMPOSITIONS = {
     return out;
   } },
 
-  /** Pillar 01 — LEARN: layered translucent planes of knowledge. */
-  "pillar-learn": { w: 2400, h: 1600, draw: (W, H, p) => {
-    let out = glow(W * 0.5, H * 0.3, W * 0.25, p, p.name === "ink" ? 0.22 : 0.6);
-    out += floorGrid(W, H, W / 2, H * 0.62, p, { cols: 30, rows: 14, opacity: 0.8 });
-    for (let i = 0; i < 7; i++) {
-      const y = H * 0.66 - i * H * 0.07;
-      const s = H * 0.42;
-      const w = s * COS30;
-      const cx = W / 2;
-      const rhombus = [[cx, y - s / 2], [cx + w, y], [cx, y + s / 2], [cx - w, y]];
-      out += `<polygon points="${pts(rhombus)}" fill="${mix(p, 0.25 + i * 0.1)}" fill-opacity="${0.22 + i * 0.06}" stroke="${p.edge}" stroke-opacity="${p.edgeOpacity * 1.2}" stroke-width="2"/>`;
-    }
-    out += glow(W / 2, H * 0.2, W * 0.015, p, 0.95, "haze");
-    return out;
-  } },
-
-  /** Pillar 02 — COLLABORATE: separate volumes holding a shared light. */
-  "pillar-collaborate": { w: 2400, h: 1600, draw: (W, H, p) => {
-    const vy = H * 0.55;
-    let out = glow(W * 0.5, vy - H * 0.05, W * 0.18, p, p.name === "ink" ? 0.4 : 0.8);
-    out += horizon(W, vy, p, 0.22);
-    out += floorGrid(W, H, W / 2, vy, p, { cols: 34, rows: 16 });
-    const spots = [[0.27, 0.6, 0.15], [0.5, 0.5, 0.12], [0.73, 0.6, 0.15], [0.5, 0.75, 0.17]];
-    for (const [x, y, s] of spots) {
-      out += floorShadow(W * x, H * y + H * s * 1.05, W * s * 0.6, H * 0.025, p, 0.55);
-    }
-    for (const [x, y, s] of spots) out += cube(W * x, H * y, H * s, p);
-    out += glow(W * 0.5, H * 0.6, W * 0.012, p, 0.95, "haze");
-    return out;
-  } },
-
-  /** Pillar 03 — EXECUTE: a field of volumes, one row brought into light. */
-  "pillar-execute": { w: 2400, h: 1600, draw: (W, H, p) => {
-    let out = "";
-    const s = H * 0.07, w = s * COS30;
-    for (let r = 0; r < 8; r++) {
-      for (let c = 0; c < 8; c++) {
-        const cx = W / 2 + (c - r) * w;
-        const cy = H * 0.24 + (c + r) * s * 0.5;
-        const active = r === 4;
-        const height = active ? (c < 6 ? 3 : 1) : 1;
-        for (let k = 0; k < height; k++) {
-          out += cube(cx, cy - k * s, s, p, { lit: active ? 1 : 0.32, edges: true });
-        }
-      }
-    }
-    return glow(W * 0.5, H * 0.45, W * 0.3, p, p.name === "ink" ? 0.15 : 0.45) + out;
-  } },
-
   /** Audience — Emerging talent: a small volume at the threshold of a vast doorway. */
   "audience-talent": { w: 1600, h: 2000, draw: (W, H, p) => {
     const vy = H * 0.7;
@@ -327,13 +278,6 @@ const COMPOSITIONS = {
   } },
 };
 
-/** Sub images are tighter, rotated crops of the same worlds. */
-const CROPS = {
-  "pillar-learn-sub": { from: "pillar-learn", box: [0.36, 0.08, 0.28, 0.5] },
-  "pillar-collaborate-sub": { from: "pillar-collaborate", box: [0.4, 0.33, 0.2, 0.5] },
-  "pillar-execute-sub": { from: "pillar-execute", box: [0.34, 0.36, 0.28, 0.42] },
-};
-
 /* ------------------------------------------------------------------ */
 async function main() {
   await mkdir(OUT, { recursive: true });
@@ -351,19 +295,6 @@ async function main() {
       rendered[`${name}-${v}`] = { buf, w: comp.w, h: comp.h };
       await writeFile(path.join(OUT, `${name}-${v}.webp`), buf);
       console.log(`✓ ${name}-${v}.webp`);
-    }
-  }
-  for (const [name, crop] of Object.entries(CROPS)) {
-    for (const v of variants) {
-      const src = rendered[`${crop.from}-${v}`];
-      const [x, y, w, h] = crop.box;
-      const buf = await sharp(src.buf)
-        .extract({ left: Math.round(src.w * x), top: Math.round(src.h * y), width: Math.round(src.w * w), height: Math.round(src.h * h) })
-        .resize({ width: 1200 })
-        .webp({ quality: 84 })
-        .toBuffer();
-      await writeFile(path.join(OUT, `${name}-${v}.webp`), buf);
-      console.log(`✓ ${name}-${v}.webp (crop)`);
     }
   }
   // Open Graph card (dark).

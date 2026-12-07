@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>SIMULACRUM pillar illustrations</title>
+<!--
+  Explanatory illustrations for the Learn / Collaborate / Execute slider.
+  Hash picks one: #learn-main-ivory, #execute-sub-ink ...   Render: npm run pillars
+  main = 1200x800, sub = 600x750 (CSS px, rendered at 2x). The sub image overlaps the
+  bottom-right corner of the main one, so keep main content out of x>1000, y>450.
+-->
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=block" rel="stylesheet" />
+<style>
+  * { margin: 0; padding: 0; }
+  body { overflow: hidden; }
+  svg { display: block; }
+  .d { font-family: "Inter Tight"; font-weight: 600; letter-spacing: -0.02em; }
+  .b { font-family: Inter; font-weight: 400; }
+  .m { font-family: "JetBrains Mono"; font-weight: 500; letter-spacing: 0.1em; }
+</style>
+</head>
+<body>
+<script>
+const [pillar, kind, theme] = (location.hash.slice(1) || "learn-main-ivory").split("-");
+const ivory = theme === "ivory";
+const bone = { bg: "#F3EEE5", fg: "#15110E", soft: "#5E544A", line: "#BDB2A2", top: "#FFFCF6", left: "#DDD3C4", right: "#C4B7A5", ac: "#A8441F", acL: "#8A3717", acR: "#6E2B11", on: "#FFFFFF" };
+const esp = { bg: "#1C1714", fg: "#EDE6DA", soft: "#B0A496", line: "#5A4E45", top: "#5B5048", left: "#3B332D", right: "#2A2420", ac: "#D9653F", acL: "#B04E2E", acR: "#8A3B21", on: "#110E0C" };
+// The sub card always contrasts with the main illustration it sits on.
+const c = (kind === "main") === ivory ? bone : esp;
+
+const T = (x, y, s, size, cls = "d", fill = c.fg, anchor = "start") =>
+  `<text x="${x}" y="${y}" font-size="${size}" class="${cls}" fill="${fill}" text-anchor="${anchor}">${s}</text>`;
+const P = (pts) => pts.map((p) => p.join(",")).join(" ");
+function cube(x, y, s, hot) {
+  const w = s * 0.866;
+  return `<g stroke="${c.bg}" stroke-width="1.5" stroke-linejoin="round">
+    <polygon points="${P([[x, y - s], [x + w, y - s / 2], [x, y], [x - w, y - s / 2]])}" fill="${hot ? c.ac : c.top}"/>
+    <polygon points="${P([[x - w, y - s / 2], [x, y], [x, y + s], [x - w, y + s / 2]])}" fill="${hot ? c.acL : c.left}"/>
+    <polygon points="${P([[x, y], [x + w, y - s / 2], [x + w, y + s / 2], [x, y + s]])}" fill="${hot ? c.acR : c.right}"/></g>`;
+}
+const head = (s) => T(60, 78, s, 24, "m", c.ac);
+const tick = (x, y) => `<circle cx="${x}" cy="${y}" r="24" fill="${c.ac}"/><path d="M${x - 10} ${y + 1}l7 8 14-16" fill="none" stroke="${c.on}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+const DRAW = {
+  "learn-main"() {
+    const cx = 320, hw = 235, hh = 95;
+    const ln = `stroke="${c.fg}" stroke-width="2.5" fill="none" stroke-linecap="round"`;
+    const layers = [
+      ["The brief", "What the client needs, and why", `<path ${ln} d="M22 25H78M22 40H78M22 55H78M22 70H55"/>`],
+      ["Requirements", "What counts as done", `<path ${ln} d="M52 48H88M52 67H88M52 86H88"/><g fill="${c.ac}"><rect x="34" y="43" width="10" height="10"/><rect x="34" y="62" width="10" height="10"/><rect x="34" y="81" width="10" height="10"/></g>`],
+      ["The codebase", "How the parts fit together", `<path ${ln} d="M50 40V58M25 72V58H78V72"/><g fill="${c.fg}"><rect x="42" y="24" width="16" height="16"/><rect x="17" y="72" width="16" height="16"/><rect x="70" y="72" width="16" height="16"/></g>`],
+      ["Fundamentals", "The ideas behind the work", `<path ${ln} d="M22 82H86M22 82V20"/><g fill="${c.ac}"><circle cx="62" cy="62" r="5"/><circle cx="74" cy="68" r="5"/><circle cx="68" cy="50" r="5"/></g><circle cx="38" cy="72" r="5" fill="${c.fg}"/>`],
+    ];
+    let out = head("BEFORE THE FIRST LINE OF CODE");
+    for (let i = 3; i >= 0; i--) {
+      const y = 230 + i * 125, top = y - hh;
+      out += `<polygon points="${P([[cx - hw, y], [cx, y + hh], [cx + hw, y], [cx + hw, y + 12], [cx, y + hh + 12], [cx - hw, y + 12]])}" fill="${c.right}"/>
+        <polygon points="${P([[cx, top], [cx + hw, y], [cx, y + hh], [cx - hw, y]])}" fill="${c.top}" stroke="${c.line}" stroke-width="1.5"/>
+        <g transform="matrix(${hw / 100} ${hh / 100} ${-hw / 100} ${hh / 100} ${cx} ${top})">${layers[i][2]}</g>
+        <path d="M${cx + hw + 8} ${y}H615" stroke="${c.ac}" stroke-width="2"/><circle cx="615" cy="${y}" r="5" fill="${c.ac}"/>` +
+        T(640, y + 2, layers[i][0], 38) + T(640, y + 34, layers[i][1], 23, "b", c.soft);
+    }
+    return out;
+  },
+  "collaborate-main"() {
+    const you = [600, 480];
+    const team = [[190, 340, "Client", "Explains the need"], [460, 260, "Project manager", "Plans the sprint"], [740, 260, "Senior engineer", "Reviews the work"], [1010, 340, "Peer", "Works beside you"]];
+    let out = head("ONE TEAM, PEOPLE AND AGENTS");
+    for (const [x, y] of team) out += `<path d="M${x} ${y}L${you[0]} ${you[1]}" stroke="${c.ac}" stroke-width="2.5" stroke-dasharray="3 10" stroke-linecap="round"/>`;
+    for (const [x, y, t, d] of team) out += cube(x, y, 54) + T(x, y - 104, t, 30, "d", c.fg, "middle") + T(x, y - 73, d, 22, "b", c.soft, "middle");
+    out += cube(you[0], you[1], 74, true) + T(600, 596, "You", 38, "d", c.fg, "middle");
+    const meets = ["Kickoff", "Planning", "Standup", "Evaluation"];
+    out += `<path d="M90 700H810" stroke="${c.line}" stroke-width="2"/>`;
+    meets.forEach((m, i) => { const x = 90 + i * 240; out += `<circle cx="${x}" cy="700" r="8" fill="${c.ac}"/>` + T(i ? x : 82, 676, m, 26, "d", c.fg, i ? "middle" : "start"); });
+    return out;
+  },
+  "execute-main"() {
+    const steps = [["Ticket", "Know the task"], ["Code", "Build on a branch"], ["Checks", "Prove it works"], ["Review", "Get feedback"], ["Merge", "Deliver it"]];
+    let out = head("FROM TICKET TO DELIVERY");
+    steps.forEach(([t, d], i) => {
+      const x = 140 + i * 188, hot = i === 4;
+      for (let j = 0; j <= i; j++) out += cube(x, 630 - j * 58, 58, hot);
+      const apex = 630 - i * 58 - 58;
+      out += T(x, apex - 88, "0" + (i + 1), 20, "m", c.ac, "middle") + T(x, apex - 52, t, 36, "d", c.fg, "middle") + T(x, apex - 22, d, 22, "b", c.soft, "middle");
+    });
+    return out;
+  },
+  "learn-sub"() {
+    return T(44, 88, "KT-1", 40, "m", c.ac) + T(44, 168, "Turning words", 68) + T(44, 236, "into numbers", 68) +
+      `<path d="M60 310V690H556" fill="none" stroke="${c.line}" stroke-width="3"/>
+       <ellipse cx="330" cy="430" rx="200" ry="104" fill="none" stroke="${c.ac}" stroke-width="4" stroke-dasharray="4 14" stroke-linecap="round"/>
+       <g fill="${c.ac}"><circle cx="200" cy="404" r="13"/><circle cx="236" cy="462" r="13"/></g><circle cx="386" cy="624" r="13" fill="${c.soft}"/>` +
+      T(226, 418, "atta", 44) + T(262, 476, "wheat flour", 44) + T(412, 638, "soap", 44, "d", c.soft);
+  },
+  "collaborate-sub"() {
+    return T(44, 88, "CLIENT", 38, "m", c.ac) +
+      `<rect x="44" y="118" width="470" height="244" rx="22" fill="none" stroke="${c.line}" stroke-width="3"/>` +
+      T(76, 188, "Customers type", 50) + T(76, 250, "“atta” and get", 50) + T(76, 312, "nothing.", 50) +
+      T(556, 452, "YOU", 38, "m", c.ac, "end") +
+      `<rect x="106" y="482" width="450" height="190" rx="22" fill="${c.ac}"/>` +
+      T(138, 560, "Then first we", 50, "d", c.on) + T(138, 622, "measure it.", 50, "d", c.on);
+  },
+  "execute-sub"() {
+    const rows = ["Tests pass", "Criteria met", "Review passed"];
+    return T(44, 88, "KIR-2", 40, "m", c.ac) + T(44, 168, "Is it done?", 72) +
+      rows.map((r, i) => { const y = 262 + i * 104; return `<path d="M44 ${y + 52}H556" stroke="${c.line}" stroke-width="2"/>` + tick(70, y) + T(118, y + 16, r, 50); }).join("") +
+      `<rect x="44" y="586" width="512" height="112" rx="56" fill="${c.ac}"/>` + T(300, 660, "Ready to merge", 50, "d", c.on, "middle");
+  },
+};
+const [W, H] = kind === "main" ? [1200, 800] : [600, 750];
+document.body.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${c.bg}"/>${DRAW[pillar + "-" + kind]()}</svg>`;
+</script>
+</body>
+</html>

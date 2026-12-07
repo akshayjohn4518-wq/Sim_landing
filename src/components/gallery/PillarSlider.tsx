@@ -176,7 +176,7 @@ export function PillarSlider() {
                 aria-hidden={i !== active}
               >
                 <div className={s.inner} data-inner>
-                  <Art name={p.image} alt={p.alt} sizes="(min-width: 1024px) 58vw, 100vw" />
+                  <Art name={p.image} alt={p.alt} sizes="(min-width: 1024px) 58vw, 88vw" />
                 </div>
               </div>
             ))}
@@ -194,7 +194,7 @@ export function PillarSlider() {
                 aria-hidden={i !== active}
               >
                 <div className={s.inner} data-inner>
-                  <Art name={p.sub} alt={p.subAlt} sizes="(min-width: 1024px) 16vw, 40vw" />
+                  <Art name={p.sub} alt={p.subAlt} sizes="(min-width: 1024px) 17vw, (min-width: 768px) 27vw, 100vw" />
                 </div>
               </div>
             ))}

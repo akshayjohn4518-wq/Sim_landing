@@ -13,6 +13,7 @@ npm run build      # production build
 npm run start      # serve the production build
 npm run lint
 npm run art        # regenerate the abstract artwork in public/images
+npm run pillars    # re-render the Learn / Collaborate / Execute illustrations (needs Chrome/Edge)
 npm run mockups    # re-render the demo product screens into public/product (needs Chrome/Edge)
 npm run variants   # write responsive size variants (400–2560px) for every image — run after art/mockups
 ```
