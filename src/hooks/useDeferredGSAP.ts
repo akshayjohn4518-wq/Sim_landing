@@ -7,12 +7,35 @@ type ContextSafe = <T extends (...args: never[]) => unknown>(fn: T) => T;
 type Setup = (context: gsap.Context, contextSafe: ContextSafe) => void;
 
 let refreshTimer: ReturnType<typeof setTimeout> | undefined;
+
+/**
+ * Arriving on "/#section" from another page: the browser jumps to the section
+ * before the pinned sections above it exist, and their spacers then push it
+ * away. Re-aim at the section after each layout refresh until the visitor
+ * scrolls on their own.
+ */
+let pendingHash = typeof window !== "undefined" && window.location.hash.length > 1 ? window.location.hash : "";
+if (pendingHash) {
+  const stop = () => {
+    pendingHash = "";
+    ["wheel", "touchstart", "keydown", "pointerdown"].forEach((t) => window.removeEventListener(t, stop));
+  };
+  ["wheel", "touchstart", "keydown", "pointerdown"].forEach((t) => window.addEventListener(t, stop, { passive: true }));
+}
+
 /** One refresh after a burst of deferred setups (they may finish out of document order). */
 function scheduleRefresh() {
   clearTimeout(refreshTimer);
   refreshTimer = setTimeout(() => {
     ScrollTrigger.sort();
     ScrollTrigger.refresh();
+    if (pendingHash) {
+      try {
+        document.querySelector(pendingHash)?.scrollIntoView({ block: "start" });
+      } catch {
+        pendingHash = ""; // not a valid selector
+      }
+    }
   }, 120);
 }
 

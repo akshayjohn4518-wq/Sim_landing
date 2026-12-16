@@ -1,7 +1,8 @@
 "use client";
 
 import { footer } from "@/content/copy";
-import { navLinks, site } from "@/config/site";
+import { usePathname } from "next/navigation";
+import { navLinks, navPages, sectionHref, site } from "@/config/site";
 import { scrollToTarget } from "@/lib/scroll";
 import { LogoMark } from "../ui/Logo";
 import s from "./footer.module.css";
@@ -13,7 +14,9 @@ import s from "./footer.module.css";
  */
 export function Footer() {
   const year = new Date().getFullYear();
+  const onHome = usePathname() === "/";
   const go = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    if (!onHome) return;
     e.preventDefault();
     scrollToTarget(`#${id}`, { focus: true });
   };
@@ -35,9 +38,14 @@ export function Footer() {
           <ul>
             {navLinks.map((l) => (
               <li key={l.id}>
-                <a href={`#${l.id}`} onClick={(e) => go(e, l.id)}>
+                <a href={sectionHref(l.id, onHome)} onClick={(e) => go(e, l.id)}>
                   {l.label}
                 </a>
+              </li>
+            ))}
+            {navPages.map((pg) => (
+              <li key={pg.href}>
+                <a href={pg.href}>{pg.label}</a>
               </li>
             ))}
           </ul>

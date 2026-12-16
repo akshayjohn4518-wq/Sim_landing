@@ -35,7 +35,7 @@ export type EventItem = {
 export const events: EventItem[] = [];
 
 export const eventsCopy = {
-  chapter: "08 / EVENTS",
+  label: "EVENTS",
   headline: "UPCOMING EVENTS AND COHORTS.",
   intro: "Cohorts, workshops and sessions where you can step inside SIMULACRUM.",
   loading: "Loading now",

@@ -40,7 +40,7 @@ function dateRange(e: EventItem) {
 }
 
 /**
- * 08 / EVENTS — upcoming cohorts and events from content/events.ts.
+ * The /events page: upcoming cohorts and events from content/events.ts.
  * With nothing scheduled it shows a "Loading now" placeholder state.
  * The list is filtered when the static site is built, and again in the
  * browser so past events disappear without a rebuild.
@@ -66,11 +66,11 @@ export function Events() {
     <section id="events" ref={root} className={sec.section} tabIndex={-1} aria-labelledby="events-title">
       <header className={`container grid12 ${sec.head}`}>
         <div className={sec.headLabel}>
-          <ChapterLabel text={eventsCopy.chapter} />
+          <ChapterLabel text={eventsCopy.label} />
         </div>
-        <h2 id="events-title" className={`h2 ${sec.headTitle}`} data-anim="headline">
+        <h1 id="events-title" className={`h2 ${sec.headTitle}`} data-anim="headline">
           {eventsCopy.headline}
-        </h2>
+        </h1>
         <p className={`body ${sec.headAside}`}>{eventsCopy.intro}</p>
       </header>
 
@@ -109,7 +109,7 @@ export function Events() {
                     <span className={s.tag}>{e.kind}</span>
                     <span className="label muted">{e.format}</span>
                   </p>
-                  <h3 className={s.title}>{e.title}</h3>
+                  <h2 className={s.title}>{e.title}</h2>
                   <p className={s.summary}>{e.summary}</p>
                   <p className={`label muted ${s.range}`}>
                     <time dateTime={e.start}>{dateRange(e)}</time>

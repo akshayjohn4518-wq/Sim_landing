@@ -1,0 +1,25 @@
+import type { Metadata } from "next";
+import { Nav } from "@/components/navigation/Nav";
+import { Events } from "@/components/sections/Events";
+import { Footer } from "@/components/sections/Footer";
+import { eventsCopy } from "@/content/events";
+
+export const metadata: Metadata = {
+  title: "Events and cohorts — SIMULACRUM",
+  description: eventsCopy.intro,
+  alternates: { canonical: "/events/" },
+  openGraph: { title: "Events and cohorts — SIMULACRUM", description: eventsCopy.intro, url: "/events/" },
+};
+
+/** Upcoming events and cohorts: a page of its own, outside the landing-page scroll. */
+export default function EventsPage() {
+  return (
+    <>
+      <Nav />
+      <main id="main" tabIndex={-1}>
+        <Events />
+      </main>
+      <Footer />
+    </>
+  );
+}

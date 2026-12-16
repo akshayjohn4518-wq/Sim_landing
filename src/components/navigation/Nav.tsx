@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { navLinks, site } from "@/config/site";
+import { usePathname } from "next/navigation";
+import { navLinks, navPages, sectionHref, site } from "@/config/site";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { lockScroll, scrollToTarget } from "@/lib/scroll";
 import { Logo } from "../ui/Logo";
@@ -14,6 +15,8 @@ export function Nav() {
   const bar = useRef<HTMLElement>(null);
   const menuBtn = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const onHome = pathname === "/";
 
   // Hide on scroll down, reveal on scroll up.
   useGSAP(
@@ -53,13 +56,14 @@ export function Nav() {
       <header ref={bar} className={styles.bar}>
         <nav className={styles.inner} aria-label="Primary">
           <a
-            href="#top"
+            href={onHome ? "#top" : "/"}
             className={styles.brand}
             onClick={(e) => {
+              if (!onHome) return;
               e.preventDefault();
               go("top");
             }}
-            aria-label="SIMULACRUM — back to top"
+            aria-label={onHome ? "SIMULACRUM — back to top" : "SIMULACRUM — home"}
           >
             <Logo />
           </a>
@@ -67,12 +71,28 @@ export function Nav() {
           <ul className={styles.links}>
             {navLinks.map((l, i) => (
               <li key={l.id}>
-                <a href={`#${l.id}`} onClick={(e) => {
+                <a
+                  href={sectionHref(l.id, onHome)}
+                  onClick={(e) => {
+                    if (!onHome) return;
                     e.preventDefault();
                     go(l.id);
-                  }} className={styles.link}>
+                  }}
+                  className={styles.link}
+                >
                   <span className={styles.linkNum}>{String(i + 1).padStart(2, "0")}</span>
                   {l.label}
+                </a>
+              </li>
+            ))}
+            {navPages.map((pg) => (
+              <li key={pg.href} className={styles.pageItem}>
+                <a
+                  href={pg.href}
+                  className={styles.link}
+                  aria-current={pathname.startsWith(pg.href.replace(/\/$/, "")) ? "page" : undefined}
+                >
+                  {pg.label}
                 </a>
               </li>
             ))}
@@ -100,7 +120,7 @@ export function Nav() {
           </div>
         </nav>
       </header>
-      <MobileMenu open={open} onClose={close} onNavigate={go} />
+      <MobileMenu open={open} onClose={close} onNavigate={go} onHome={onHome} />
     </>
   );
 }

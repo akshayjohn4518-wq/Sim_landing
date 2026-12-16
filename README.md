@@ -96,7 +96,7 @@ The product screens are illustrative demo renders (`scripts/mockups/`), not live
 
 ## Events
 
-The EVENTS section (`#events`) lists upcoming cohorts and events from `src/content/events.ts`. While that list is empty it shows a "Loading now" state. To publish one, add an entry (the file has an example) and push. Events sort by start date, and an event disappears automatically after its last day.
+The Events page (`/events/`, linked from the menu and footer) lists upcoming cohorts and events from `src/content/events.ts`. It is a separate page, not part of the landing-page scroll. While the list is empty it shows a "Loading now" state. To publish one, add an entry (the file has an example) and push. Events sort by start date, and an event disappears automatically after its last day.
 
 ## Theme
 

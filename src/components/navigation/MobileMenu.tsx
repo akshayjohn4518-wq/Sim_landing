@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { navLinks, site } from "@/config/site";
+import { navLinks, navPages, sectionHref, site } from "@/config/site";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { ThemeToggle } from "./ThemeToggle";
 import { Arrow } from "../ui/EnterCta";
@@ -11,9 +11,11 @@ type Props = {
   open: boolean;
   onClose: () => void;
   onNavigate: (id: string) => void;
+  /** On the landing page links scroll; elsewhere they load "/#section". */
+  onHome: boolean;
 };
 
-export function MobileMenu({ open, onClose, onNavigate }: Props) {
+export function MobileMenu({ open, onClose, onNavigate, onHome }: Props) {
   const root = useRef<HTMLDivElement>(null);
 
   useGSAP(
@@ -95,10 +97,11 @@ export function MobileMenu({ open, onClose, onNavigate }: Props) {
         {navLinks.map((l, i) => (
           <li key={l.id} className={styles.menuRow}>
             <a
-              href={`#${l.id}`}
+              href={sectionHref(l.id, onHome)}
               data-menu-item
               className={styles.menuLink}
               onClick={(e) => {
+                if (!onHome) return;
                 e.preventDefault();
                 onClose();
                 // Let the scroll lock release before travelling.
@@ -107,6 +110,13 @@ export function MobileMenu({ open, onClose, onNavigate }: Props) {
             >
               <span className="label muted">{String(i + 1).padStart(2, "0")}</span>
               {l.label}
+            </a>
+          </li>
+        ))}
+        {navPages.map((pg) => (
+          <li key={pg.href} className={`${styles.menuRow} ${styles.menuPage}`}>
+            <a href={pg.href} data-menu-item className={styles.menuLink}>
+              {pg.label}
             </a>
           </li>
         ))}

@@ -33,5 +33,10 @@ export const navLinks = [
   { id: "intelligence", label: "Intelligence" },
   { id: "journey", label: "Journey" },
   { id: "organizations", label: "Organizations" },
-  { id: "events", label: "Events" },
 ] as const;
+
+/** Separate pages (not landing-page sections): shown in the menu without a number. */
+export const navPages = [{ href: "/events/", label: "Events" }] as const;
+
+/** On the landing page, section links scroll; elsewhere they go to "/#section". */
+export const sectionHref = (id: string, onHome: boolean) => (onHome ? `#${id}` : `/#${id}`);
