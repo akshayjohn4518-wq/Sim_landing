@@ -96,7 +96,7 @@ The product screens are illustrative demo renders (`scripts/mockups/`), not live
 
 ## Events
 
-The Events page (`/events/`, linked from the menu and footer) is separate from the landing-page scroll. It has a small month calendar, an **Ongoing** and an **Upcoming** list, and the Gear Recall teaser (`#gear-recall`).
+The Events page (`/events/`, linked from the menu and footer) is separate from the landing-page scroll. It has a small month calendar, and an **Ongoing** and an **Upcoming** list. Each card's "Explore the project" opens that project's own page; Gear Recall's is `/events/gear-recall/`.
 
 Edit `src/content/events.ts` and push:
 - **No dates yet:** leave out `start` and set `dateNote`. The event shows under Upcoming.

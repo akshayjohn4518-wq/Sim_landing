@@ -25,7 +25,7 @@ export type EventItem = {
   /** Short facts shown as chips, e.g. "3 weeks". */
   facts?: string[];
   register?: { href?: string; label?: string };
-  /** In-page link to a longer description, e.g. "#gear-recall". */
+  /** Link to the event's own details page, e.g. "/events/gear-recall/". */
   more?: { href: string; label: string };
 };
 
@@ -40,7 +40,7 @@ export const events: EventItem[] = [
       "Build the search engine that answers engineering's oldest question: have we seen this before? Three weeks, alone, in Python.",
     facts: ["3 weeks", "Solo, in Python", "Intermediate", "Project 1 of 2"],
     register: {},
-    more: { href: "#gear-recall", label: "Explore the project" },
+    more: { href: "/events/gear-recall/", label: "Explore the project" },
   },
 ];
 
@@ -69,6 +69,9 @@ export const eventsCopy = {
 export const gearRecall = {
   label: "THE FIRST PROJECT",
   name: "Gear Recall",
+  subtitle: "Teach a machine to remember",
+  back: "All events",
+  dateNote: "Dates announced soon",
   opener: "Somewhere tonight, a machine is trying to tell us something.",
   setup: [
     "Its voltage dips. Its current jumps. One part runs a little too warm. Fourteen readings every ten seconds, more than a hundred and twenty thousand a day, and almost nobody will ever look at them.",

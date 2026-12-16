@@ -47,11 +47,31 @@ export function GearRecall() {
   );
 
   return (
-    <section id="gear-recall" ref={root} className={`scope-dark ${s.wrap}`} tabIndex={-1} aria-labelledby="gr-title">
+    <section id="gear-recall" ref={root} className={`scope-dark ${s.wrap}`} aria-labelledby="gr-title">
       <div className={`container ${s.inner}`}>
-        <p className={`label ${s.label}`}>
-          {g.label} <span className={s.sep}>/</span> <span id="gr-title">{g.name}</span>
-        </p>
+        <a href="/events/" className={`label ${s.back}`}>
+          <span aria-hidden="true">←</span> {g.back}
+        </a>
+        <header className={s.hero}>
+          <p className={`label ${s.label}`}>{g.label}</p>
+          <h1 id="gr-title" className={s.name}>
+            {g.name.toUpperCase()}
+          </h1>
+          <p className={s.subtitle}>{g.subtitle}</p>
+          <div className={s.heroMeta}>
+            <span className="label muted">{g.dateNote}</span>
+            {href ? (
+              <a href={href} className={s.register} target="_blank" rel="noopener">
+                {eventsCopy.register} <span aria-hidden="true">↗</span>
+                <span className="sr-only"> for Gear Recall (opens in a new tab)</span>
+              </a>
+            ) : (
+              <button type="button" className={s.register} disabled>
+                {eventsCopy.registerSoon}
+              </button>
+            )}
+          </div>
+        </header>
 
         <p className={s.opener} data-anim="fade">
           {g.opener}

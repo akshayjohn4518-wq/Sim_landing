@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Nav } from "@/components/navigation/Nav";
 import { Events } from "@/components/sections/Events";
 import { Footer } from "@/components/sections/Footer";
-import { GearRecall } from "@/components/events/GearRecall";
 import { eventsCopy } from "@/content/events";
 
 export const metadata: Metadata = {
@@ -19,7 +18,6 @@ export default function EventsPage() {
       <Nav />
       <main id="main" tabIndex={-1}>
         <Events />
-        <GearRecall />
       </main>
       <Footer />
     </>

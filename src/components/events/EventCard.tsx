@@ -48,7 +48,7 @@ export function EventCard({ e, live = false }: { e: EventItem; live?: boolean })
         )}
         {e.more && (
           <a href={e.more.href} className={s.more}>
-            {e.more.label} <span aria-hidden="true">↓</span>
+            {e.more.label} <span aria-hidden="true">→</span>
           </a>
         )}
       </div>
