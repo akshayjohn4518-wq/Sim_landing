@@ -35,7 +35,7 @@ export const events: EventItem[] = [
     kind: "Cohort",
     title: "Gear Recall",
     subtitle: "Teach a machine to remember",
-    // 3 weeks from 3 Jan 2027. End date assumed from the project brief; confirm.
+    // Confirmed: 3–23 January 2027.
     start: "2027-01-03",
     end: "2027-01-23",
     summary:
