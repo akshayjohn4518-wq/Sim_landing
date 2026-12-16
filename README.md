@@ -94,6 +94,10 @@ The product screens are illustrative demo renders (`scripts/mockups/`), not live
 - **Deferred animation setup:** below-the-fold sections build their GSAP timelines in idle time (`useDeferredGSAP`). The first screen becomes interactive sooner.
 - **Fast first screen:** the hero animates in pure CSS, so it doesn't wait for JavaScript.
 
+## Events
+
+The EVENTS section (`#events`) lists upcoming cohorts and events from `src/content/events.ts`. While that list is empty it shows a "Loading now" state. To publish one, add an entry (the file has an example) and push. Events sort by start date, and an event disappears automatically after its last day.
+
 ## Theme
 
 - **Bone + Oxide** palette: light (bone `#E9E3D8` / espresso ink `#15110E`) and dark (espresso `#110E0C` / bone `#EDE6DA`), with one oxide accent (`#C2502E` light, `#D9653F` dark) used sparingly: chapter numbers, indicators, CTA hover, focus and selection. The art and orb cores carry the same warmth. The product screens keep the app's own palette on purpose.

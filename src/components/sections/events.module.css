@@ -1,0 +1,160 @@
+.body {
+  padding-bottom: clamp(6rem, 16vh, 11rem);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--col-gap);
+}
+
+.card {
+  display: flex;
+  min-width: 0;
+  border-top: 1px solid var(--line-strong);
+}
+.article {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  width: 100%;
+  padding-top: 1.25rem;
+}
+
+.when {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+.day {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(3rem, 2rem + 2.6vw, 4.75rem);
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+.title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.4rem, 1rem + 1vw, 2rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.summary {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--fg-soft);
+  max-width: 44ch;
+}
+.range {
+  margin-top: auto;
+}
+.cta {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--line-strong);
+  transition: border-color 0.3s, color 0.3s;
+}
+.cta:hover,
+.cta:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ---------- Loading now (no events scheduled) ---------- */
+.loading {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--accent);
+}
+.pulse {
+  position: relative;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: ping 1.8s var(--ease-out) infinite;
+}
+@keyframes ping {
+  from { transform: scale(1); opacity: 0.6; }
+  to { transform: scale(3); opacity: 0; }
+}
+.loadingText {
+  margin-bottom: 1.5rem;
+}
+.skeleton {
+  flex-direction: column;
+  gap: 0.9rem;
+  padding-top: 1.25rem;
+}
+.skeleton > span {
+  display: block;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--frame-ink) 0%, var(--line-strong) 50%, var(--frame-ink) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.8s linear infinite;
+}
+.boneDate { width: 5.5rem; height: 3.25rem; }
+.boneTag { width: 7rem; height: 1.4rem; border-radius: 999px !important; }
+.boneTitle { width: 78%; height: 1.8rem; }
+.boneLine { width: 92%; height: 0.8rem; }
+.boneLineShort { width: 60%; height: 0.8rem; }
+@keyframes shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+
+@media (max-width: 1023.98px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 2.5rem;
+  }
+}
+@media (max-width: 767.98px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  /* One placeholder card is enough on a phone. */
+  .skeleton:not(:first-child) {
+    display: none;
+  }
+}

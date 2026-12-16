@@ -183,3 +183,14 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
+
+/* Seven links fit at every desktop width: drop the link numbers and tighten
+   spacing until there's room for them. */
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  .links {
+    gap: 1.1rem;
+  }
+  .linkNum {
+    display: none;
+  }
+}

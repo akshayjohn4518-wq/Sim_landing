@@ -8,6 +8,7 @@ import { Workspace } from "@/components/sections/Workspace";
 import { Audience } from "@/components/sections/Audience";
 import { Proof } from "@/components/sections/Proof";
 import { Finale } from "@/components/sections/Finale";
+import { Events } from "@/components/sections/Events";
 import { Footer } from "@/components/sections/Footer";
 
 export default function Home() {
@@ -23,6 +24,7 @@ export default function Home() {
         <Workspace />
         <Audience />
         <Proof />
+        <Events />
         <Finale />
       </main>
       <Footer />
