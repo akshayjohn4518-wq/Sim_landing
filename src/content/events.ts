@@ -35,7 +35,9 @@ export const events: EventItem[] = [
     kind: "Cohort",
     title: "Gear Recall",
     subtitle: "Teach a machine to remember",
-    dateNote: "Dates announced soon",
+    // 3 weeks from 3 Jan 2027. End date assumed from the project brief; confirm.
+    start: "2027-01-03",
+    end: "2027-01-23",
     summary:
       "Build the search engine that answers engineering's oldest question: have we seen this before? Three weeks, alone, in Python.",
     facts: ["3 weeks", "Solo, in Python", "Intermediate", "Project 1 of 2"],
@@ -71,7 +73,6 @@ export const gearRecall = {
   name: "Gear Recall",
   subtitle: "Teach a machine to remember",
   back: "All events",
-  dateNote: "Dates announced soon",
   opener: "Somewhere tonight, a machine is trying to tell us something.",
   setup: [
     "Its voltage dips. Its current jumps. One part runs a little too warm. Fourteen readings every ten seconds, more than a hundred and twenty thousand a day, and almost nobody will ever look at them.",

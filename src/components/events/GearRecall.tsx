@@ -7,6 +7,7 @@ import { useDeferredGSAP } from "@/hooks/useDeferredGSAP";
 import { fadeInSection, revealText } from "@/lib/animations";
 import { MQ } from "@/lib/motion-config";
 import { eventsCopy } from "@/content/events";
+import { dateLabel } from "./dates";
 import s from "./gear.module.css";
 
 /* A sensor trace with one "strange" stretch and its look-alikes elsewhere.
@@ -32,7 +33,8 @@ const LINES = [trace(1, 34, 62, 1), trace(2, 26, 118, -1), trace(3, 22, 172, 1)]
 
 export function GearRecall() {
   const root = useRef<HTMLElement>(null);
-  const href = events.find((e) => e.id.startsWith("gear-recall"))?.register?.href;
+  const ev = events.find((e) => e.id.startsWith("gear-recall"));
+  const href = ev?.register?.href;
 
   useDeferredGSAP(
     () => {
@@ -59,7 +61,13 @@ export function GearRecall() {
           </h1>
           <p className={s.subtitle}>{g.subtitle}</p>
           <div className={s.heroMeta}>
-            <span className="label muted">{g.dateNote}</span>
+            <span className={`label ${s.dates}`}>
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
+                <rect x="1.5" y="2.5" width="13" height="12" rx="1.5" />
+                <path d="M1.5 6.5h13M5 1v3M11 1v3" />
+              </svg>
+              {ev ? dateLabel(ev) : "Dates announced soon"}
+            </span>
             {href ? (
               <a href={href} className={s.register} target="_blank" rel="noopener">
                 {eventsCopy.register} <span aria-hidden="true">↗</span>

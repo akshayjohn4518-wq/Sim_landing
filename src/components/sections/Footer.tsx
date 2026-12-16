@@ -79,7 +79,9 @@ export function Footer() {
       </div>
 
       <div className={s.bottom}>
-        <p className="label muted">
+        {/* The year can differ from build time (e.g. a site built in December, read in
+            January); let the browser's value win without a hydration error. */}
+        <p className="label muted" suppressHydrationWarning>
           © {year} SIMULACRUM · {site.parent}
         </p>
         <button type="button" className={`label ${s.top2}`} onClick={() => scrollToTarget("#top", { focus: true })}>

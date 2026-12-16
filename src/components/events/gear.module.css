@@ -48,6 +48,12 @@
   letter-spacing: -0.025em;
   color: var(--fg-soft);
 }
+.dates {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ivory);
+}
 .heroMeta {
   display: flex;
   flex-wrap: wrap;

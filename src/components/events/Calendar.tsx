@@ -18,12 +18,19 @@ const monthName = (y: number, m: number) =>
  */
 export function Calendar({ events }: { events: EventItem[] }) {
   const today = useToday();
-  const [offset, setOffset] = useState(0);
+  // null = automatic: this month, or the month of the next dated event if
+  // nothing falls in this month.
+  const [picked, setOffset] = useState<number | null>(null);
   const dated = events.filter((e) => e.start);
 
   if (!today) return <div className={`${s.cal} ${s.shell}`} aria-hidden="true" />;
 
   const [ty, tm] = today.split("-").map(Number);
+  const thisMonth = today.slice(0, 7);
+  const inThisMonth = dated.some((e) => e.start!.slice(0, 7) <= thisMonth && (e.end ?? e.start!).slice(0, 7) >= thisMonth);
+  const next = dated.map((e) => e.start!).filter((d) => d > today).sort()[0];
+  const auto = !inThisMonth && next ? (+next.slice(0, 4) - ty) * 12 + (+next.slice(5, 7) - tm) : 0;
+  const offset = picked ?? auto;
   const first = new Date(Date.UTC(ty, tm - 1 + offset, 1));
   const y = first.getUTCFullYear();
   const m = first.getUTCMonth();
@@ -40,13 +47,13 @@ export function Calendar({ events }: { events: EventItem[] }) {
       <div className={s.head}>
         <p className="label">{eventsCopy.calendar}</p>
         <div className={s.nav}>
-          <button type="button" className={s.navBtn} onClick={() => setOffset((o) => o - 1)} aria-label="Previous month">
+          <button type="button" className={s.navBtn} onClick={() => setOffset(offset - 1)} aria-label="Previous month">
             ‹
           </button>
           <p className={s.month} aria-live="polite">
             {monthName(y, m)}
           </p>
-          <button type="button" className={s.navBtn} onClick={() => setOffset((o) => o + 1)} aria-label="Next month">
+          <button type="button" className={s.navBtn} onClick={() => setOffset(offset + 1)} aria-label="Next month">
             ›
           </button>
         </div>
