@@ -1,43 +1,104 @@
 /**
- * Upcoming events and cohorts shown in the EVENTS section.
+ * The /events page: upcoming and ongoing cohorts and events.
  *
- * While this list is empty the section shows its "Loading now" state.
- * To publish one, add an entry below (newest last is fine — the section sorts
- * by start date and hides anything whose end date has passed), then push.
+ * Each entry is placed automatically:
+ *   - no `start` yet, or `start` in the future  → UPCOMING
+ *   - today between `start` and `end`           → ONGOING (marked "Live now")
+ *   - after `end` (or after `start` if no `end`) → hidden
+ * Dated entries are also marked on the calendar.
  *
- * Example:
- *   {
- *     kind: "Cohort",
- *     title: "Search Relevance Cohort",
- *     start: "2027-01-12",
- *     end: "2027-02-23",
- *     format: "Online",
- *     summary: "Six weeks inside a simulated engineering team, from brief to merged pull request.",
- *     seats: "Limited seats",
- *     cta: { label: "Apply", href: "https://..." },
- *   },
+ * Registration: set `register.href` to your form or sign-up link. Without it
+ * the button reads "Registration opens soon" and can't be clicked.
+ * If the list is empty, the page shows its "Loading now" placeholder.
  */
 export type EventItem = {
+  id: string;
   kind: "Cohort" | "Event" | "Workshop" | "Info session";
   title: string;
-  /** ISO dates, YYYY-MM-DD. `end` is optional for one-day events. */
-  start: string;
+  subtitle?: string;
+  /** ISO dates, YYYY-MM-DD. Leave out until confirmed. */
+  start?: string;
   end?: string;
-  /** e.g. "Online", "Bengaluru", "Hybrid". */
-  format: string;
+  /** Shown instead of dates while they aren't fixed. */
+  dateNote?: string;
   summary: string;
-  /** Optional short note such as "Limited seats" or "Applications open". */
-  seats?: string;
-  /** Optional link to register or learn more. */
-  cta?: { label: string; href: string };
+  /** Short facts shown as chips, e.g. "3 weeks". */
+  facts?: string[];
+  register?: { href?: string; label?: string };
+  /** In-page link to a longer description, e.g. "#gear-recall". */
+  more?: { href: string; label: string };
 };
 
-export const events: EventItem[] = [];
+export const events: EventItem[] = [
+  {
+    id: "gear-recall-1",
+    kind: "Cohort",
+    title: "Gear Recall",
+    subtitle: "Teach a machine to remember",
+    dateNote: "Dates announced soon",
+    summary:
+      "Build the search engine that answers engineering's oldest question: have we seen this before? Three weeks, alone, in Python.",
+    facts: ["3 weeks", "Solo, in Python", "Intermediate", "Project 1 of 2"],
+    register: {},
+    more: { href: "#gear-recall", label: "Explore the project" },
+  },
+];
 
 export const eventsCopy = {
   label: "EVENTS",
-  headline: "UPCOMING EVENTS AND COHORTS.",
+  headline: "EVENTS AND COHORTS.",
   intro: "Cohorts, workshops and sessions where you can step inside SIMULACRUM.",
+  ongoing: "Ongoing",
+  ongoingEmpty: "Nothing running right now. The first cohort starts soon.",
+  upcoming: "Upcoming",
+  upcomingEmpty: "No upcoming events yet. Check back soon.",
+  live: "Live now",
+  registerSoon: "Registration opens soon",
+  register: "Register",
   loading: "Loading now",
   loadingText: "Upcoming events and cohorts are being scheduled. Check back soon.",
+  calendar: "Calendar",
+  calendarEmpty: "No dates scheduled yet",
+};
+
+/**
+ * The teaser for the first cohort project. Deliberately a hook, not the
+ * syllabus: it says what you'll build and leave with, not how it works.
+ * Source: "Gear Recall: teach a machine to remember" (Protocol Analytica).
+ */
+export const gearRecall = {
+  label: "THE FIRST PROJECT",
+  name: "Gear Recall",
+  opener: "Somewhere tonight, a machine is trying to tell us something.",
+  setup: [
+    "Its voltage dips. Its current jumps. One part runs a little too warm. Fourteen readings every ten seconds, more than a hundred and twenty thousand a day, and almost nobody will ever look at them.",
+    "Then one morning the machine stops, and an engineer asks the oldest question in engineering.",
+  ],
+  question: "HAVE WE SEEN THIS BEFORE?",
+  twist: [
+    "The answer is in there. It happened in March, on another machine, in another city. But nobody remembers March.",
+    "In three weeks, you build the thing that does.",
+  ],
+  promise: "Point at ten strange minutes. Get back every moment that felt like this, before you finish your sentence.",
+  wider:
+    "It's the idea behind “songs like this one” and AI assistants that find the right page before they answer. Many people use it every day. Far fewer can build it.",
+  facts: [
+    { k: "Duration", v: "3 weeks" },
+    { k: "Format", v: "Online, solo, in Python" },
+    { k: "Level", v: "Intermediate" },
+    { k: "Programme", v: "Project 1 of 2, six weeks in total" },
+  ],
+  leaveWithTitle: "You leave with",
+  leaveWith: [
+    "A search engine you built yourself, and know from the inside",
+    "Your own benchmark: where it's right, where it's fast, where it fails",
+    "Choices you made and defended, ready for an interview",
+    "The foundation for project two",
+  ],
+  forYouTitle: "Is it for you?",
+  forYou:
+    "If you can write Python functions and loops and know the basics of NumPy, yes. You don't need any machine learning, vector databases or electronics. Each step teaches what it uses.",
+  needs: "You'll need a laptop, a microphone for meetings and a stable connection.",
+  closer: "The rest you find out on day one.",
+  tagline: "Don't tell people you know AI. Show them what you built.",
 };

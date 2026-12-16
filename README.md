@@ -96,7 +96,14 @@ The product screens are illustrative demo renders (`scripts/mockups/`), not live
 
 ## Events
 
-The Events page (`/events/`, linked from the menu and footer) lists upcoming cohorts and events from `src/content/events.ts`. It is a separate page, not part of the landing-page scroll. While the list is empty it shows a "Loading now" state. To publish one, add an entry (the file has an example) and push. Events sort by start date, and an event disappears automatically after its last day.
+The Events page (`/events/`, linked from the menu and footer) is separate from the landing-page scroll. It has a small month calendar, an **Ongoing** and an **Upcoming** list, and the Gear Recall teaser (`#gear-recall`).
+
+Edit `src/content/events.ts` and push:
+- **No dates yet:** leave out `start` and set `dateNote`. The event shows under Upcoming.
+- **Dates set:** add `start` and `end` (`YYYY-MM-DD`). The event moves to Ongoing automatically on its start date, shows "Live now", is marked on the calendar, and disappears after its end date.
+- **Registration:** set `register: { href: "https://your-form" }`. Without a link the button reads "Registration opens soon" and can't be clicked.
+
+If the list is empty, the page shows a "Loading now" placeholder.
 
 ## Theme
 
