@@ -3,19 +3,16 @@
  *
  * PRICES are display only (rupees). The amount actually charged is decided by
  * the SIMULACRUM backend from the plan id (docs/registration-api.md), so keep
- * the two in step: backend charges price + GST.
- *   price          the discounted price, before GST
+ * the two in step: the backend charges exactly `price`, with no GST added.
+ *   price          the discounted price, the amount charged
  *   originalPrice  shown struck out; null hides it
- *   GST_RATE       added on top of `price`
  */
-export const GST_RATE = 0.18;
-
 export type Plan = {
   id: "programme-6" | "programme-12";
   name: string;
   duration: string;
   blurb: string;
-  /** Rupees before GST. null = not announced yet (can't be paid for). */
+  /** Rupees, the amount charged. null = not announced yet (can't be paid for). */
   price: number | null;
   /** Rupees before discount, shown struck out. null hides it. */
   originalPrice: number | null;
@@ -53,9 +50,6 @@ export const plans: Plan[] = [
   },
 ];
 
-/** Price plus GST, rounded to the paisa. */
-export const withGst = (price: number) => Math.round(price * (1 + GST_RATE) * 100) / 100;
-
 export const yearOptions = ["1st year", "2nd year", "3rd year", "4th year", "5th year", "Graduated", "Other"];
 
 export const countryCodes = [
@@ -75,8 +69,6 @@ export const regCopy = {
   continue: "Continue to plans",
   pay: "Continue to payment",
   priceTba: "Price to be announced",
-  gst: "+ 18% GST",
-  total: "Total",
   launch: "Launch price",
   closed: "Registration opens soon",
   closedText: "Registration for this cohort isn't open yet. Check back soon.",

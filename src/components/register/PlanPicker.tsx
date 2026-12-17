@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { events } from "@/content/events";
-import { GST_RATE, plans, regCopy, withGst } from "@/content/registration";
+import { plans, regCopy } from "@/content/registration";
 import {
   ApiError,
   createOrder,
@@ -118,16 +118,12 @@ export function PlanPicker() {
                           {p.originalPrice !== null && <span className="sr-only">Now </span>}
                           {inr(p.price)}
                         </strong>
-                        <span className="label muted">{regCopy.gst}</span>
                       </span>
                       {p.originalPrice !== null && p.originalPrice > p.price && (
                         <span className={s.save}>
                           Save {Math.round((1 - p.price / p.originalPrice) * 100)}%
                         </span>
                       )}
-                      <span className={`label muted ${s.total}`}>
-                        {regCopy.total} {inr(withGst(p.price))} incl. {Math.round(GST_RATE * 100)}% GST
-                      </span>
                     </>
                   ) : (
                     <span className={s.tba}>{regCopy.priceTba}</span>
@@ -153,7 +149,7 @@ export function PlanPicker() {
               {state === "idle" ? (
                 <>
                   {regCopy.pay}
-                  {plan.price !== null && ` · ${inr(withGst(plan.price))}`} <span aria-hidden="true">→</span>
+                  {plan.price !== null && ` · ${inr(plan.price)}`} <span aria-hidden="true">→</span>
                 </>
               ) : state === "paying" ? (
                 "Complete payment in the Razorpay window…"

@@ -400,9 +400,6 @@
   border: 1px solid var(--accent);
   color: var(--accent);
 }
-.total {
-  margin-top: 0.15rem;
-}
 .tba {
   font-family: var(--font-display);
   font-weight: 500;

@@ -77,12 +77,12 @@ Response `201`:
 
 `planId` is one of the two plans:
 
-| `planId` | Plan | Price | + 18% GST | Charge (`amount` in paise) |
-| --- | --- | --- | --- | --- |
-| `programme-6` | 6-week programme, 2 projects | ₹2,999 | ₹539.82 | **353882** (₹3,538.82) |
-| `programme-12` | 12-week programme, 4 projects | ₹5,999 | ₹1,079.82 | **707882** (₹7,078.82) |
+| `planId` | Plan | Price | Charge (`amount` in paise) |
+| --- | --- | --- | --- |
+| `programme-6` | 6-week programme, 2 projects | ₹2,999 | **299900** |
+| `programme-12` | 12-week programme, 4 projects | ₹5,999 | **599900** |
 
-GST is added on top of the listed price, and the site shows these totals. If your accountant wants whole-rupee totals, change both the backend and `withGst` in `src/content/registration.ts`.
+No GST is added: the visitor pays exactly the listed price.
 
 **The backend decides the amount from `planId`.** Never accept an amount from the browser. The prices shown on the site live in `src/content/registration.ts` and must match yours.
 
@@ -99,10 +99,10 @@ Response `200`:
 ```json
 {
   "orderId": "order_Nx...",
-  "amount": 353882,
+  "amount": 299900,
   "currency": "INR",
   "keyId": "rzp_live_...",
-  "description": "6-week programme (incl. GST)"
+  "description": "6-week programme"
 }
 ```
 
@@ -150,6 +150,6 @@ A visitor can pay and then close the tab before step 3 runs. Add a Razorpay webh
 
 1. Razorpay account with KYC complete. Live keys go on the backend only.
 2. Endpoints 1–3 deployed, with CORS for the landing domains, plus the webhook.
-3. Plan prices on the backend (the table above), matching `src/content/registration.ts`. Issue GST invoices as required.
+3. Plan prices on the backend (the table above), matching `src/content/registration.ts`.
 4. Test the whole flow with Razorpay **test** keys first, using a test-mode build of the site.
 5. Set `NEXT_PUBLIC_REGISTRATION_API` in Render and redeploy. The Register buttons then switch on by themselves.
