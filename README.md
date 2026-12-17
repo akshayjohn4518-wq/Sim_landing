@@ -113,7 +113,7 @@ If the list is empty, the page shows a "Loading now" placeholder.
 - **`mock`:** local demo with no network and simulated payment. Never use it on the live site.
 - **the backend's URL:** live.
 
-Plan names, what's included and display prices are in `src/content/registration.ts`. A plan with `price: null` shows "Price to be announced" and can't be paid for.
+Plans are in `src/content/registration.ts`: the 6-week (₹2,999) and 12-week (₹5,999) programmes, with 18% GST added on top. Set `originalPrice` to show the pre-discount price struck out. A plan with `price: null` shows "Price to be announced" and can't be paid for.
 
 ## Theme
 

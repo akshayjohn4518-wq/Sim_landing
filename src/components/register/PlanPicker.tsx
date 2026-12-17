@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { events } from "@/content/events";
-import { plans, regCopy } from "@/content/registration";
+import { GST_RATE, plans, regCopy, withGst } from "@/content/registration";
 import {
   ApiError,
   createOrder,
@@ -17,7 +17,7 @@ import {
 import { Shell } from "./Shell";
 import s from "./register.module.css";
 
-const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
+const inr = (n: number) => `₹${n.toLocaleString("en-IN", { maximumFractionDigits: 2 })}`;
 
 /**
  * Step 2 (pricing) and step 3 (payment). Needs the details from step 1;
@@ -26,6 +26,8 @@ const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 export function PlanPicker() {
   const [progress, setProgress] = useState<Progress | null>(null);
   const [planId, setPlanId] = useState<string>(plans.find((p) => p.recommended)?.id ?? plans[0].id);
+  // A plan saved earlier may no longer exist (plans were renamed); fall back to the default.
+  const known = (id?: string) => plans.some((p) => p.id === id);
   const [state, setState] = useState<"idle" | "working" | "paying">("idle");
   const [error, setError] = useState("");
   const router = useRouter();
@@ -38,7 +40,7 @@ export function PlanPicker() {
     }
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time restore from sessionStorage
     setProgress(p);
-    if (p.planId) setPlanId(p.planId);
+    if (known(p.planId)) setPlanId(p.planId!);
   }, [router]);
 
   if (!progress?.details) {
@@ -105,8 +107,27 @@ export function PlanPicker() {
                 <span className={s.price}>
                   {p.price !== null ? (
                     <>
-                      <strong>{inr(p.price)}</strong>
-                      <span className="label muted">{regCopy.taxes}</span>
+                      <span className={s.priceLine}>
+                        {p.originalPrice !== null && (
+                          <s className={s.was}>
+                            <span className="sr-only">Was </span>
+                            {inr(p.originalPrice)}
+                          </s>
+                        )}
+                        <strong>
+                          {p.originalPrice !== null && <span className="sr-only">Now </span>}
+                          {inr(p.price)}
+                        </strong>
+                        <span className="label muted">{regCopy.gst}</span>
+                      </span>
+                      {p.originalPrice !== null && p.originalPrice > p.price && (
+                        <span className={s.save}>
+                          Save {Math.round((1 - p.price / p.originalPrice) * 100)}%
+                        </span>
+                      )}
+                      <span className={`label muted ${s.total}`}>
+                        {regCopy.total} {inr(withGst(p.price))} incl. {Math.round(GST_RATE * 100)}% GST
+                      </span>
                     </>
                   ) : (
                     <span className={s.tba}>{regCopy.priceTba}</span>
@@ -132,7 +153,7 @@ export function PlanPicker() {
               {state === "idle" ? (
                 <>
                   {regCopy.pay}
-                  {plan.price !== null && ` · ${inr(plan.price)}`} <span aria-hidden="true">→</span>
+                  {plan.price !== null && ` · ${inr(withGst(plan.price))}`} <span aria-hidden="true">→</span>
                 </>
               ) : state === "paying" ? (
                 "Complete payment in the Razorpay window…"

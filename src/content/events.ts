@@ -42,7 +42,7 @@ export const events: EventItem[] = [
     end: "2027-01-23",
     summary:
       "Build the search engine that answers engineering's oldest question: have we seen this before? Three weeks, alone, in Python.",
-    facts: ["3 weeks", "Solo, in Python", "Intermediate", "Project 1 of 2"],
+    facts: ["3 weeks", "Solo, in Python", "Intermediate", "Project 1"],
     register: { flow: true },
     more: { href: "/events/gear-recall/", label: "Explore the project" },
   },
@@ -92,14 +92,14 @@ export const gearRecall = {
     { k: "Duration", v: "3 weeks" },
     { k: "Format", v: "Online, solo, in Python" },
     { k: "Level", v: "Intermediate" },
-    { k: "Programme", v: "Project 1 of 2, six weeks in total" },
+    { k: "Programme", v: "Project 1 of the 6- or 12-week programme" },
   ],
   leaveWithTitle: "You leave with",
   leaveWith: [
     "A search engine you built yourself, and know from the inside",
     "Your own benchmark: where it's right, where it's fast, where it fails",
     "Choices you made and defended, ready for an interview",
-    "The foundation for project two",
+    "The foundation for the projects that follow",
   ],
   forYouTitle: "Is it for you?",
   forYou:

@@ -1,50 +1,60 @@
 /**
  * Registration flow: details → pricing → Razorpay payment → confirmation.
  *
- * PRICES: `price` is display only (in rupees). The amount actually charged is
- * decided by the SIMULACRUM backend from the plan id (see
- * docs/registration-api.md), so the two must be kept in step. While a price is
- * null the plan shows "Price to be announced" and can't be paid for.
+ * PRICES are display only (rupees). The amount actually charged is decided by
+ * the SIMULACRUM backend from the plan id (docs/registration-api.md), so keep
+ * the two in step: backend charges price + GST.
+ *   price          the discounted price, before GST
+ *   originalPrice  shown struck out; null hides it
+ *   GST_RATE       added on top of `price`
  */
+export const GST_RATE = 0.18;
+
 export type Plan = {
-  id: "gear-recall" | "programme";
+  id: "programme-6" | "programme-12";
   name: string;
   duration: string;
   blurb: string;
-  /** Rupees, display only. null = not announced yet. */
+  /** Rupees before GST. null = not announced yet (can't be paid for). */
   price: number | null;
+  /** Rupees before discount, shown struck out. null hides it. */
+  originalPrice: number | null;
   includes: string[];
   recommended?: boolean;
 };
 
 export const plans: Plan[] = [
   {
-    id: "gear-recall",
-    name: "Gear Recall",
-    duration: "3 weeks · Project 1",
-    blurb: "Build the search engine that teaches a machine to remember.",
-    price: null, // TODO: set before launch, matching the backend
+    id: "programme-6",
+    name: "6-week programme",
+    duration: "6 weeks · 2 projects",
+    blurb: "Gear Recall, then the project that builds on it.",
+    price: 2999,
+    originalPrice: null, // TODO: original (pre-discount) price, to show it struck out
     includes: [
-      "The full Gear Recall project, from raw data to final report",
-      "Lessons, labs and checks for every ticket",
-      "AI teammates, code reviews and voice meetings",
-      "Your own search engine and benchmark report",
+      "Gear Recall: build a search engine that teaches a machine to remember",
+      "Project 2, the three weeks that build on it",
+      "Lessons, labs, code reviews and voice meetings with AI teammates",
+      "A verified certificate when you deliver both projects",
     ],
   },
   {
-    id: "programme",
-    name: "Full programme",
-    duration: "6 weeks · Projects 1 and 2",
-    blurb: "Gear Recall, then the project that builds on it.",
-    price: null, // TODO: set before launch, matching the backend
+    id: "programme-12",
+    name: "12-week programme",
+    duration: "12 weeks · 4 projects",
+    blurb: "Two programmes back to back: four projects, start to finish.",
+    price: 5999,
+    originalPrice: null, // TODO: original (pre-discount) price, to show it struck out
     includes: [
-      "Everything in Gear Recall",
-      "Project 2, the second three weeks",
-      "A verified certificate when you deliver both projects",
+      "Everything in the 6-week programme",
+      "Projects 3 and 4, the next six weeks",
+      "Four projects you built yourself and can explain",
     ],
-    recommended: true,
   },
 ];
+
+/** Price plus GST, rounded to the paisa. */
+export const withGst = (price: number) => Math.round(price * (1 + GST_RATE) * 100) / 100;
 
 export const yearOptions = ["1st year", "2nd year", "3rd year", "4th year", "5th year", "Graduated", "Other"];
 
@@ -65,7 +75,9 @@ export const regCopy = {
   continue: "Continue to plans",
   pay: "Continue to payment",
   priceTba: "Price to be announced",
-  taxes: "Inclusive of all taxes",
+  gst: "+ 18% GST",
+  total: "Total",
+  launch: "Launch price",
   closed: "Registration opens soon",
   closedText: "Registration for this cohort isn't open yet. Check back soon.",
   secure: "Payments are processed securely by Razorpay. We never see your card or bank details.",

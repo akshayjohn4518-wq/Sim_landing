@@ -377,6 +377,32 @@
   letter-spacing: -0.04em;
   line-height: 1;
 }
+.priceLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.7rem;
+}
+.was {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--muted);
+  text-decoration-thickness: 1.5px;
+}
+.save {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+.total {
+  margin-top: 0.15rem;
+}
 .tba {
   font-family: var(--font-display);
   font-weight: 500;
