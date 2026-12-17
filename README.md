@@ -100,22 +100,17 @@ The Events page (`/events/`, linked from the menu and footer) is separate from t
 Edit `src/content/events.ts` and push:
 - **No dates yet:** leave out `start` and set `dateNote`. The event shows under Upcoming.
 - **Dates set:** add `start` and `end` (`YYYY-MM-DD`). The event moves to Ongoing automatically on its start date, shows "Live now", is marked on the calendar, and disappears after its end date.
-- **Registration:** set `register: { href: "https://your-form" }`. Without a link the button reads "Registration opens soon" and can't be clicked.
+- **Registration:** set `register: { app: "<event slug in the app>" }` (see below), or `register: { href: "https://your-form" }` for an outside form. Without either the button reads "Registration opens soon" and can't be clicked.
 
 If the list is empty, the page shows a "Loading now" placeholder.
 
 ## Registration and payment
 
-`/register/` (details) → `/register/plan/` (pricing) → Razorpay Checkout → `/register/done/`. The SIMULACRUM backend saves registrations and creates and verifies payments. See [docs/registration-api.md](docs/registration-api.md) for the endpoints it must provide.
+Registration and payment happen in the SIMULACRUM app, not on this site. An event with `register: { app: "<slug>" }` sends its Register button to `https://app.simulacrum.in/events/<slug>`, where the visitor picks a plan, fills in their details and pays with Razorpay. Gear Recall's is `gear-recall-jan-2027`.
 
-`NEXT_PUBLIC_REGISTRATION_API` controls it:
-- **empty:** closed. Register buttons read "Registration opens soon".
-- **`mock`:** preview. Every step works, but nothing is sent anywhere and no payment is taken; a banner on every step and the final page say so.
-- **the backend's URL:** live.
+The plans and prices live in the app (`apps/web/lib/events/catalog.ts` in the SIMULACRUM repo): the 6-week (₹2,999) and 12-week (₹5,999) programmes, with nothing added at checkout. `appEventUrl(slug, "programme-12")` in `src/config/site.ts` links straight to one plan.
 
-The live site currently runs the **preview**: `.env.production` sets `mock` for production builds. When the backend is ready, set the real URL in Render (it overrides the file) and redeploy.
-
-Plans are in `src/content/registration.ts`: the 6-week (₹2,999) and 12-week (₹5,999) programmes. No GST is added: visitors pay exactly the listed price. Set `originalPrice` to show the pre-discount price struck out. A plan with `price: null` shows "Price to be announced" and can't be paid for.
+Old `/register/` links forward to the app's Gear Recall page.
 
 ## Theme
 

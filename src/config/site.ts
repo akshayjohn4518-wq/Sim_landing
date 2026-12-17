@@ -9,7 +9,15 @@ export type FooterLink = { label: string; href: string };
  * to its login page. Fixed here on purpose (no environment override), so a
  * stale hosting setting can't send visitors somewhere else.
  */
-const APP_ORIGIN = "https://app.simulacrum.in";
+export const APP_ORIGIN = "https://app.simulacrum.in";
+
+/**
+ * Registration and payment happen in the app: each event has its own page
+ * there (plan choice, details, Razorpay). `plan` preselects a plan, e.g.
+ * "programme-12". The app keeps the plans and prices; keep them in step.
+ */
+export const appEventUrl = (slug: string, plan?: string) =>
+  `${APP_ORIGIN}/events/${encodeURIComponent(slug)}${plan ? `?plan=${encodeURIComponent(plan)}` : ""}`;
 
 export const site = {
   name: "SIMULACRUM",

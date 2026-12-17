@@ -7,10 +7,11 @@
  *   - after `end` (or after `start` if no `end`) → hidden
  * Dated entries are also marked on the calendar.
  *
- * Registration: `register: { flow: true }` sends the button to this site's own
- * /register/ flow (details → plan → Razorpay), which opens only when
- * NEXT_PUBLIC_REGISTRATION_API is set. Or set `register.href` to an outside
- * form. Otherwise the button reads "Registration opens soon".
+ * Registration: `register: { app: "<slug>" }` sends the button to that event's
+ * page in the SIMULACRUM app (app.simulacrum.in/events/<slug>), where the
+ * visitor picks a plan, fills in their details and pays with Razorpay. Or set
+ * `register.href` to an outside form. Otherwise the button reads
+ * "Registration opens soon".
  * If the list is empty, the page shows its "Loading now" placeholder.
  */
 export type EventItem = {
@@ -26,7 +27,7 @@ export type EventItem = {
   summary: string;
   /** Short facts shown as chips, e.g. "3 weeks". */
   facts?: string[];
-  register?: { href?: string; label?: string; flow?: boolean };
+  register?: { href?: string; label?: string; /** The event's slug in the app. */ app?: string };
   /** Link to the event's own details page, e.g. "/events/gear-recall/". */
   more?: { href: string; label: string };
 };
@@ -43,7 +44,7 @@ export const events: EventItem[] = [
     summary:
       "Build the search engine that answers engineering's oldest question: have we seen this before? Three weeks, alone, in Python.",
     facts: ["3 weeks", "Solo, in Python", "Intermediate", "Project 1"],
-    register: { flow: true },
+    register: { app: "gear-recall-jan-2027" },
     more: { href: "/events/gear-recall/", label: "Explore the project" },
   },
 ];

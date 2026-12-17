@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { Nav } from "@/components/navigation/Nav";
 import { Footer } from "@/components/sections/Footer";
-import { Done } from "@/components/register/Done";
+import { ToApp } from "@/components/register/ToApp";
 
 export const metadata: Metadata = {
-  title: "You're registered — SIMULACRUM",
-  // Part of a personal registration flow: keep it out of search results.
+  title: "Register — SIMULACRUM",
   robots: { index: false, follow: false },
 };
 
@@ -14,7 +13,7 @@ export default function Page() {
     <>
       <Nav />
       <main id="main" tabIndex={-1}>
-        <Done />
+        <ToApp />
       </main>
       <Footer />
     </>
