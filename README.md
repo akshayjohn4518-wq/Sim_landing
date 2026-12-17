@@ -26,13 +26,12 @@ Copy `.env.example` to `.env.local` and adjust:
 
 | Variable | Purpose | Default |
 | --- | --- | --- |
-| `NEXT_PUBLIC_APP_URL` | Target of every "ENTER SIMULACRUM" / "Enter" link | `https://simulacrum-web-sg.onrender.com` (from `SIM/render.singapore.yaml`) |
 | `NEXT_PUBLIC_CONTACT_URL` | Footer "Contact" link (`mailto:` or `https:`). Empty hides it. | empty |
 | `NEXT_PUBLIC_SITE_URL` | Canonical origin for Open Graph URLs | `http://localhost:3000` |
 
 Legal and social links live in `src/config/site.ts` (`legal`, `social`). They're empty and render nothing until filled in.
 
-> The SIM README says there's no production deployment yet. Check that the Render URL is live before publishing, or set `NEXT_PUBLIC_APP_URL`.
+> Every "ENTER SIMULACRUM" / "Enter" button goes to `https://app.simulacrum.in/login`, and Privacy to `https://app.simulacrum.in/privacy`. Both are set in `src/config/site.ts`, not by environment variables.
 
 ## Structure
 
@@ -133,6 +132,6 @@ The site is a **static export**: `npm run build` writes the whole site to `out/`
 2. In Render: **New → Blueprint**, pick the repo, then **Apply**. `render.yaml` sets up a free static site (`simulacrum-landing`) that never sleeps.
 3. Every push to `main` redeploys automatically.
 
-To change where "ENTER SIMULACRUM" points, edit `NEXT_PUBLIC_APP_URL` in the Render dashboard and redeploy. The value is baked in at build time.
+To change where "ENTER SIMULACRUM" points, edit `APP_ORIGIN` / `appUrl` in `src/config/site.ts` and push.
 
 To preview the static build locally, run `npm run build`, then `python -m http.server 4173 --directory out`.

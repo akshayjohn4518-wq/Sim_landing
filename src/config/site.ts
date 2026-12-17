@@ -4,8 +4,12 @@
  */
 export type FooterLink = { label: string; href: string };
 
-const DEFAULT_APP_URL = "https://simulacrum-web-sg.onrender.com";
-const appUrl = (process.env.NEXT_PUBLIC_APP_URL?.trim() || DEFAULT_APP_URL).replace(/\/+$/, "");
+/**
+ * The SIMULACRUM application. Every "ENTER SIMULACRUM" / "Enter" button goes
+ * to its login page. Fixed here on purpose (no environment override), so a
+ * stale hosting setting can't send visitors somewhere else.
+ */
+const APP_ORIGIN = "https://app.simulacrum.in";
 
 export const site = {
   name: "SIMULACRUM",
@@ -15,10 +19,10 @@ export const site = {
   philosophy: "DON'T JUST LEARN THE FUTURE. EXPERIENCE IT.",
   description:
     "An AI-native environment where learning transforms into experience, and experience becomes the foundation for real work.",
-  /** Production application — target of "ENTER SIMULACRUM". */
-  appUrl,
+  /** Target of every "ENTER SIMULACRUM" / "Enter" button. */
+  appUrl: `${APP_ORIGIN}/login`,
   /** The application's own privacy policy page. */
-  privacyUrl: `${appUrl}/privacy`,
+  privacyUrl: `${APP_ORIGIN}/privacy`,
   /** Contact link (mailto: or https:). Empty hides every "Talk to us" link. */
   contactUrl: process.env.NEXT_PUBLIC_CONTACT_URL?.trim() || "",
   /** Fill these in when the pages exist. Empty lists render nothing. */
