@@ -7,7 +7,9 @@
  *
  * NEXT_PUBLIC_REGISTRATION_API
  *   unset   → registration closed: buttons read "Registration opens soon"
- *   "mock"  → local demo: no network, payment is simulated (never use live)
+ *   "mock"  → preview: every step works, but nothing is sent anywhere and no
+ *             payment is taken. Every page says so. Default for production
+ *             builds (.env.production) until the backend is ready.
  *   https://… → live: calls the backend and opens Razorpay Checkout
  */
 const API = (process.env.NEXT_PUBLIC_REGISTRATION_API ?? "").trim().replace(/\/+$/, "");

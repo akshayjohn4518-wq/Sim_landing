@@ -109,9 +109,11 @@ If the list is empty, the page shows a "Loading now" placeholder.
 `/register/` (details) → `/register/plan/` (pricing) → Razorpay Checkout → `/register/done/`. The SIMULACRUM backend saves registrations and creates and verifies payments. See [docs/registration-api.md](docs/registration-api.md) for the endpoints it must provide.
 
 `NEXT_PUBLIC_REGISTRATION_API` controls it:
-- **unset:** closed. Register buttons read "Registration opens soon".
-- **`mock`:** local demo with no network and simulated payment. Never use it on the live site.
+- **empty:** closed. Register buttons read "Registration opens soon".
+- **`mock`:** preview. Every step works, but nothing is sent anywhere and no payment is taken; a banner on every step and the final page say so.
 - **the backend's URL:** live.
+
+The live site currently runs the **preview**: `.env.production` sets `mock` for production builds. When the backend is ready, set the real URL in Render (it overrides the file) and redeploy.
 
 Plans are in `src/content/registration.ts`: the 6-week (₹2,999) and 12-week (₹5,999) programmes. No GST is added: visitors pay exactly the listed price. Set `originalPrice` to show the pre-discount price struck out. A plan with `price: null` shows "Price to be announced" and can't be paid for.
 

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { plans, regCopy } from "@/content/registration";
 import { site } from "@/config/site";
-import { loadProgress, type Progress } from "@/lib/registration";
+import { loadProgress, registrationMode, type Progress } from "@/lib/registration";
 import { Shell } from "./Shell";
 import s from "./register.module.css";
 
@@ -25,6 +25,32 @@ export function Done() {
     );
   }
   const plan = plans.find((x) => x.id === p.payment!.planId);
+  if (registrationMode === "mock") {
+    return (
+      <Shell step={3} title={regCopy.previewDoneTitle} intro={regCopy.previewDoneText}>
+        <div className={s.done}>
+          <dl className={s.receipt}>
+            <div>
+              <dt className="label muted">Plan you picked</dt>
+              <dd>{plan?.name ?? p.payment.planId}</dd>
+            </div>
+            <div>
+              <dt className="label muted">Payment</dt>
+              <dd>None taken (preview)</dd>
+            </div>
+          </dl>
+          <div className={s.payRow}>
+            <a href="/events/gear-recall/" className={s.secondary}>
+              Back to the project
+            </a>
+            <a href="/events/" className={s.primary}>
+              All events <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </Shell>
+    );
+  }
   return (
     <Shell step={3} title={regCopy.doneTitle} intro={regCopy.doneText}>
       <div className={s.done}>

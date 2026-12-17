@@ -1,4 +1,5 @@
 import { regCopy } from "@/content/registration";
+import { registrationMode } from "@/lib/registration";
 import s from "./register.module.css";
 
 /** Page frame for the registration steps: back link, step indicator, title. */
@@ -22,6 +23,11 @@ export function Shell({
           <a href={back.href} className={`label ${s.back}`}>
             <span aria-hidden="true">←</span> {back.label}
           </a>
+        )}
+        {registrationMode === "mock" && (
+          <p className={`${s.demo} ${s.previewBar}`} role="note">
+            {regCopy.previewBanner}
+          </p>
         )}
         <ol className={s.steps} aria-label="Registration steps">
           {regCopy.steps.map((label, i) => (

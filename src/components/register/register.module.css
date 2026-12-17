@@ -444,6 +444,11 @@
   font-size: 0.85rem;
   color: var(--accent);
 }
+.previewBar {
+  margin-bottom: 1.5rem;
+  max-width: 62ch;
+  line-height: 1.5;
+}
 .notice {
   max-width: 52ch;
   font-size: 1.05rem;

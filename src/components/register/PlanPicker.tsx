@@ -166,11 +166,6 @@ export function PlanPicker() {
             </svg>
             {regCopy.secure}
           </p>
-          {registrationMode === "mock" && (
-            <p className={s.demo} role="note">
-              Demo mode: no real payment is taken and nothing is saved.
-            </p>
-          )}
         </div>
 
         <aside className={s.summary} aria-label="Your details">

@@ -76,4 +76,9 @@ export const regCopy = {
   doneTitle: "YOU'RE IN.",
   doneText: "Your payment went through and your place is confirmed.",
   doneEmail: "We'll send the confirmation and joining details to",
+  previewBanner:
+    "Preview: registration isn't open yet. You can try every step, but no payment is taken and nothing you enter is saved.",
+  previewDoneTitle: "PREVIEW COMPLETE.",
+  previewDoneText:
+    "That's the whole registration. This was only a preview: no payment was taken and your details weren't saved. Registration opens soon.",
 };
