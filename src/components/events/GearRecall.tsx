@@ -8,6 +8,7 @@ import { fadeInSection, revealText } from "@/lib/animations";
 import { MQ } from "@/lib/motion-config";
 import { eventsCopy } from "@/content/events";
 import { dateLabel } from "./dates";
+import { registerLink } from "./register-link";
 import s from "./gear.module.css";
 
 /* A sensor trace with one "strange" stretch and its look-alikes elsewhere.
@@ -34,7 +35,7 @@ const LINES = [trace(1, 34, 62, 1), trace(2, 26, 118, -1), trace(3, 22, 172, 1)]
 export function GearRecall() {
   const root = useRef<HTMLElement>(null);
   const ev = events.find((e) => e.id.startsWith("gear-recall"));
-  const href = ev?.register?.href;
+  const link = registerLink(ev);
 
   useDeferredGSAP(
     () => {
@@ -68,10 +69,10 @@ export function GearRecall() {
               </svg>
               {ev ? dateLabel(ev) : "Dates announced soon"}
             </span>
-            {href ? (
-              <a href={href} className={s.register} target="_blank" rel="noopener">
-                {eventsCopy.register} <span aria-hidden="true">↗</span>
-                <span className="sr-only"> for Gear Recall (opens in a new tab)</span>
+            {link ? (
+              <a href={link.href} className={s.register} {...(link.external ? { target: "_blank", rel: "noopener" } : {})}>
+                {eventsCopy.register} <span aria-hidden="true">{link.external ? "↗" : "→"}</span>
+                <span className="sr-only"> for Gear Recall{link.external ? " (opens in a new tab)" : ""}</span>
               </a>
             ) : (
               <button type="button" className={s.register} disabled>
@@ -157,10 +158,10 @@ export function GearRecall() {
         <div className={s.close} data-anim="fade">
           <p className={s.closer}>{g.closer}</p>
           <div className={s.closeActions}>
-            {href ? (
-              <a href={href} className={s.register} target="_blank" rel="noopener">
-                {eventsCopy.register} <span aria-hidden="true">↗</span>
-                <span className="sr-only"> for Gear Recall (opens in a new tab)</span>
+            {link ? (
+              <a href={link.href} className={s.register} {...(link.external ? { target: "_blank", rel: "noopener" } : {})}>
+                {eventsCopy.register} <span aria-hidden="true">{link.external ? "↗" : "→"}</span>
+                <span className="sr-only"> for Gear Recall{link.external ? " (opens in a new tab)" : ""}</span>
               </a>
             ) : (
               <button type="button" className={s.register} disabled>

@@ -1,11 +1,12 @@
 import type { EventItem } from "@/content/events";
 import { eventsCopy } from "@/content/events";
 import { dateLabel } from "./dates";
+import { registerLink } from "./register-link";
 import s from "./events.module.css";
 
 /** One event. `live` marks it as running now. */
 export function EventCard({ e, live = false }: { e: EventItem; live?: boolean }) {
-  const href = e.register?.href;
+  const link = registerLink(e);
   return (
     <article className={s.card} data-live={live}>
       <p className={s.meta}>
@@ -36,10 +37,18 @@ export function EventCard({ e, live = false }: { e: EventItem; live?: boolean })
         </ul>
       )}
       <div className={s.actions}>
-        {href ? (
-          <a href={href} className={s.register} target="_blank" rel="noopener">
-            {e.register?.label ?? eventsCopy.register} <span aria-hidden="true">↗</span>
-            <span className="sr-only"> for {e.title} (opens in a new tab)</span>
+        {link ? (
+          <a
+            href={link.href}
+            className={s.register}
+            {...(link.external ? { target: "_blank", rel: "noopener" } : {})}
+          >
+            {e.register?.label ?? eventsCopy.register} <span aria-hidden="true">{link.external ? "↗" : "→"}</span>
+            <span className="sr-only">
+              {" "}
+              for {e.title}
+              {link.external ? " (opens in a new tab)" : ""}
+            </span>
           </a>
         ) : (
           <button type="button" className={s.register} disabled>

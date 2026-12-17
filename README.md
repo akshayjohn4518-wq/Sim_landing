@@ -104,6 +104,17 @@ Edit `src/content/events.ts` and push:
 
 If the list is empty, the page shows a "Loading now" placeholder.
 
+## Registration and payment
+
+`/register/` (details) → `/register/plan/` (pricing) → Razorpay Checkout → `/register/done/`. The SIMULACRUM backend saves registrations and creates and verifies payments. See [docs/registration-api.md](docs/registration-api.md) for the endpoints it must provide.
+
+`NEXT_PUBLIC_REGISTRATION_API` controls it:
+- **unset:** closed. Register buttons read "Registration opens soon".
+- **`mock`:** local demo with no network and simulated payment. Never use it on the live site.
+- **the backend's URL:** live.
+
+Plan names, what's included and display prices are in `src/content/registration.ts`. A plan with `price: null` shows "Price to be announced" and can't be paid for.
+
 ## Theme
 
 - **Bone + Oxide** palette: light (bone `#E9E3D8` / espresso ink `#15110E`) and dark (espresso `#110E0C` / bone `#EDE6DA`), with one oxide accent (`#C2502E` light, `#D9653F` dark) used sparingly: chapter numbers, indicators, CTA hover, focus and selection. The art and orb cores carry the same warmth. The product screens keep the app's own palette on purpose.
