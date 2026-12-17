@@ -30,7 +30,7 @@ export const plans: Plan[] = [
     duration: "6 weeks · 2 projects",
     blurb: "Gear Recall, then the project that builds on it.",
     price: 2999,
-    originalPrice: null, // TODO: original (pre-discount) price, to show it struck out
+    originalPrice: null, // optional: set to show a struck-out pre-discount price
     includes: [
       "Gear Recall: build a search engine that teaches a machine to remember",
       "Project 2, the three weeks that build on it",
@@ -44,7 +44,7 @@ export const plans: Plan[] = [
     duration: "12 weeks · 4 projects",
     blurb: "Two programmes back to back: four projects, start to finish.",
     price: 5999,
-    originalPrice: null, // TODO: original (pre-discount) price, to show it struck out
+    originalPrice: null, // optional: set to show a struck-out pre-discount price
     includes: [
       "Everything in the 6-week programme",
       "Projects 3 and 4, the next six weeks",
