@@ -4,7 +4,7 @@
  *   npm run figures      (set CHROME_PATH if Chrome isn't in the default location)
  */
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -40,6 +40,18 @@ for (const [scene, name, w, h] of FIGS) {
     console.log(`✓ ${name}-${theme}.webp`);
   }
 }
+// Geometry for the animated "you" cube drawn over each figure on the site.
+const motionFile = path.join(root, "src", "content", "figure-motion.json");
+const motion = existsSync(motionFile) ? JSON.parse(readFileSync(motionFile, "utf8")) : {};
+for (const [scene, name] of FIGS) {
+  if (only && only !== scene) continue;
+  const dom = execFileSync(chrome, ["--headless=new", "--virtual-time-budget=3000", "--dump-dom", `${html}#${scene}.ink.data`], { encoding: "utf8" });
+  const json = dom.match(/<pre id="data">([\s\S]*?)<\/pre>/)[1].replace(/&quot;/g, '"').replace(/&amp;/g, "&");
+  motion[name] = JSON.parse(json);
+}
+writeFileSync(motionFile, JSON.stringify(motion) + "\n");
+console.log("✓ figure-motion.json");
+
 // Open Graph card (dark), from Fig. 01.
 if (!only || only === "hero") {
   await sharp(path.join(root, "public", "images", "fig-environment-ink.webp")).resize(1200, 630, { fit: "cover" }).jpeg({ quality: 84 }).toFile(path.join(root, "src", "app", "opengraph-image.jpg"));

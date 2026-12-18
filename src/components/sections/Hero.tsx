@@ -8,6 +8,7 @@ import { revealText } from "@/lib/animations";
 import { EASE, MQ } from "@/lib/motion-config";
 import { scrollToTarget } from "@/lib/scroll";
 import { Art } from "../ui/Art";
+import { FigureMotion } from "../ui/FigureMotion";
 import { EnterCta } from "../ui/EnterCta";
 import s from "./hero.module.css";
 
@@ -155,6 +156,7 @@ export function Hero() {
               sizes="(max-aspect-ratio: 16/9) 178vh, 100vw"
               alt="An isometric workspace floating in the dark: a ticket board, a repository branch, a stack of knowledge and a meeting table, all linked to a single lit cube at the centre."
             />
+            <FigureMotion name="fig-environment" ink />
           </div>
           <figcaption className={`label ${s.caption}`}>{hero.figure}</figcaption>
         </div>

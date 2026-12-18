@@ -1,0 +1,63 @@
+/* Colours match scripts/figures/figures.html (INK / IVORY). */
+.layer {
+  --fm-ac: #d9653f;
+  --fm-acL: #b04e2e;
+  --fm-acR: #8a3b21;
+  --fm-top: #5b5048;
+  --fm-left: #3d342e;
+  --fm-right: #29221e;
+  --fm-edge: rgba(237, 230, 218, 0.13);
+  --fm-h1: #6e3a26;
+  --fm-h2: #9a4627;
+  --fm-h3: #d9653f;
+  --fm-shadow: rgba(0, 0, 0, 0.6);
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+:global(:root[data-theme="light"]) .layer:not(.ink) {
+  --fm-ac: #b5502a;
+  --fm-acL: #94401f;
+  --fm-acR: #733016;
+  --fm-top: #fffcf6;
+  --fm-left: #e1d7c8;
+  --fm-right: #c9bcaa;
+  --fm-edge: rgba(21, 17, 14, 0.12);
+  --fm-h1: #ddaa8c;
+  --fm-h2: #c9784f;
+  --fm-h3: #b5502a;
+  --fm-shadow: rgba(96, 76, 58, 0.3);
+}
+/* Dark-scoped sections keep the ink colours in the light theme. */
+:global(:root[data-theme="light"] .scope-dark) .layer:not(.ink) {
+  --fm-ac: #d9653f;
+  --fm-acL: #b04e2e;
+  --fm-acR: #8a3b21;
+  --fm-top: #5b5048;
+  --fm-left: #3d342e;
+  --fm-right: #29221e;
+  --fm-edge: rgba(237, 230, 218, 0.13);
+  --fm-h1: #6e3a26;
+  --fm-h2: #9a4627;
+  --fm-h3: #d9653f;
+  --fm-shadow: rgba(0, 0, 0, 0.6);
+}
+
+.ac { fill: var(--fm-ac); }
+.acL { fill: var(--fm-acL); }
+.acR { fill: var(--fm-acR); }
+.top { fill: var(--fm-top); stroke: var(--fm-edge); }
+.left { fill: var(--fm-left); stroke: var(--fm-edge); }
+.right { fill: var(--fm-right); stroke: var(--fm-edge); }
+.edge polygon { stroke: rgba(255, 255, 255, 0.12); stroke-width: 1; stroke-linejoin: round; }
+.h1 { --fm-heat: var(--fm-h1); }
+.h2 { --fm-heat: var(--fm-h2); }
+.h3 { --fm-heat: var(--fm-h3); }
+.heat { fill: var(--fm-heat); stroke: var(--fm-edge); }
+.glowStop { stop-color: var(--fm-ac); }
+.shadow { fill: var(--fm-shadow); }
+.signal { fill: var(--fm-ac); }
+.ring { fill: none; stroke: var(--fm-ac); stroke-width: 2; }

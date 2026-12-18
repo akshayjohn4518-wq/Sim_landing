@@ -10,6 +10,7 @@ import { createParallax, fadeInSection, revealImage, revealText } from "@/lib/an
 import { MQ } from "@/lib/motion-config";
 import { ChapterLabel } from "../ui/ChapterLabel";
 import { Art } from "../ui/Art";
+import { FigureMotion, type FigureName } from "../ui/FigureMotion";
 import sec from "./sections.module.css";
 import s from "./audience.module.css";
 
@@ -59,6 +60,7 @@ export function Audience() {
             <div className={s.mask} data-anim="mask">
               <div className={s.img} data-anim="img">
                 <Art name={a.image} alt={a.alt} sizes="(min-width: 1024px) 42vw, 92vw" />
+                <FigureMotion name={a.image as FigureName} />
               </div>
             </div>
             <div className={s.text}>

@@ -8,6 +8,7 @@ import { createPinnedSection, fadeInSection, fillWords, revealImage } from "@/li
 import { EASE, MQ } from "@/lib/motion-config";
 import { ChapterLabel } from "../ui/ChapterLabel";
 import { Art } from "../ui/Art";
+import { FigureMotion } from "../ui/FigureMotion";
 import s from "./idea.module.css";
 
 export function Idea() {
@@ -83,6 +84,7 @@ export function Idea() {
           <div className={s.frameA} data-anim="frame">
             <div className={s.img} data-anim="img">
               <Art name="fig-gap" alt={idea.altA} sizes="(min-width: 1024px) 32vw, 90vw" />
+              <FigureMotion name="fig-gap" />
             </div>
           </div>
           <figcaption className="label muted">{idea.figA}</figcaption>
@@ -92,6 +94,7 @@ export function Idea() {
           <div className={s.frameB} data-anim="frame">
             <div className={s.img} data-anim="img">
               <Art name="fig-execution" alt={idea.altB} sizes="(min-width: 1024px) 26vw, 70vw" />
+              <FigureMotion name="fig-execution" />
             </div>
           </div>
           <figcaption className="label muted">{idea.figB}</figcaption>
