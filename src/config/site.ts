@@ -41,7 +41,6 @@ export const site = {
 export const navLinks = [
   { id: "idea", label: "Idea" },
   { id: "experience", label: "Experience" },
-  { id: "environment", label: "Environment" },
   { id: "intelligence", label: "Intelligence" },
   { id: "journey", label: "Journey" },
   { id: "organizations", label: "Organizations" },

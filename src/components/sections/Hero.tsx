@@ -105,11 +105,11 @@ export function Hero() {
             <div className={s.ctaRow} data-intro="cta">
               <EnterCta label={hero.primaryCta} className={s.primary} />
               <a
-                href="#environment"
+                href="#journey"
                 className={s.secondary}
                 onClick={(e) => {
                   e.preventDefault();
-                  scrollToTarget("#environment", { focus: true });
+                  scrollToTarget("#journey", { focus: true });
                 }}
               >
                 {hero.secondaryCta}

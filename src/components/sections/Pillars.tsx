@@ -35,6 +35,7 @@ export function Pillars() {
         </h2>
       </header>
       <PillarSlider />
+      <div className={s.toneShift} aria-hidden="true" />
     </section>
   );
 }

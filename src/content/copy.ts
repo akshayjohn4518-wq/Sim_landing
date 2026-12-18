@@ -19,7 +19,7 @@ export const hero = {
     "An AI-native environment where learning transforms into experience, and experience becomes the foundation for real work.",
   parent: "A PROTOCOL ANALYTICA PRODUCT",
   primaryCta: "ENTER SIMULACRUM",
-  secondaryCta: "EXPLORE THE ENVIRONMENT",
+  secondaryCta: "EXPLORE THE JOURNEY",
   intro:
     "Real project problems. Structured knowledge. Meetings, repositories and tickets. A working environment you step into before the work is real — so that when it is, you already know how.",
   figure: "FIG. 01 — The environment, before the work",
@@ -94,24 +94,10 @@ export const pillars = {
   ] satisfies Pillar[],
 };
 
-export const gallery = {
-  chapter: "03 / THE ENVIRONMENT",
-  headline: "EVERYTHING YOU NEED TO EXPERIENCE REAL WORK.",
-  note: "Six tools. One connected environment.",
-  items: [
-    { key: "board", name: "The Board", text: "Project management through structured tickets, sprints and execution tracking." },
-    { key: "kt", name: "Knowledge Transfer", text: "Structured project onboarding and technical knowledge transfer." },
-    { key: "meetings", name: "Meetings", text: "Collaborative meetings, planning, evaluations and discussions." },
-    { key: "repository", name: "Repository", text: "Code repositories, branches, commits and pull requests." },
-    { key: "sandbox", name: "Sandbox Runner", text: "Task verification and execution checks in a controlled environment." },
-    { key: "chat", name: "Chat Center", text: "Project conversations, notifications and collaboration." },
-  ] as { key: ProductShotKey; name: string; text: string }[],
-};
-
 export type Capability = { n: string; title: string; text: string; where: string; href: string };
 
 export const intelligence = {
-  chapter: "04 / THE INTELLIGENCE",
+  chapter: "03 / THE INTELLIGENCE",
   headline: "INTELLIGENCE THAT UNDERSTANDS THE WORK, NOT JUST THE QUESTION.",
   body: "AI shouldn't just answer questions. It should become part of how work gets done.",
   center: { title: "The project", lines: ["Brief", "Tickets", "Knowledge"] },
@@ -122,35 +108,35 @@ export const intelligence = {
       title: "Contextual intelligence",
       text: "Every agent works from the project brief and each ticket's acceptance criteria, so answers fit this project, not the internet's average.",
       where: "Across the environment",
-      href: "#environment",
+      href: "#journey",
     },
     {
       n: "02",
       title: "Intelligent agents",
       text: "A project manager, a senior engineer, a peer and a client take part in the work, each with a defined role and limits on what it may do.",
       where: "Chat Center and Meetings",
-      href: "#environment",
+      href: "#journey",
     },
     {
       n: "03",
       title: "Meeting intelligence",
       text: "Kickoffs, standups, ticket planning and evaluations are run with AI participants, including voice, with a brief before and an evaluation after.",
       where: "Meetings",
-      href: "#environment",
+      href: "#journey",
     },
     {
       n: "04",
       title: "Knowledge intelligence",
       text: "Knowledge Transfer modules question you back, Socratic-style, and pair concepts with hands-on labs instead of handing over answers.",
       where: "Knowledge Transfer",
-      href: "#environment",
+      href: "#journey",
     },
     {
       n: "05",
       title: "Engineering intelligence",
       text: "Pull requests are reviewed against the ticket's acceptance criteria. If the sandbox checks fail, the review cannot approve.",
       where: "Repository and Sandbox Runner",
-      href: "#environment",
+      href: "#journey",
     },
     {
       n: "06",
@@ -171,7 +157,7 @@ export type Stage = {
 };
 
 export const journey = {
-  chapter: "05 / THE JOURNEY",
+  chapter: "04 / THE JOURNEY",
   headline: "A SPACE WHERE KNOWLEDGE BECOMES EXECUTION.",
   intro: "One ticket, start to finish. This is how the tools work together.",
   stages: [
@@ -246,7 +232,7 @@ export const journey = {
 };
 
 export const audience = {
-  chapter: "06 / THE AUDIENCE",
+  chapter: "05 / THE AUDIENCE",
   headline: "BUILT FOR THOSE WHO BUILD WHAT'S NEXT.",
   items: [
     {
@@ -298,7 +284,7 @@ export const organizations = {
 };
 
 export const proof = {
-  chapter: "07 / ONE PROJECT, END TO END",
+  chapter: "06 / ONE PROJECT, END TO END",
   headline: "A REAL PROJECT, FROM BRIEF TO BOARD.",
   intro: "Every SIMULACRUM project is a complete engagement. Here is the shape of one.",
   project: {

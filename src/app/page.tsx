@@ -2,7 +2,6 @@ import { Nav } from "@/components/navigation/Nav";
 import { Hero } from "@/components/sections/Hero";
 import { Idea } from "@/components/sections/Idea";
 import { Pillars } from "@/components/sections/Pillars";
-import { Gallery } from "@/components/sections/Gallery";
 import { Intelligence } from "@/components/sections/Intelligence";
 import { Workspace } from "@/components/sections/Workspace";
 import { Audience } from "@/components/sections/Audience";
@@ -18,7 +17,6 @@ export default function Home() {
         <Hero />
         <Idea />
         <Pillars />
-        <Gallery />
         <Intelligence />
         <Workspace />
         <Audience />
