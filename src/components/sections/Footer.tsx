@@ -10,7 +10,7 @@ import s from "./footer.module.css";
 /**
  * Footer: identity, parent-company attribution, section navigation, product
  * access and legal. Only real destinations are linked: the app, its privacy
- * policy, and a contact link when NEXT_PUBLIC_CONTACT_URL is configured.
+ * policy. Contact is listed with the other pages under Explore.
  */
 export function Footer() {
   const year = new Date().getFullYear();
@@ -59,11 +59,6 @@ export function Footer() {
                 {footer.enter} <span aria-hidden="true">↗</span>
               </a>
             </li>
-            {site.contactUrl && (
-              <li>
-                <a href={site.contactUrl}>{footer.contact}</a>
-              </li>
-            )}
             <li>
               <a href={site.privacyUrl} rel="noopener">
                 {footer.privacy} <span aria-hidden="true">↗</span>

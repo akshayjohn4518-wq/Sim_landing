@@ -304,3 +304,17 @@
     align-items: flex-start;
   }
 }
+
+.ask {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ask:hover,
+.ask:focus-visible {
+  color: var(--accent);
+}

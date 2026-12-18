@@ -9,6 +9,7 @@ import { MQ } from "@/lib/motion-config";
 import { eventsCopy } from "@/content/events";
 import { dateLabel } from "./dates";
 import { registerLink } from "./register-link";
+import { site } from "@/config/site";
 import s from "./gear.module.css";
 
 /* A sensor trace with one "strange" stretch and its look-alikes elsewhere.
@@ -169,6 +170,9 @@ export function GearRecall() {
               </button>
             )}
             <p className="label muted">{g.tagline}</p>
+            <a href={site.contactUrl} className={`label ${s.ask}`}>
+              {g.questions} <span aria-hidden="true">→</span>
+            </a>
           </div>
         </div>
       </div>

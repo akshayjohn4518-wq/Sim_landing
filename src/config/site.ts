@@ -31,8 +31,8 @@ export const site = {
   appUrl: `${APP_ORIGIN}/login`,
   /** The application's own privacy policy page. */
   privacyUrl: `${APP_ORIGIN}/privacy`,
-  /** Contact link (mailto: or https:). Empty hides every "Talk to us" link. */
-  contactUrl: process.env.NEXT_PUBLIC_CONTACT_URL?.trim() || "",
+  /** The contact page ("Talk to us", footer "Contact"). NEXT_PUBLIC_CONTACT_URL can point it elsewhere. */
+  contactUrl: process.env.NEXT_PUBLIC_CONTACT_URL?.trim() || "/contact/",
   /** Fill these in when the pages exist. Empty lists render nothing. */
   legal: [] as FooterLink[],
   social: [] as FooterLink[],
@@ -47,7 +47,10 @@ export const navLinks = [
 ] as const;
 
 /** Separate pages (not landing-page sections): shown in the menu without a number. */
-export const navPages = [{ href: "/events/", label: "Events" }] as const;
+export const navPages = [
+  { href: "/events/", label: "Events" },
+  { href: "/contact/", label: "Contact" },
+] as const;
 
 /** On the landing page, section links scroll; elsewhere they go to "/#section". */
 export const sectionHref = (id: string, onHome: boolean) => (onHome ? `#${id}` : `/#${id}`);

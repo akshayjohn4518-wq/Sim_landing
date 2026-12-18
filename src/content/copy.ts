@@ -320,6 +320,5 @@ export const footer = {
   company: "Company",
   enter: "Enter SIMULACRUM",
   privacy: "Privacy",
-  contact: "Contact",
   top: "Back to top",
 };

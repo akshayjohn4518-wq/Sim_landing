@@ -76,6 +76,7 @@ export const gearRecall = {
   name: "Gear Recall",
   subtitle: "Teach a machine to remember",
   back: "All events",
+  questions: "Questions? Contact us",
   opener: "Somewhere tonight, a machine is trying to tell us something.",
   setup: [
     "Its voltage dips. Its current jumps. One part runs a little too warm. Fourteen readings every ten seconds, more than a hundred and twenty thousand a day, and almost nobody will ever look at them.",
