@@ -10,7 +10,8 @@
     "art": "node scripts/generate-art.mjs",
     "mockups": "node scripts/render-mockups.mjs",
     "variants": "node scripts/make-variants.mjs",
-    "pillars": "node scripts/render-pillars.mjs"
+    "pillars": "node scripts/render-pillars.mjs",
+    "figures": "node scripts/render-figures.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

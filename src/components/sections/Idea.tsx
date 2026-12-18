@@ -82,7 +82,7 @@ export function Idea() {
         <figure className={s.figA}>
           <div className={s.frameA} data-anim="frame">
             <div className={s.img} data-anim="img">
-              <Art name="idea-corridor" alt={idea.altA} sizes="(min-width: 1024px) 32vw, 90vw" />
+              <Art name="fig-gap" alt={idea.altA} sizes="(min-width: 1024px) 32vw, 90vw" />
             </div>
           </div>
           <figcaption className="label muted">{idea.figA}</figcaption>
@@ -91,7 +91,7 @@ export function Idea() {
         <figure className={s.figB}>
           <div className={s.frameB} data-anim="frame">
             <div className={s.img} data-anim="img">
-              <Art name="idea-stairs" alt={idea.altB} sizes="(min-width: 1024px) 26vw, 70vw" />
+              <Art name="fig-execution" alt={idea.altB} sizes="(min-width: 1024px) 26vw, 70vw" />
             </div>
           </div>
           <figcaption className="label muted">{idea.figB}</figcaption>

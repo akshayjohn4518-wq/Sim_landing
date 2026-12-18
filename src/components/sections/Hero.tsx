@@ -147,11 +147,13 @@ export function Hero() {
         <div className={s.media} data-anim="media">
           <div className={s.mediaImg} data-anim="media-img">
             <Art
-              name="hero"
+              name="fig-environment"
               inkOnly
               priority
-              sizes="100vw"
-              alt="A luminous cube suspended above an endless floor grid, lit from above."
+              // Fills the screen with object-fit: cover, so on tall screens it is
+              // wider than the viewport (16:9 of the height).
+              sizes="(max-aspect-ratio: 16/9) 178vh, 100vw"
+              alt="An isometric workspace floating in the dark: a ticket board, a repository branch, a stack of knowledge and a meeting table, all linked to a single lit cube at the centre."
             />
           </div>
           <figcaption className={`label ${s.caption}`}>{hero.figure}</figcaption>

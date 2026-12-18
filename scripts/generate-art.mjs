@@ -182,89 +182,7 @@ const horizon = (W, y, p, o = 0.5) =>
 /* Compositions                                                        */
 /* ------------------------------------------------------------------ */
 const COMPOSITIONS = {
-  /** Hero — a monolith cube with a luminous core over an endless floor. */
-  hero: { w: 2560, h: 1440, draw: (W, H, p) => {
-    const vy = H * 0.58;
-    return [
-      glow(W * 0.5, vy, W * 0.32, p, p.name === "ink" ? 0.16 : 0.5),
-      horizon(W, vy, p, 0.35),
-      floorGrid(W, H, W / 2, vy, p, { cols: 40, rows: 22 }),
-      shaft(W * 0.5, 0, W * 0.34, H * 0.9, p, p.name === "ink" ? 0.12 : 0.45),
-      floorShadow(W * 0.5, vy + H * 0.2, W * 0.16, H * 0.035, p, 0.75),
-      cube(W * 0.5, H * 0.43, H * 0.25, p, { core: true }),
-    ].join("");
-  } },
-
-  /** Idea A — a corridor of receding vertical planes with light between them. */
-  "idea-corridor": { w: 1600, h: 2000, draw: (W, H, p) => {
-    let out = glow(W * 0.5, H * 0.42, W * 0.28, p, p.name === "ink" ? 0.3 : 0.7);
-    const n = 9;
-    for (let i = n; i >= 1; i--) {
-      const t = i / n, depth = Math.pow(t, 1.6);
-      const h = H * (0.12 + 0.88 * depth), w = W * 0.07 * depth + 4;
-      const off = W * 0.06 + W * 0.42 * depth;
-      const top = H * 0.42 - h * 0.48;
-      const shade = mix(p, 0.08 + 0.35 * (1 - t));
-      out += `<rect x="${W / 2 - off - w}" y="${top}" width="${w}" height="${h}" fill="${shade}"/>`;
-      out += `<rect x="${W / 2 + off}" y="${top}" width="${w}" height="${h}" fill="${mix(p, 0.03 + 0.2 * (1 - t))}"/>`;
-    }
-    out += floorGrid(W, H, W / 2, H * 0.42, p, { cols: 18, rows: 16, opacity: 0.7 });
-    out += shaft(W * 0.5, 0, W * 0.2, H * 0.6, p, p.name === "ink" ? 0.18 : 0.5);
-    return out;
-  } },
-
-  /** Idea B — isometric stairs ascending from shadow into light. */
-  "idea-stairs": { w: 2400, h: 1600, draw: (W, H, p) => {
-    const s = H * 0.056, w = s * COS30;
-    const steps = 10;
-    const x0 = W * 0.28, y0 = H * 0.9;
-    const endX = x0 + steps * w, endY = y0 - steps * s * 1.5;
-    let out = glow(endX, endY - s, W * 0.16, p, p.name === "ink" ? 0.35 : 0.75);
-    out += shaft(endX, 0, W * 0.12, endY + s, p, p.name === "ink" ? 0.2 : 0.5);
-    for (let i = 0; i < steps; i++) {
-      for (let k = 3; k >= 0; k--) {
-        const cx = x0 + i * w - k * w;
-        const cy = y0 - i * s * 1.5 + k * s * 0.5;
-        out += cube(cx, cy, s, p, { lit: 0.3 + 0.075 * i, edges: true });
-      }
-    }
-    out += glow(endX, endY - s * 0.4, W * 0.01, p, 0.95, "haze");
-    return out;
-  } },
-
-  /** Audience — Emerging talent: a small volume at the threshold of a vast doorway. */
-  "audience-talent": { w: 1600, h: 2000, draw: (W, H, p) => {
-    const vy = H * 0.7;
-    const door = { x: W * 0.32, y: H * 0.12, w: W * 0.36, h: vy - H * 0.12 };
-    const g = id("door");
-    return [
-      `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.light}" stop-opacity="0.95"/><stop offset="1" stop-color="${p.light}" stop-opacity="0.7"/></linearGradient></defs>`,
-      glow(W / 2, H * 0.4, W * 0.4, p, p.name === "ink" ? 0.2 : 0.5),
-      `<rect x="${door.x}" y="${door.y}" width="${door.w}" height="${door.h}" fill="url(#${g})"/>`,
-      // light spill on the floor
-      `<polygon points="${pts([[door.x, vy], [door.x + door.w, vy], [W * 0.95, H], [W * 0.05, H]])}" fill="${p.light}" opacity="${p.name === "ink" ? 0.12 : 0.35}" filter="url(#haze)"/>`,
-      floorGrid(W, H, W / 2, vy, p, { cols: 16, rows: 10, opacity: 0.6 }),
-      floorShadow(W / 2, H * 0.86, W * 0.09, H * 0.012, p, 0.8),
-      cube(W / 2, H * 0.82, H * 0.04, p, { lit: 0.6 }),
-    ].join("");
-  } },
-
-  /** Audience — Organizations: a structured block of volumes, an architecture of work. */
-  "audience-org": { w: 1600, h: 2000, draw: (W, H, p) => {
-    let out = glow(W * 0.5, H * 0.15, W * 0.4, p, p.name === "ink" ? 0.2 : 0.55);
-    const s = W * 0.06, w = s * COS30;
-    for (let k = 0; k < 9; k++) {
-      for (let r = 3; r >= 0; r--) {
-        for (let c = 0; c < 4; c++) {
-          const cx = W / 2 + (c - r) * w;
-          const cy = H * 0.72 + (c + r) * s * 0.5 - k * s - 3 * s * 0.5;
-          out += cube(cx, cy, s, p, { lit: 0.35 + k * 0.07, edges: true });
-        }
-      }
-    }
-    return out;
-  } },
-
+  // Hero, Idea and Audience art now come from scripts/figures (npm run figures).
   /** Finale — a vast horizon with a single luminous volume in the distance. */
   finale: { w: 2560, h: 1440, draw: (W, H, p) => {
     const vy = H * 0.76;
@@ -297,9 +215,7 @@ async function main() {
       console.log(`✓ ${name}-${v}.webp`);
     }
   }
-  // Open Graph card (dark).
-  await sharp(rendered["hero-ink"].buf).resize(1200, 630, { fit: "cover" }).jpeg({ quality: 84 }).toFile(path.join(root, "src", "app", "opengraph-image.jpg"));
-  console.log("✓ opengraph-image.jpg");
+  // The Open Graph card is made by npm run figures, from Fig. 01.
 }
 
 main().catch((e) => {

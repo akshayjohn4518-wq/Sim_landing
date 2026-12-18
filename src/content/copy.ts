@@ -34,10 +34,10 @@ export const idea = {
     { k: "Execution", t: "Experience is built by doing the work, inside the systems teams use." },
   ],
   bridge: "SIMULACRUM bridges the gap with an AI-native, simulated working environment.",
-  figA: "Fig. 02 — A corridor of planes",
-  figB: "Fig. 03 — Steps into light",
-  altA: "A corridor of tall vertical planes receding toward a source of light.",
-  altB: "Isometric steps climbing out of shadow toward a point of light.",
+  figA: "Fig. 02 — Knowledge, and the gap",
+  figB: "Fig. 03 — Sprint by sprint, to delivery",
+  altA: "A stack of knowledge on one side and a lit project platform on the other, joined by a bridge of cubes still being built, with one cube halfway across.",
+  altB: "Four rising steps labelled Sprint 1 to 4, holding tickets, code, passed checks and a review, climbing to a lit, delivered structure.",
 };
 
 export type Pillar = {
@@ -263,7 +263,7 @@ export const audience = {
       cta: "EXPLORE THE EXPERIENCE",
       href: "#experience",
       image: "audience-talent",
-      alt: "A small cube at the threshold of a vast, brightly lit doorway.",
+      alt: "A winding path of tiles that light up behind a small cube, like a record of work, leading toward a bright doorway.",
     },
     {
       n: "02",
@@ -279,7 +279,7 @@ export const audience = {
       cta: "EXPLORE ORGANIZATIONAL SOLUTIONS",
       href: "#organizations",
       image: "audience-org",
-      alt: "An ordered tower of cubes, brightening toward the top.",
+      alt: "A grid of team rooms at different stages of their work, each linked to a central tower that sees them all.",
     },
   ],
 };
