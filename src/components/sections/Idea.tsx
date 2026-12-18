@@ -30,7 +30,8 @@ export function Idea() {
         const split = SplitText.create(headline, { type: "words", aria: "auto" });
         const tl = createPinnedSection(root.current!, "+=140%");
         tl.fromTo(split.words, { opacity: 0.14 }, { opacity: 1, stagger: 0.12, duration: 0.6 }, 0)
-          .fromTo(imgA, { yPercent: 0 }, { yPercent: -6, duration: 1.6 }, 0)
+          // Drift the whole figure, not the picture inside its frame (that would crop it).
+          .fromTo(q("[data-anim='figA']"), { yPercent: 0 }, { yPercent: -6, duration: 1.6 }, 0)
           .fromTo(frameB, { yPercent: 25 }, { yPercent: -20, duration: 1.6 }, 0)
           .fromTo(q("[data-anim='body'] p"), { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, stagger: 0.15, duration: 0.4 }, 0.9)
           .to({}, { duration: 0.3 }); // hold before release
@@ -80,7 +81,7 @@ export function Idea() {
           <p className={s.bridge}>{idea.bridge}</p>
         </div>
 
-        <figure className={s.figA}>
+        <figure className={s.figA} data-anim="figA">
           <div className={s.frameA} data-anim="frame">
             <div className={s.img} data-anim="img">
               <Art name="fig-gap" alt={idea.altA} sizes="(min-width: 1024px) 32vw, 90vw" />

@@ -65,6 +65,10 @@
 .figA {
   grid-column: 9 / span 4;
   grid-row: 2 / span 2;
+  /* Never taller than 60svh, but always the picture's own 4:5 shape, so
+     nothing is cropped: narrow the figure instead of squashing the frame. */
+  width: min(100%, calc(60svh * 0.8));
+  justify-self: end;
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
@@ -72,7 +76,6 @@
 .frameA {
   position: relative;
   aspect-ratio: 4 / 5;
-  max-height: 60svh;
   width: 100%;
   overflow: hidden;
 }
@@ -103,8 +106,8 @@
   .headline {
     font-size: clamp(2.25rem, 0.4rem + 3.8vw, 5rem);
   }
-  .frameA {
-    max-height: 52svh;
+  .figA {
+    width: min(100%, calc(52svh * 0.8));
   }
   .bridge {
     font-size: 1.1rem;
@@ -134,8 +137,9 @@
   .figA {
     grid-column: 1 / span 7;
   }
-  .frameA {
-    max-height: none;
+  .figA {
+    width: auto;
+    justify-self: stretch;
   }
   .figB {
     grid-column: 8 / span 5;
