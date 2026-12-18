@@ -17,7 +17,7 @@ export const contact = {
   intro:
     "Bring SIMULACRUM to your teams, your cohorts or your campus. Write to us with what you have in mind and we'll take it from there.",
   figureAlt:
-    "Isometric drawing: a ring of project rooms around a central tower, each room sending a signal to it.",
+    "Isometric drawing: an organization and a college, each with steps climbing to a letter on a lit tower, where a glowing cube lands as its seal.",
 
   cards: [
     {

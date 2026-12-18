@@ -57,8 +57,8 @@ export function Contact() {
         <figure className={s.fig}>
           <div className={s.mask} data-anim="mask">
             <div className={s.inner} data-anim="inner">
-              <Art name="audience-org" alt={contact.figureAlt} sizes="(min-width: 1024px) 30vw, 80vw" priority />
-              <FigureMotion name="audience-org" />
+              <Art name="fig-contact" alt={contact.figureAlt} sizes="(min-width: 1024px) 30vw, 80vw" priority />
+              <FigureMotion name="fig-contact" />
             </div>
           </div>
         </figure>

@@ -16,7 +16,10 @@ type Fig = {
   glowR?: number;
   rest?: number;
   drops?: { hop: number; faces: Faces; fall: number }[];
-  tiles?: { heat: number; faces: Faces }[];
+  /** `hop`: the landing that lights it (default: its own position in the list). */
+  tiles?: { heat: number; faces: Faces; hop?: number }[];
+  /** Hops where a new cube sets off, when a figure has more than one route. */
+  starts?: number[];
   beacon?: number[];
   links?: number[][];
 };
@@ -28,6 +31,7 @@ const PACE: Record<string, Pace> = {
   "fig-environment": { hop: 0.75, pause: 0.7, hold: 0.4 },
   "fig-gap": { hop: 0.5, pause: 0.18, hold: 1.4, exit: true },
   "fig-execution": { hop: 0.6, pause: 0.35, lift: 1.5, hold: 1.6, exit: true },
+  "fig-contact": { hop: 0.55, pause: 0.14, hold: 1, exit: true },
   "audience-talent": { hop: 0.36, pause: 0.06, hold: 0.8, exit: true },
 };
 
@@ -85,7 +89,7 @@ export function FigureMotion({ name, ink = false }: { name: FigureName; ink?: bo
       </defs>
 
       {f.tiles?.map((t, i) => (
-        <g key={i} data-tile className={s[`h${t.heat}`]} opacity={i <= rest ? 1 : 0}>
+        <g key={i} data-tile={t.hop ?? i} className={s[`h${t.heat}`]} opacity={(t.hop ?? i) <= rest ? 1 : 0}>
           <polygon points={t.faces.left} className={s.left} />
           <polygon points={t.faces.right} className={s.right} />
           <polygon points={t.faces.top} className={s.heat} />
@@ -130,6 +134,8 @@ function hopTimeline(svg: SVGSVGElement, f: Fig, pace: Pace = { hop: 0.55, pause
   const shape = svg.querySelector<SVGGElement>("[data-cube]")!;
   const tiles = gsap.utils.toArray<SVGGElement>(svg.querySelectorAll("[data-tile]"));
   const drops = gsap.utils.toArray<SVGGElement>(svg.querySelectorAll("[data-drop]"));
+  const ring = svg.querySelector<SVGCircleElement>("[data-beacon]");
+  const tileAt = (i: number) => tiles.find((t) => Number(t.dataset.tile) === i);
   const lift = (f.lift ?? 40) * (pace.lift ?? 1);
 
   const tl = gsap.timeline({ paused: true, repeat: -1, repeatDelay: 0.5, defaults: { overwrite: "auto" } });
@@ -137,11 +143,28 @@ function hopTimeline(svg: SVGSVGElement, f: Fig, pace: Pace = { hop: 0.55, pause
   tl.set(mover, { x: hops[0][0], y: hops[0][1], opacity: 1 });
   tl.set(shape, { scale: 1, transformOrigin: "50% 100%" });
   tl.set(glowEl, { scale: 1, transformOrigin: "50% 50%" });
-  if (tiles.length) tl.set(tiles, { opacity: 0 }).set(tiles[0], { opacity: 1 });
+  if (tiles.length) tl.set(tiles, { opacity: 0 });
+  if (tileAt(0)) tl.set(tileAt(0)!, { opacity: 1 });
   if (drops.length) tl.set(drops, { opacity: 0 });
   tl.from(mover, { opacity: 0, duration: 0.35 });
 
+  // A message has landed: a ring spreads from the destination.
+  const arrive = () => {
+    if (ring) tl.fromTo(ring, { attr: { r: 16 }, opacity: 0.9 }, { attr: { r: 110 }, opacity: 0, duration: 1, ease: "power2.out", immediateRender: false }, "<");
+  };
+
   for (let i = 1; i < hops.length; i++) {
+    if (f.starts?.includes(i)) {
+      // This route is done: hold, fade, and set off again from the next start.
+      tl.to(glowEl, { scale: 1.7, duration: 0.5, ease: "power2.out", yoyo: true, repeat: 1 });
+      arrive();
+      tl.to({}, { duration: pace.hold });
+      tl.to(mover, { opacity: 0, duration: 0.4 });
+      if (tiles.length) tl.to(tiles, { opacity: 0, duration: 0.4 }, "<");
+      tl.set(mover, { x: hops[i][0], y: hops[i][1] });
+      tl.to(mover, { opacity: 1, duration: 0.35 });
+      continue;
+    }
     for (const d of drops) {
       if (Number(d.dataset.drop) !== i) continue;
       tl.fromTo(d, { opacity: 0, y: -Number(d.dataset.fall) }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.in" });
@@ -152,12 +175,13 @@ function hopTimeline(svg: SVGSVGElement, f: Fig, pace: Pace = { hop: 0.55, pause
     tl.to(body, { y: -(lift + climb * 0.35), duration: pace.hop / 2, ease: "power2.out", yoyo: true, repeat: 1 }, "<");
     // Land: a small squash, and the tile underfoot lights up.
     tl.to(shape, { scaleY: 0.84, scaleX: 1.1, duration: 0.07, ease: "power1.out", yoyo: true, repeat: 1 });
-    if (tiles[i]) tl.to(tiles[i], { opacity: 1, duration: 0.2 }, "<");
+    if (tileAt(i)) tl.to(tileAt(i)!, { opacity: 1, duration: 0.2 }, "<");
     if (pace.pause) tl.to({}, { duration: pace.pause });
   }
 
   // Arrived: glow, hold, then fade away (or simply loop round).
   tl.to(glowEl, { scale: 1.7, duration: 0.5, ease: "power2.out", yoyo: true, repeat: 1 });
+  arrive();
   tl.to({}, { duration: pace.hold });
   if (pace.exit) {
     tl.to(mover, { opacity: 0, duration: 0.5 });

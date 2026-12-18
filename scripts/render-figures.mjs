@@ -29,6 +29,7 @@ const FIGS = [
   ["climb", "fig-execution", 1200, 800],
   ["talent", "audience-talent", 800, 1000],
   ["org", "audience-org", 800, 1000],
+  ["contact", "fig-contact", 800, 1000],
 ];
 const only = process.argv[2];
 for (const [scene, name, w, h] of FIGS) {
